@@ -730,7 +730,7 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 
-/* ── 즐겨찾기 · 영업중 · 이번 주 픽 · 홈 화면에 추가 ────────────── */
+/* ── 즐겨찾기 · 영업중 · 홈 화면에 추가 ────────────── */
 .fav{margin-left:auto;flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);
   background:#fff;border-radius:9px;color:var(--muted2);font-size:15px;line-height:1;cursor:pointer;padding:0;
   font-family:inherit;transition:background .15s,color .15s,border-color .15s}
@@ -740,21 +740,6 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
 .fav.sp{width:26px;height:26px;font-size:13px;margin:0 2px 0 auto}
 .badge.opennow{background:#e9f7ee;color:#1c7a45;box-shadow:inset 0 0 0 1px #c7e8d4}
 .badge.opennow em{font-style:normal;font-size:9px;margin-right:3px;vertical-align:1px}
-.picks{margin:16px 0 0}
-.picks-h{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:12.6px;font-weight:800;color:var(--green-d);letter-spacing:-.02em}
-.picks-h i{font-style:normal;font-size:11px;font-weight:600;color:var(--muted2)}
-.picks-in{display:grid;gap:7px}
-@media(min-width:720px){.picks-in{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.pick{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border:1px solid var(--line);border-radius:13px;
-  background:#fff;box-shadow:var(--sh1);text-decoration:none;color:inherit;min-width:0}
-@media(hover:hover){.pick:hover{border-color:var(--green-l);background:#fbfdfb}}
-.pick .pk-ico{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
-  background:var(--green-s);color:var(--green-d);font-size:12.5px}
-.pick .pk-tx{min-width:0}
-.pick b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  font-size:12.8px;font-weight:750;letter-spacing:-.025em;line-height:1.35;word-break:keep-all}
-.pick .pk-s{display:block;margin-top:2px;font-size:11.2px;color:var(--muted);letter-spacing:-.01em;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .install{display:inline-flex;align-items:center;gap:6px;margin:0 0 9px;padding:7px 12px;border-radius:999px;
   border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:12.2px;font-weight:700;
   letter-spacing:-.02em;cursor:pointer;box-shadow:var(--sh1)}
@@ -775,7 +760,7 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
 .im-tabs button[aria-selected="true"]{background:var(--green-s);border-color:var(--green-l);color:var(--green-d)}
 .im-close{width:100%;margin-top:4px;padding:10px;border:0;border-radius:11px;background:var(--green);color:#fff;
   font:inherit;font-size:13px;font-weight:750;cursor:pointer}
-@media(max-width:400px){.pick b{font-size:12.4px}.im-card{padding:16px 14px 12px}}
+@media(max-width:400px){.im-card{padding:16px 14px 12px}}
 
 /* ── 서산터미널 출발 노선: 검색 · 필터 · 카드 ───────────────── */
 .term{display:flex;flex-direction:column;gap:0}
@@ -837,6 +822,20 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
 .subrow.evmon > button[data-m="all"]{grid-column:1/-1}
 
 .acts .btn.dd{color:#2f5f9e;border-color:#ccdaee;background:#f7faff}
+
+/* ⭐ 즐겨찾기 탭 · 시내버스 노선 담기 */
+.frwrap{margin:0 0 14px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:var(--sh1);padding:0 12px 11px}
+.frwrap>summary{display:flex;align-items:center;gap:7px;padding:11px 0 9px;font-size:13px;font-weight:750;color:var(--green-d);letter-spacing:-.02em;cursor:pointer;list-style:none}
+.frwrap>summary::-webkit-details-marker{display:none}
+.frwrap>summary b{font-size:13px;line-height:1}
+.frwrap>summary i{font-style:normal;margin-left:auto;max-width:64%;font-size:11.4px;font-weight:600;color:var(--muted);line-height:1.4;text-align:right}
+.frchips{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}
+.frchip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:#fcfcfa;padding:2px 8px 2px 1px}
+.frchip .fav.sp{width:24px;height:24px;margin:0;border:0;background:none;font-size:12.5px}
+.frchip .fav.sp[aria-pressed="true"]{background:var(--gold-s);border-radius:7px}
+.frchip b{font-size:12.4px;font-weight:750;color:var(--ink2);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.frwrap>summary i{display:none}}
+.card .acts .rbtn{flex:1 1 auto;padding:9px 12px;border-radius:10px;background:var(--green-s);border-color:var(--green-l);color:var(--green-d);font-size:12.4px;font-weight:750}
 </style>
 </head>
 <body>
@@ -900,7 +899,6 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
 </div>
 
 <main class="wrap">
-  <section class="picks" id="weekly-picks" aria-label="이번 주 픽"></section>
   <div class="subs" id="subs" role="group" aria-label="세부 분류"></div>
   <div class="countbar">
     <p class="count" id="count"></p>
@@ -1016,7 +1014,6 @@ const ICONS = {
 
 /* 1단 탭 */
 const TIERS = [
-  { id:'all',     label:'전체',          sm:'전체',     emo:'📋', icon:'all', subs:[] },
   { id:'clinic',  label:'병의원·약국',   sm:'병의원·약국', emo:'🏥', icon:'medical', cats:['clinic','pharm'],
     subs:[['all','전체'],['소아청소년과','소아청소년과'],['내과·가정의학과','내과·가정의학과'],['이비인후과','이비인후과'],
           ['치과','치과'],['한의원','한의원'],['약국','약국']] },
@@ -1034,7 +1031,8 @@ const TIERS = [
     subs:[['all','전체'],['live','🔥 이벤트 중'],['cvs','편의점'],['beauty','뷰티·생활'],
           ['cafe','카페·빵·간식'],['chicken','버거·치킨·피자'],['mart','마트']] },
   { id:'bus',     label:'버스노선표',    sm:'버스',     emo:'🚌', icon:'bus',
-    subs:[['city','시내버스'],['inter','시외·고속·공항 (서산터미널 출발)']] }
+    subs:[['city','시내버스'],['inter','시외·고속·공항 (서산터미널 출발)']] },
+  { id:'fav',     label:'즐겨찾기',      sm:'즐겨찾기',  emo:'⭐', icon:'star', subs:[] }
 ];
 const TIER_MAP = {};
 TIERS.forEach(t => TIER_MAP[t.id] = t);
@@ -1197,7 +1195,7 @@ const termEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&':'
 const isKid = o => o.cat === 'kids';
 const isPark = o => o.cat === 'park';
 
-const state = { tier:'all', sub:'all', nt:'all', evm:'all', evt:'all', q:'', pos:null };
+const state = { tier:'clinic', sub:'all', nt:'all', evm:'all', evt:'all', q:'', pos:null };
 
 /* ── 비공개 방문 통계 (화면에는 아무것도 표시하지 않음) ──────────────
    Firebase RTDB(site_stats/sungyeon)에 누적 조회수·날짜별 조회수·탭 클릭 수만 남긴다.
@@ -1289,6 +1287,7 @@ function inSub(o, tier, sub){
 }
 function tierCount(tier){
   if (tier === 'bus') return null;
+  if (tier === 'fav') return favTotal();
   if (tier === 'events') return EVENTS.length;
   if (tier === 'deal') return DEALS.length;
   return ALL.filter(o => inTier(o, tier)).length;
@@ -1337,6 +1336,7 @@ function chipRow(label, items, act){
 
 function renderSubs(){
   const t = TIER_MAP[state.tier];
+  if (state.tier === 'fav'){ el.subs.classList.remove('on'); el.subs.innerHTML = ''; return; }
   if (state.tier === 'deal'){
     el.subs.classList.add('on');
     const chips = (t.subs || []).filter(([id]) => id === 'all' || id === 'live' || dealSubCount(id) > 0);
@@ -1553,14 +1553,7 @@ function renderPlaces(){
   const hint = state.tier === 'clinic' ? clinicHint() : '';
 
   if (!parts.length){
-    let more = '';
-    if (q){
-      const nAll = ALL.filter(o => haystack(o).includes(q)).length;
-      if (nAll) more = `<button class="btn solid" type="button" id="jumpall">전체에서 ${nAll}곳 보기</button>`;
-    }
-    el.list.innerHTML = hint + `<div class="empty">${svg('none')}<p>조건에 맞는 곳이 없습니다. 다른 검색어나 분류를 골라 보세요.</p>${more}</div>`;
-    const j = document.getElementById('jumpall');
-    if (j) j.addEventListener('click', () => { state.tier = 'all'; state.sub = 'all'; renderAll(); });
+    el.list.innerHTML = hint + `<div class="empty">${svg('none')}<p>조건에 맞는 곳이 없습니다. 다른 검색어나 분류를 골라 보세요.</p></div>`;
     return;
   }
   el.list.innerHTML = hint + parts.join('');
@@ -1740,7 +1733,7 @@ function renderBus(){
 function renderCity(){
   const C = BUS_CITY;
   el.count.innerHTML = `<b>${busCount('city')}</b>개의 출발 시각을 노선별로 접어 두었습니다`;
-  el.list.innerHTML = `
+  el.list.innerHTML = cityFavStrip() + `
   <p class="bupd"><span class="bchip">최종 업데이트 2026. 12. 1.</span> 시내버스 2026. 3. 1. 시행 · 서산교통 공지 · 노선을 누르면 시간표, 노선도를 누르면 정류장 지도가 열립니다</p>
   <div class="xtables">
     ${cityTable(C.fromSeongyeon, '가는 편', 'go', '성연(힐스테이트·이안) → 서산터미널', C.fromSeongyeon.length)}
@@ -1839,18 +1832,6 @@ function termBind(){
     document.querySelectorAll('#list .tchip[data-' + key + ']').forEach(x => x.setAttribute('aria-pressed', String(x.dataset[key] === val)));
     termListRender();
   }));
-  if (el.list && !el.list.dataset.termBound){
-    el.list.dataset.termBound = '1';
-    el.list.addEventListener('click', e => {
-      const m = e.target.closest('.tmore');
-      if (!m) return;
-      const card = m.closest('.tcard');
-      if (!card) return;
-      const open = card.dataset.open === 'true';
-      card.dataset.open = String(!open);
-      m.textContent = open ? (m.dataset.label || '더 보기') : '접기';
-    });
-  }
 }
 function renderInter(){
   el.count.innerHTML = `<b>${TERM_ROUTES.length}</b>개 노선 <span class="where">서산터미널 출발 시외·고속·공항</span>`;
@@ -2207,7 +2188,8 @@ if (geobtn) geobtn.addEventListener('click', () => {
 
 
 function render(){
-  if (state.tier === 'bus') renderBus();
+  if (state.tier === 'fav') renderFav();
+  else if (state.tier === 'bus') renderBus();
   else if (state.tier === 'events') renderEvents();
   else if (state.tier === 'deal') renderDeals();
   else renderPlaces();
@@ -2221,14 +2203,15 @@ function renderAll(){
 function selectTier(id){
   try{ statTab(id); }catch(e){}
   state.tier = id; state.sub = id === 'bus' ? 'city' : 'all'; state.evm = 'all'; state.evt = 'all'; state.nt = 'all';
-  el.q.placeholder = id === 'deal' ? '브랜드·이벤트·매장 검색'
+  el.q.placeholder = id === 'fav' ? '즐겨찾기에서 검색'
+    : id === 'deal' ? '브랜드·이벤트·매장 검색'
     : id === 'events' ? '축제·공연·지역 검색'
     : id === 'kids' ? '나들이·지역·연령 검색'
     : '이름·진료과·지역 검색';
   const gr = document.querySelector('.georow');
-  if (gr) gr.style.display = (id === 'bus' || id === 'events') ? 'none' : '';
-  if (geoState.on && (id === 'bus' || id === 'events')) geoMsg('', false);
-  if (id === 'bus'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
+  if (gr) gr.style.display = (id === 'bus' || id === 'events' || id === 'fav') ? 'none' : '';
+  if (geoState.on && (id === 'bus' || id === 'events' || id === 'fav')) geoMsg('', false);
+  if (id === 'bus' || id === 'fav'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
   el.searchbox.style.display = id === 'bus' ? 'none' : '';
   renderAll();
   const tb = document.querySelector('.toolbar');
@@ -2252,6 +2235,16 @@ el.tabs.addEventListener('keydown', e => {
   if (next){ e.preventDefault(); next.focus(); next.click(); }
 });
 el.list.addEventListener('click', e => {
+  const tm = e.target.closest('.tmore');
+  if (tm){
+    const tcard = tm.closest('.tcard');
+    if (tcard){
+      const open = tcard.dataset.open === 'true';
+      tcard.dataset.open = String(!open);
+      tm.textContent = open ? (tm.dataset.label || '더 보기') : '접기';
+    }
+    return;
+  }
   const more = e.target.closest('.brmore');
   if (more){
     const card = more.closest('.dcard');
@@ -2300,7 +2293,7 @@ document.getElementById('totop').addEventListener('click', e => {
 });
 
 
-/* ══ 즐겨찾기 · 지금 문 연 곳 · 이번 주 픽 · 홈 화면에 추가 ══════ */
+/* ══ 즐겨찾기 · 지금 문 연 곳 · 홈 화면에 추가 ══════ */
 const FAV_KEY = 'sungyeon_favs';
 let favs = new Set();
 try { const raw = localStorage.getItem(FAV_KEY); if (raw) favs = new Set(JSON.parse(raw)); } catch(e){}
@@ -2315,8 +2308,9 @@ function favBtn(id, small, asSpan){
   return `<${tag} class="fav${small ? ' sp' : ''}"${attrs} data-fav="${safe}" aria-pressed="${on}"
     aria-label="${on ? '즐겨찾기 해제' : '즐겨찾기 추가'}: ${safe}">${on ? '★' : '☆'}</${tag}>`;
 }
-function favBusCount(){ let n = 0; favs.forEach(x => { if (String(x).indexOf('bus:') === 0) n++; }); return n; }
-function favPlaceCount(){ let n = 0; favs.forEach(x => { if (String(x).indexOf('bus:') !== 0) n++; }); return n; }
+function favCityCount(){ let n = 0; favs.forEach(x => { if (String(x).indexOf('cbus:') === 0) n++; }); return n; }
+function favBusCount(){ let n = 0; favs.forEach(x => { const s = String(x); if (s.indexOf('bus:') === 0 || s.indexOf('cbus:') === 0) n++; }); return n; }
+function favPlaceCount(){ return Math.max(0, favs.size - favBusCount()); }
 function updateFavButtons(){
   document.querySelectorAll('[data-fav]').forEach(b => {
     const on = isFav(b.dataset.fav);
@@ -2369,37 +2363,6 @@ function isOpenNow(p){
 }
 function openCount(){ return ALL.filter(o => (o.cat === 'clinic' || o.cat === 'pharm') && isOpenNow(o) === true).length; }
 
-/* ── 이번 주 픽 (데이터에서 자동 계산) ── */
-function parseYMD(s){
-  const m = (s || '').match(/(20\d\d)-(\d\d)-(\d\d)/);
-  return m ? new Date(+m[1], (+m[2]) - 1, +m[3]) : null;
-}
-function renderWeeklyPicks(){
-  const box = document.getElementById('weekly-picks');
-  if (!box) return;
-  const today = new Date(); today.setHours(0,0,0,0);
-  const limit = new Date(today.getTime() + 10 * 864e5);
-  const up = EVENTS.map(e => ({ e, d: parseYMD(e.period) }))
-    .filter(x => x.d && x.d >= today && x.d <= limit)
-    .sort((a, b) => a.d - b.d);
-  const fest = up.filter(x => x.e.kind === 'festival')[0];
-  const perf = up.filter(x => x.e.kind !== 'festival')[0];
-  const picks = [];
-  if (fest) picks.push({ ico:'🎪', t: fest.e.name, s: fest.e.period + ' · ' + fest.e.region, u: fest.e.link });
-  if (perf) picks.push({ ico:'🎻', t: perf.e.name, s: perf.e.period + ' · ' + perf.e.region, u: perf.e.link });
-  let best = null;
-  DEALS.forEach(b => (b.events || []).forEach(v => {
-    if ((v.hp || 0) > 0 && (v.ht || 9) <= 2 && (!best || (v.hs || 0) > (best.v.hs || 0))) best = { b, v };
-  }));
-  if (best) picks.push({ ico:'🎁', t: best.v.t, s: best.b.name + ' · ' + (best.v.hk || '할인'), u: best.v.u });
-  if (picks.length < 2){ box.innerHTML = ''; return; }
-  box.innerHTML = '<div class="picks-h">✨ 이번 주 픽 <i>' + (today.getMonth() + 1) + '월 ' + today.getDate() + '일 기준 · 공식 안내 확인</i></div>'
-    + '<div class="picks-in">' + picks.slice(0, 3).map(p =>
-        '<a class="pick" href="' + p.u + '" target="_blank" rel="noopener">'
-        + '<span class="pk-ico" aria-hidden="true">' + p.ico + '</span>'
-        + '<span class="pk-tx"><b>' + p.t + '</b><span class="pk-s">' + p.s + '</span></span></a>').join('') + '</div>';
-}
-
 /* ── 홈 화면에 추가 (PWA) ── */
 let deferredPrompt = null;
 const IM_STEPS = {
@@ -2428,7 +2391,7 @@ function decorateCards(){
   document.querySelectorAll('#list article.card').forEach(card => {
     const h = card.querySelector('.card-top h3');
     if (!h) return;
-    const name = h.textContent.trim();
+    const name = h.textContent.replace(/🔥\s*이벤트 중/g, '').trim();
     const top = card.querySelector('.card-top');
     if (top && !top.querySelector('[data-fav]')) top.insertAdjacentHTML('beforeend', favBtn(name));
     const p = ALL.filter(o => o.n === name)[0];
@@ -2442,6 +2405,99 @@ function decorateCards(){
       }
     }
   });
+}
+
+/* ── 시내버스 노선 (⭐ 즐겨찾기 · 노선 담기) ───────────────────── */
+let _cityRoutes = null;
+function cityRouteList(){
+  if (_cityRoutes) return _cityRoutes;
+  const vias = {}, order = [];
+  BUS_CITY.fromSeongyeon.concat(BUS_CITY.fromTerminal).forEach(r => {
+    const raw = String(r[1] == null ? '' : r[1]).trim();
+    if (!/^\d+\*?$/.test(raw)) return;
+    const k = raw.replace(/\*/g, '');
+    if (!vias[k]){ vias[k] = []; order.push(k); }
+    const v = String(r[2] || '').trim();
+    if (v && vias[k].indexOf(v) < 0 && vias[k].length < 3) vias[k].push(v);
+  });
+  order.sort((a, b) => (+a) - (+b));
+  _cityRoutes = order.map(k => ({ no: k, via: vias[k].join(' · ') }));
+  return _cityRoutes;
+}
+function cityRouteCard(r){
+  return `<article class="card" data-cat="busroute" data-g="city" style="--c:#2f6b8f;--tint:#e8f1f6">
+    <div class="card-top">
+      <span class="ico">${svg('bus')}</span>
+      <div class="card-id"><h3>${r.no}번 시내버스</h3><span class="chip">시내버스 · 성연</span></div>
+      ${favBtn('cbus:' + r.no)}
+    </div>
+    ${r.via ? `<p class="desc">${r.via} 경유</p>` : ''}
+    <div class="acts">${mapBtn(r.no)}</div>
+  </article>`;
+}
+function cityFavStrip(){
+  const list = cityRouteList();
+  if (!list.length) return '';
+  return `<details class="frwrap">
+    <summary><b aria-hidden="true">⭐</b>시내버스 노선 즐겨찾기<i>노선 번호 옆 ☆를 누르면 ‘⭐ 즐겨찾기’ 탭과 ‘즐겨찾는 노선’에 함께 모입니다</i></summary>
+    <div class="frchips">${list.map(r => `<span class="frchip">${favBtn('cbus:' + r.no, true, false)}<b>${r.no}</b></span>`).join('')}</div>
+  </details>`;
+}
+
+/* ── ⭐ 즐겨찾기: 모든 분류의 별표 항목을 한 화면에 ─────────────── */
+function favTotal(){ return favs.size; }
+function favHead(emo, title, n, unit, c, tint){
+  return `<h2 class="grp" style="--tint:${tint};--c:${c}"><span class="gi" style="font-size:14px">${emo}</span>${title}<span class="gn">${n}${unit}</span><span class="rule"></span></h2>`;
+}
+function favHit(txt, q){
+  if (!q) return true;
+  const hay = norm(txt);
+  return hay.indexOf(q) > -1 || hay.replace(/\s+/g, '').indexOf(q.replace(/\s+/g, '')) > -1;
+}
+function favEmpty(msg){
+  return `<div class="empty">${svg('star')}<p>${msg}</p></div>`;
+}
+const FAV_GROUPS = [
+  ['clinic', '🏥', '병의원·약국', '곳', '#2f6ea8', '#e9f1f8'],
+  ['mart', '🛒', '마트·편의', '곳', '#4a6b3f', '#edf3e8'],
+  ['fitness', '💪', '운동·체육', '곳', '#4b5a86', '#eceff7'],
+  ['park', '🛝', '놀이터·키즈', '곳', '#3f7f4f', '#eaf3ec'],
+  ['kids', '🚗', '나들이', '곳', '#3f7f4f', '#eaf3ec']
+];
+function renderFav(){
+  const q = norm(state.q);
+  const parts = [];
+  FAV_GROUPS.forEach(g => {
+    const items = ALL.filter(o => isFav(o.n) && inTier(o, g[0]) && favHit(haystack(o), q));
+    if (!items.length) return;
+    parts.push(favHead(g[1], g[2], items.length, g[3], g[4], g[5])
+      + `<div class="grid">${items.map(o => isKid(o) ? kidCard(o) : placeCard(o)).join('')}</div>`);
+  });
+  const evs = EVENTS.filter(e => isFav(e.name) && favHit(evHay(e), q));
+  if (evs.length) parts.push(favHead('🎉', '축제·공연', evs.length, '건', '#a8450f', '#fdeadd')
+    + `<div class="grid">${evs.map(eventCard).join('')}</div>`);
+  const ds = DEALS.filter(b => isFav(b.name) && favHit(dealHay(b), q));
+  if (ds.length){
+    const dc = DEAL_CAT[ds[0].cat] || { c:'#8a5a2f', tint:'#f8efe4' };
+    parts.push(favHead('🎁', '할인·이벤트', ds.length, '개', dc.c, dc.tint)
+      + `<div class="grid">${ds.map(dealCard).join('')}</div>`);
+  }
+  const cr = cityRouteList().filter(r => isFav('cbus:' + r.no) && favHit(r.no + ' ' + r.via, q));
+  if (cr.length) parts.push(favHead('🚌', '시내버스 노선', cr.length, '개', '#2f6b8f', '#e8f1f6')
+    + `<div class="grid">${cr.map(cityRouteCard).join('')}</div>`);
+  const tr = TERM_ROUTES.filter(r => isFav('bus:' + r.id) && favHit(r.dest + ' ' + r.kind + ' ' + (r.srch || ''), q));
+  if (tr.length) parts.push(favHead('🚌', '서산터미널 시외·고속·공항', tr.length, '개', '#2f6b8f', '#e8f1f6')
+    + `<div class="tlist">${tr.map(termCard).join('')}</div>`);
+
+  el.count.innerHTML = `<span class="where">⭐ 즐겨찾기</span> <b>${favTotal()}</b>개 항목`
+    + (q ? ' 검색 결과' : '');
+  if (!parts.length){
+    el.list.innerHTML = favTotal()
+      ? `<div class="empty">${svg('none')}<p>검색어에 맞는 즐겨찾기가 없습니다. 다른 검색어를 입력해 보세요.</p></div>`
+      : favEmpty('아직 즐겨찾기한 항목이 없습니다.<br>각 탭에서 ☆를 누르면 여기에 모여서 한눈에 볼 수 있어요!');
+    return;
+  }
+  el.list.innerHTML = parts.join('');
 }
 
 /* ── 세부 필터에 ⭐·🟢 칩 추가 ── */
@@ -2479,11 +2535,15 @@ renderSubs = function(){ _renderSubs0(); addFavChips(); };
 const _renderBus0 = renderBus;
 renderBus = function(){
   if (state.sub === 'favbus'){
-    const list = TERM_ROUTES.filter(r => isFav('bus:' + r.id));
-    el.count.innerHTML = '<b>' + list.length + '</b>개 <span class="where">즐겨찾는 시외·고속·공항 노선</span>';
-    el.list.innerHTML = list.length
-      ? list.map(termCard).join('')
-      : '<div class="empty"><p>즐겨찾는 노선이 없습니다. 노선 오른쪽 ☆를 눌러 담아 두면 다음에 바로 볼 수 있어요.</p></div>';
+    const cr = cityRouteList().filter(r => isFav('cbus:' + r.no));
+    const tr = TERM_ROUTES.filter(r => isFav('bus:' + r.id));
+    const parts = [];
+    if (cr.length) parts.push(favHead('🚌', '시내버스 노선', cr.length, '개', '#2f6b8f', '#e8f1f6')
+      + `<div class="grid">${cr.map(cityRouteCard).join('')}</div>`);
+    if (tr.length) parts.push(favHead('🚌', '시외·고속·공항 노선', tr.length, '개', '#2f6b8f', '#e8f1f6')
+      + `<div class="tlist">${tr.map(termCard).join('')}</div>`);
+    el.count.innerHTML = '<b>' + (cr.length + tr.length) + '</b>개 <span class="where">즐겨찾는 노선</span>';
+    el.list.innerHTML = parts.length ? parts.join('') : ('<div class="empty">' + svg('star') + '<p>즐겨찾는 노선이 없습니다.<br>시내버스는 ‘시내버스’ 탭에서, 시외·고속·공항 노선은 노선 오른쪽 ☆를 눌러 담아 두면 다음에 바로 볼 수 있어요.</p></div>');
     return;
   }
   _renderBus0();
@@ -2500,8 +2560,9 @@ render = function(){ _render0(); decorateCards(); };
     e.preventDefault(); e.stopPropagation();
     toggleFav(b.dataset.fav);
     updateFavButtons();
+    renderTabs();
     renderSubs();
-    if (state.sub === 'fav' || state.sub === 'favbus') render();
+    if (state.tier === 'fav' || state.sub === 'fav' || state.sub === 'favbus') render();
   }, true);
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') imClose();
@@ -2527,7 +2588,6 @@ render = function(){ _render0(); decorateCards(); };
     if (t) t.addEventListener('click', e => { const x = e.target.closest('button[data-os]'); if (x) imRender(x.dataset.os); });
   }
 })();
-renderWeeklyPicks();
 updateFavButtons();
 
 renderAll();
