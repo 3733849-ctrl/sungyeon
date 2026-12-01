@@ -111,22 +111,39 @@ function pickAgent() {
 }
 
 /* ───────── 시드: 나무 ───────── */
-function seedIfEmpty(snap) {
-  if (snap.exists() || seeded) return;
-  seeded = true;
-  set(ref(db, "agents/namu"), {
-    name: "나무",
-    consonant: "ㄴ",
-    color: "#FF7A00",
-    status: "idle",
-    tasks_today: 0,
-    tasks_date: serviceDayKey(),
-    quota_hint: "high",
-    last_assigned_at: 0,
-    room: "work",
-    role: "메인 비서",
-    joined_at: Date.now()
-  }).catch((e) => console.warn("seed 실패", e));
+const SEED_AGENT = () => ({
+  name: "나무",
+  consonant: "ㄴ",
+  color: "#FF7A00",
+  status: "idle",
+  tasks_today: 0,
+  tasks_date: serviceDayKey(),
+  quota_hint: "high",
+  last_assigned_at: 0,
+  room: "work",
+  role: "메인 비서",
+  joined_at: Date.now()
+});
+
+let ensuring = false;
+async function ensureSeed() {
+  if (ensuring || seeded) return;
+  ensuring = true;
+  try {
+    const snap = await get(ref(db, "agents"));
+    if (!snap.exists()) await set(ref(db, "agents/namu"), SEED_AGENT());
+    const after = await get(ref(db, "agents"));
+    if (after.exists()) {
+      agents = after.val() || {};
+      seeded = true;
+      renderAll();
+      resetDailyCounters();
+    }
+  } catch (e) {
+    showErr("seed", e);
+  } finally {
+    ensuring = false;
+  }
 }
 
 /* ───────── 날짜 리셋(새벽 4시 기준) ───────── */
@@ -155,7 +172,11 @@ onValue(ref(db, ".info/connected"), (s) => {
 /* ───────── 데이터 구독 ───────── */
 onValue(ref(db, "agents"), (snap) => {
   try {
-    seedIfEmpty(snap);
+    if (!snap.exists()) {
+      ensureSeed();
+      return;
+    }
+    seeded = true;
     agents = snap.val() || {};
     renderAll();
     resetDailyCounters();
@@ -530,5 +551,5 @@ $("#chatList").addEventListener("scroll", () => {
 });
 
 /* 시작 시 등록된 피클 확인용 1회 읽기(시드 보장) */
-get(ref(db, "agents")).then(seedIfEmpty).catch(() => {});
 renderAll();
+ensureSeed();
