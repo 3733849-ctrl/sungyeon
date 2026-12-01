@@ -6,6 +6,7 @@
   python3 office_tool.py reply <msg_key> <agent> "<답장>"   # 처리 표시 + 답장 남기기
   python3 office_tool.py task-done <task_key> <agent>       # 작업 완료 + 피클 대기 전환
   python3 office_tool.py agents                  # 피클 현황
+  python3 office_tool.py reset                   # 새벽 4시 기준 오늘 건수 리셋
 """
 import json
 import sys
@@ -27,6 +28,26 @@ def call(path, method="GET", data=None):
     with urllib.request.urlopen(req, timeout=20) as r:
         raw = r.read().decode()
     return json.loads(raw) if raw else None
+
+
+def service_day(ts=None):
+    """한국시간(KST) 기준 새벽 4시에 하루가 바뀌는 '서비스데이' 문자열."""
+    t = time.time() if ts is None else ts / 1000.0
+    t += 9 * 3600              # KST
+    t -= 4 * 3600              # 04:00 기준
+    return time.strftime("%Y-%m-%d", time.gmtime(t))
+
+
+def reset():
+    today = service_day()
+    changed = {}
+    for aid, a in (call("agents") or {}).items():
+        if not isinstance(a, dict):
+            continue
+        if a.get("tasks_date") != today:
+            call(f"agents/{aid}", "PATCH", {"tasks_today": 0, "tasks_date": today})
+            changed[aid] = today
+    return {"ok": True, "service_day": today, "reset": changed}
 
 
 def pending():
@@ -91,6 +112,8 @@ def main():
         print(json.dumps(task_done(sys.argv[2], sys.argv[3]), ensure_ascii=False))
     elif cmd == "agents":
         print(json.dumps(call("agents"), ensure_ascii=False, indent=2))
+    elif cmd == "reset":
+        print(json.dumps(reset(), ensure_ascii=False))
     else:
         print(__doc__)
         return 1
