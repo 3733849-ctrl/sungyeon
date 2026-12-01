@@ -194,17 +194,18 @@ html.docked .toolbar{top:var(--dock-h,46px)}
   .tab .num{min-width:18px;padding:1px 5px;font-size:11px}
 }
 
-/* 2단 세부 필터 */
+/* 2단 세부 필터 — 라벨 없이 같은 크기 칩 격자 */
 .subs{display:none;margin:14px 0 0}
 .subs.on{display:block}
-.subrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.subrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:stretch}
 .subrow + .subrow{margin-top:7px}
-.subrow .slab{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;margin-right:1px;font-size:11.5px;font-weight:650;color:var(--muted2);letter-spacing:.01em}
-.subrow .slab svg{width:12px;height:12px}
-.subrow button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid var(--line);border-radius:10px;
-  background:#fff;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:650;letter-spacing:-.02em;cursor:pointer;
+@media(min-width:640px){.subrow{grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px}}
+.subrow button{width:100%;min-width:0;height:36px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:0 10px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink2);font:inherit;font-size:12.4px;font-weight:650;letter-spacing:-.02em;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;
   transition:background .16s,border-color .16s,color .16s,box-shadow .16s}
-.subrow button .n{font-size:11px;color:var(--muted);font-weight:600}
+.subrow button .n{flex:0 0 auto;font-size:11px;color:var(--muted);font-weight:600}
 @media(hover:hover){.subrow button:hover{border-color:#ccd5cd;background:#fcfcf9}}
 .subrow button[aria-selected="true"]{background:var(--green-s);border-color:var(--green-l);color:var(--green-d);box-shadow:0 1px 2px rgba(31,107,82,.08)}
 .subrow button[aria-selected="true"] .n{color:var(--green)}
@@ -702,9 +703,7 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
   .tabs .tab:last-child:nth-child(3n+1){grid-column:1/-1}
   .subs{margin-top:11px}
   .subrow{gap:5px}
-  .subrow .slab{display:none}
-  .subrow.haslab .slab{display:inline-flex}
-  .subrow button{padding:5px 9px;font-size:12px}
+  .subrow button{height:34px;padding:0 8px;font-size:12px}
   .subrow button .n{font-size:10.5px}
   .cta{padding:17px 15px;border-radius:16px}
   .cta .report{width:100%;justify-content:center}
@@ -913,7 +912,7 @@ const TIERS = [
     subs:[['all','전체'],['live','🔥 이벤트 중'],['cvs','편의점'],['beauty','뷰티·생활'],
           ['cafe','카페·빵·간식'],['chicken','버거·치킨·피자'],['mart','마트']] },
   { id:'bus',     label:'버스노선표',    sm:'버스',     emo:'🚌', icon:'bus',
-    subs:[['city','시내버스 (테크노밸리↔터미널)'],['inter','시외·고속 (서울·전주·청주공항)']] }
+    subs:[['city','시내버스'],['inter','시외·고속']] }
 ];
 const TIER_MAP = {};
 TIERS.forEach(t => TIER_MAP[t.id] = t);
@@ -1222,9 +1221,8 @@ function renderTabs(){
 }
 
 function chipRow(label, items, act){
-  const head = label ? `<span class="slab">${svg('filter')}${label}</span>` : '';
-  return `<div class="subrow${label ? ' haslab' : ''}">${head}` + items.map(([id, text, n, sel]) =>
-    `<button type="button" data-${act}="${id}" aria-selected="${sel}" aria-pressed="${sel}">${text}<span class="n">${n}</span></button>`
+  return `<div class="subrow">` + items.map(([id, text, n, sel]) =>
+    `<button type="button" data-${act}="${id}" aria-selected="${sel}" aria-pressed="${sel}" title="${text}">${text}<span class="n">${n}</span></button>`
   ).join('') + `</div>`;
 }
 
