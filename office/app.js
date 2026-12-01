@@ -29,7 +29,7 @@ const ROOM_ICON = { work: "💻", meeting: "🗣️", lounge: "☕" };
 
 /* ───────── 상태 ───────── */
 let agents = {};
-let tasks = {};
+let tasks = [];
 let messages = [];
 let seeded = false;
 let bob = false;   // 사용자가 위로 올려 읽는 중이면 자동 스크롤 멈춤
@@ -345,10 +345,12 @@ async function cycleRoom(id, a) {
 /* ───────── 렌더: 작업 목록 ───────── */
 function renderTasks() {
   const box = $("#taskList");
+  if (!box) return;
   box.textContent = "";
-  const list = tasks.slice().sort((a, b) => (b.created_at || 0) - (a.created_at || 0)).slice(0, 8);
-  const open = tasks.filter((t) => t.status !== "done").length;
-  $("#taskCount").textContent = tasks.length ? `진행 ${open} / 전체 ${tasks.length}` : "";
+  const all = Array.isArray(tasks) ? tasks : [];
+  const list = all.slice().sort((a, b) => (b.created_at || 0) - (a.created_at || 0)).slice(0, 8);
+  const open = all.filter((t) => t.status !== "done").length;
+  $("#taskCount").textContent = all.length ? `진행 ${open} / 전체 ${all.length}` : "";
   if (!list.length) {
     box.appendChild(el("div", "empty", "아직 배정된 일이 없습니다. 지시창에서 한 줄 보내 보세요."));
     return;
