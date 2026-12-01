@@ -32,6 +32,7 @@ let agents = {};
 let tasks = [];
 let messages = [];
 let seeded = false;
+let loaded = false;  // 첫 agents 값이 도착했는가
 let bob = false;   // 사용자가 위로 올려 읽는 중이면 자동 스크롤 멈춤
 
 /* 진단: 오류를 화면에 남긴다 */
@@ -133,6 +134,7 @@ async function ensureSeed() {
     const snap = await get(ref(db, "agents"));
     if (snap.exists()) {
       seeded = true;
+      loaded = true;
       agents = snap.val() || {};
       renderAll();
       resetDailyCounters();
@@ -140,6 +142,7 @@ async function ensureSeed() {
       const seed = SEED_AGENT();
       await set(ref(db, "agents/namu"), seed);
       seeded = true;
+      loaded = true;
       agents = { namu: seed };     // 로컬에 쓴 값으로 즉시 반영
       renderAll();
       resetDailyCounters();
@@ -186,6 +189,7 @@ onValue(ref(db, "agents"), (snap) => {
       return;
     }
     seeded = true;
+    loaded = true;
     agents = snap.val() || {};
     renderAll();
     resetDailyCounters();
@@ -233,7 +237,7 @@ function renderOffice() {
     box.textContent = "";
     const list = byRoom[room].sort(([, a], [, b]) => (a.name || "").localeCompare(b.name || ""));
     if (!list.length) {
-      box.appendChild(el("div", "empty-room", "비어 있음"));
+      box.appendChild(el("div", "empty-room", loaded ? "비어 있음" : "…"));
       continue;
     }
     for (const [id, a] of list) {
@@ -269,7 +273,7 @@ function renderAgentCards() {
     return q || (a.last_assigned_at || 0) - (b.last_assigned_at || 0);
   });
   if (!list.length) {
-    box.appendChild(el("div", "empty", "등록된 피클이 없습니다."));
+    box.appendChild(el("div", "empty", loaded ? "등록된 피클이 없습니다." : "피클 불러오는 중…"));
     return;
   }
   for (const [id, a] of list) {
