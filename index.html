@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성연면 생활정보 | 서산 성연면·테크노밸리 맛집·병원·아이 나들이</title>
+<meta name="description" content="충남 서산시 성연면(서산테크노밸리) 주민을 위한 생활 정보. 성연면 안의 한식·양식·중식·병원·약국·프랜차이즈·운동 시설과, 차로 1~2시간 안에 다녀올 만한 아이 나들이 장소 99곳을 모았습니다.">
+<meta name="theme-color" content="#f5f6f2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="성연면 생활정보 — 우리 동네 맛집·병원·운동부터 아이와 주말 나들이까지">
+<meta property="og:description" content="성연면 주소지 77곳과 성연 출발 차로 1~2시간 아이 나들이 22곳, 총 99곳을 한 장에 정리했습니다.">
+<meta property="og:url" content="https://3733849-ctrl.github.io/seongyeon-life/">
+<meta property="og:site_name" content="성연면 생활정보">
+<meta property="og:image" content="https://3733849-ctrl.github.io/seongyeon-life/banner.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="933">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://3733849-ctrl.github.io/seongyeon-life/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b52'/%3E%3Cpath d='M32 14c-8 0-13 5.5-13 12.5C19 37 32 50 32 50s13-13 13-23.5C45 19.5 40 14 32 14Z' fill='%23fff' opacity='.92'/%3E%3Ccircle cx='32' cy='26' r='4.4' fill='%231f6b52'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#16211c; --ink2:#3d4a44; --muted:#79847e; --muted2:#9aa49e;
+  --paper:#fff; --bg:#f5f6f2; --line:#e3e7e1; --line2:#edf0ea;
+  --green:#1f6b52; --green-d:#155141; --green-s:#e8f2ec; --green-l:#c6ded2;
+  --sh1:0 1px 2px rgba(22,33,28,.05), 0 2px 8px rgba(22,33,28,.04);
+  --sh2:0 2px 6px rgba(22,33,28,.06), 0 14px 30px rgba(22,33,28,.08);
+  --sh3:0 20px 44px rgba(22,33,28,.13);
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink); line-height:1.55;
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-size:15px; letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── hero ───────────────────────────────────────────── */
+.hero{position:relative;background:#10271f;color:#fff;overflow:hidden}
+.hero-visual{position:absolute;inset:0;z-index:0}
+.hero-visual img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+.hero-scrim{position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(11,29,23,0) 0%,rgba(11,29,23,0) 52%,rgba(11,29,23,.38) 100%),
+    linear-gradient(97deg,rgba(12,31,24,.72) 0%,rgba(12,31,24,.46) 26%,rgba(12,31,24,.10) 52%,rgba(12,31,24,0) 72%);
+}
+.hero-inner{position:relative;z-index:1;min-height:clamp(390px,34vw,470px);display:flex;align-items:flex-end;padding-top:60px;padding-bottom:40px}
+.hero-card{width:100%;max-width:620px}
+.kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 15px;padding:6px 13px 6px 10px;border-radius:999px;
+  font-size:12.5px;font-weight:600;letter-spacing:.01em;color:rgba(255,255,255,.94);
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:#93ddb8;box-shadow:0 0 0 3px rgba(147,221,184,.22)}
+.hero h1{margin:0;font-size:clamp(30px,4.1vw,45px);font-weight:800;letter-spacing:-.05em;line-height:1.1;
+  text-shadow:0 2px 20px rgba(0,0,0,.26)}
+.hero h1 .mark{display:inline-block;position:relative}
+.hero h1 .mark::after{content:"";position:absolute;left:0;right:2px;bottom:-.12em;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(147,221,184,.85),rgba(147,221,184,.15))}
+.hero .sub{margin:13px 0 0;max-width:34em;font-size:clamp(13.6px,1.5vw,16.5px);line-height:1.62;color:rgba(255,255,255,.9);text-shadow:0 1px 14px rgba(0,0,0,.3)}
+.hero-stats{display:flex;align-items:stretch;margin:26px 0 0;padding:0;list-style:none}
+.hero-stats li{padding:0 20px;border-left:1px solid rgba(255,255,255,.26);display:flex;flex-direction:column;gap:1px}
+.hero-stats li:first-child{padding-left:0;border-left:0}
+.hero-stats b{font-size:23px;font-weight:750;letter-spacing:-.03em;line-height:1.15}
+.hero-stats b em{font-style:normal;font-size:13px;font-weight:600;margin-left:1px;opacity:.8}
+.hero-stats span{font-size:12px;color:rgba(255,255,255,.78);letter-spacing:.01em}
+
+/* ── sticky toolbar ─────────────────────────────────── */
+.toolbar{position:sticky;top:0;z-index:40;background:rgba(247,248,244,.96);
+  backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);
+  border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+.toolbar .wrap{padding-top:12px;padding-bottom:10px}
+.searchbox{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px;background:#fff;
+  border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh1);
+  transition:border-color .18s ease,box-shadow .18s ease}
+.searchbox:focus-within{border-color:var(--green-l);box-shadow:0 0 0 3px rgba(31,107,82,.1)}
+.searchbox .sic{display:flex;color:var(--muted2);flex:0 0 auto}
+.searchbox input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);outline:none;letter-spacing:-.01em}
+.searchbox input::placeholder{color:#a3ada7}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.searchbox .clear{display:none;flex:0 0 auto;border:0;width:22px;height:22px;border-radius:50%;background:#e6eae4;color:#5f6b64;
+  font-size:14px;line-height:1;cursor:pointer;align-items:center;justify-content:center;padding:0 0 1px}
+.searchbox.has-q .clear{display:flex}
+
+.tabs{display:flex;gap:7px;margin-top:11px;padding:2px 0 3px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:8px 12px 8px 11px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);font:inherit;font-size:13.5px;font-weight:650;
+  letter-spacing:-.02em;white-space:nowrap;cursor:pointer;box-shadow:0 1px 1px rgba(22,33,28,.03);
+  transition:background .16s,border-color .16s,color .16s,transform .16s,box-shadow .16s}
+.tab .ic{width:16px;height:16px;flex:0 0 auto;opacity:.7}
+.tab .num{min-width:20px;text-align:center;font-size:11.5px;font-weight:650;color:var(--muted);background:#f1f3ee;border-radius:999px;padding:1px 6px}
+@media(hover:hover){.tab:hover{border-color:#ccd5cd;background:#fcfcf9;transform:translateY(-1px)}}
+.tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 16px rgba(31,107,82,.24)}
+.tab[aria-selected="true"] .ic{opacity:1}
+.tab[aria-selected="true"] .num{background:rgba(255,255,255,.22);color:#fff}
+.tab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+.kidfilter{display:none;gap:6px;margin-top:9px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.kidfilter::-webkit-scrollbar{display:none}
+.kidfilter.on{display:flex}
+.kidfilter button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;transition:.16s}
+.kidfilter button .n{font-size:11px;color:var(--muted);font-weight:600}
+.kidfilter button[aria-selected="true"]{background:var(--green-s);border-color:var(--green-l);color:var(--green-d)}
+.kidfilter button[aria-selected="true"] .n{color:var(--green)}
+
+/* ── main ───────────────────────────────────────────── */
+main{padding:20px 0 46px}
+.scope{display:flex;gap:12px;padding:14px 16px;margin-bottom:18px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh1)}
+.scope .sico{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--green-s);color:var(--green);display:grid;place-items:center}
+.scope .stx{font-size:13px;line-height:1.62;color:var(--ink2)}
+.scope strong{color:var(--ink);font-weight:700}
+.scope .detail{display:block;margin-top:3px;font-size:12.5px;color:var(--muted)}
+
+.countbar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 2px;margin:0 0 4px}
+.count{margin:0;font-size:13px;color:var(--muted)}
+.count b{color:var(--ink);font-weight:700;font-size:14.5px}
+.upd{font-size:11.5px;color:var(--muted2);white-space:nowrap}
+
+.grp{display:flex;align-items:center;gap:9px;margin:26px 0 12px;font-size:14.5px;font-weight:750;letter-spacing:-.025em;color:var(--ink)}
+.grp:first-of-type{margin-top:14px}
+.grp .gi{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--tint,#f1f3ee);color:var(--c,#3d4a44)}
+.grp .gi svg{width:15px;height:15px}
+.grp .gn{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+.grp .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line) 0%,rgba(227,231,225,0) 100%)}
+
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:590px){.grid{grid-template-columns:1fr 1fr;gap:13px}}
+@media(min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr;gap:15px}}
+
+.card{position:relative;display:flex;flex-direction:column;padding:16px;background:var(--paper);
+  border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh1);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:0 0 3px 3px;
+  background:var(--c,var(--green));opacity:0;transition:opacity .2s ease}
+@media(hover:hover){
+  .card:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:#d8dfd7}
+  .card:hover::before{opacity:.5}
+}
+.card:active{transform:translateY(0);box-shadow:var(--sh2)}
+.card-top{display:flex;align-items:flex-start;gap:11px}
+.card .ico{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--tint,#f1f3ee);color:var(--c,#3d4a44)}
+.card .ico svg{width:19px;height:19px}
+.card-id{flex:1;min-width:0}
+.card h3{margin:0;font-size:16px;font-weight:750;line-height:1.34;letter-spacing:-.028em;color:var(--ink);word-break:keep-all}
+.chip{display:inline-block;max-width:100%;margin-top:5px;padding:2px 7px;border-radius:7px;background:#f2f4ef;color:var(--ink2);
+  font-size:11.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.addr{display:flex;gap:6px;margin:11px 0 0;font-size:12.8px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+.addr svg{flex:0 0 auto;width:13px;height:13px;margin-top:2px;color:var(--muted2)}
+.addr .jibun{margin-left:4px;font-size:12px;color:var(--muted2)}
+.facts{display:flex;flex-direction:column;gap:5px;margin:11px 0 0;padding:10px 0 0;border-top:1px dashed var(--line2)}
+.facts>div{display:flex;gap:8px;font-size:12.8px;line-height:1.5}
+.facts dt{flex:0 0 30px;font-size:12px;color:var(--muted)}
+.facts dd{flex:1;margin:0;color:var(--ink2);word-break:keep-all}
+.facts dd.na{color:var(--muted2)}
+.desc{margin:11px 0 0;font-size:13.2px;line-height:1.66;color:var(--ink2);word-break:keep-all}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:7px;background:#f2f4ef;color:var(--ink2);
+  font-size:11.5px;font-weight:650;letter-spacing:-.01em}
+.badge svg{width:12px;height:12px}
+.badge.time{background:var(--green-s);color:var(--green-d)}
+.badge.h2b{background:#edf1f9;color:#3a4f86}
+.acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:15px}
+.btn{flex:1 1 auto;min-width:82px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 8px;
+  border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink2);text-decoration:none;
+  font-size:12.8px;font-weight:650;letter-spacing:-.02em;white-space:nowrap;
+  transition:background .16s,border-color .16s,color .16s,box-shadow .16s,transform .16s}
+.btn svg{width:14px;height:14px;opacity:.75;flex:0 0 auto}
+@media(hover:hover){.btn:hover{border-color:#ccd5cd;background:#fafaf6;color:var(--ink)}}
+.btn.solid{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 12px rgba(31,107,82,.18)}
+.btn.solid svg{opacity:.92}
+@media(hover:hover){.btn.solid:hover{background:var(--green-d);border-color:var(--green-d);color:#fff;box-shadow:0 6px 16px rgba(31,107,82,.24)}}
+.btn .brand{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.btn .brand.k{background:#e0b400}
+.btn .brand.n{background:#03a94d}
+.btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+.empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:56px 20px;border:1px dashed var(--line);border-radius:18px;background:#fff;color:var(--muted);text-align:center}
+.empty svg{width:30px;height:30px;color:var(--muted2)}
+.empty p{margin:0;font-size:14px}
+
+.extra{margin:14px 0 0;padding:13px 16px;border:1px dashed #d8ddd5;border-radius:14px;background:#fbfbf8;font-size:12.8px;line-height:1.66;color:var(--ink2)}
+.extra b{color:var(--ink);font-weight:700}
+
+.notes{margin-top:38px;padding:20px 20px 18px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh1)}
+.notes h4{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13.5px;font-weight:750;color:var(--ink);letter-spacing:-.02em}
+.notes h4 svg{width:15px;height:15px;color:var(--muted)}
+.notes ul{margin:0;padding-left:17px;font-size:12.6px;line-height:1.75;color:var(--muted)}
+.notes li{margin:3px 0}
+.notes b{color:var(--ink2);font-weight:650}
+
+footer{padding:26px 0 40px;font-size:12px;color:var(--muted2)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer .fl{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--muted)}
+footer .fdot{width:5px;height:5px;border-radius:50%;background:var(--green-l)}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+
+@media(max-width:860px){
+  .hero{background:var(--bg);color:var(--ink);overflow:visible}
+  .hero-visual{position:relative;inset:auto;height:250px}
+  .hero-visual img{object-position:center 42%}
+  .hero-scrim{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(245,246,242,0) 56%,rgba(245,246,242,.55) 86%,var(--bg) 100%)}
+  .hero-inner{display:block;min-height:0;padding-top:0;padding-bottom:4px}
+  .hero-card{width:auto;max-width:none;margin-top:-18px;padding:20px 18px 18px;background:rgba(255,255,255,.97);
+    border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:var(--sh3);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .kicker{margin-bottom:11px;padding:5px 11px 5px 8px;font-size:11.8px;color:var(--green-d);
+    background:var(--green-s);border-color:var(--green-l);backdrop-filter:none;text-shadow:none}
+  .kicker .dot{background:var(--green);box-shadow:0 0 0 3px rgba(31,107,82,.12)}
+  .hero h1{font-size:26px;letter-spacing:-.045em;text-shadow:none}
+  .hero h1 .mark::after{height:2px;bottom:-.14em;opacity:.85}
+  .hero .sub{margin-top:9px;max-width:none;font-size:13.6px;color:var(--ink2);text-shadow:none;line-height:1.58}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:15px}
+  .hero-stats li{padding:8px 9px;border-left:0;border:1px solid var(--line2);border-radius:12px;background:#f8f9f5;gap:0}
+  .hero-stats b{font-size:17px;letter-spacing:-.02em}
+  .hero-stats b em{font-size:11px;opacity:.65}
+  .hero-stats span{font-size:11px;color:var(--muted)}
+  .tabs{-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),transparent 100%);
+        mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),transparent 100%)}
+  .card{padding:15px;border-radius:16px}
+  .card h3{font-size:15.5px}
+  .acts{gap:6px}
+  .btn{font-size:12.4px;padding:9px 6px;min-width:78px}
+  .notes{padding:18px 16px 16px;border-radius:16px}
+  main{padding-top:16px}
+}
+@media(max-width:400px){
+  .tab{font-size:13px;padding:7px 11px 7px 10px}
+  .btn{min-width:72px;font-size:12px;gap:4px}
+  .btn svg{width:13px;height:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-visual">
+    <img src="./banner.jpg" alt="햇살 좋은 신도시 산책로를 가족이 걷는 모습을 그린 일러스트" width="1400" height="933" fetchpriority="high" decoding="async">
+    <div class="hero-scrim"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-card">
+      <p class="kicker"><span class="dot"></span>충남 서산시 성연면 · 서산테크노밸리</p>
+      <h1><span class="mark">성연면 생활정보</span></h1>
+      <p class="sub">우리 동네 맛집·병원·운동부터 아이와 주말 나들이까지</p>
+      <ul class="hero-stats">
+        <li><b>99<em>곳</em></b><span>모두 정리</span></li>
+        <li><b>77<em>곳</em></b><span>성연면 주소지</span></li>
+        <li><b>22<em>곳</em></b><span>아이 나들이</span></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="searchbox" id="searchbox">
+      <span class="sic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.7 15.7 4.6 4.6"/></svg></span>
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상호·메뉴·지역 검색 (예: 국밥, 소아과)" aria-label="검색">
+      <button class="clear" id="clear" type="button" aria-label="검색어 지우기">×</button>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
+    <div class="kidfilter" id="kidfilter" role="group" aria-label="나들이 거리"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="scope" id="scope"></div>
+  <div class="countbar">
+    <p class="count" id="count"></p>
+    <span class="upd">2026.12.01 기준</span>
+  </div>
+  <div id="list"></div>
+
+  <div class="notes">
+    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.8v.1"/></svg>이 정보에 대해</h4>
+    <ul>
+      <li>성연면 카테고리(한식·양식·중식·병원·약국·프랜차이즈·운동)는 <b>주소가 ‘충남 서산시 성연면’인 곳만</b> 넣었습니다. 테크노밸리 상가, 오사리·왕정리·일람리·평리 일대가 포함됩니다.</li>
+      <li>상호·주소·전화·영업시간은 카카오맵 등록 정보를 기준으로 2026년 12월 1일에 확인했습니다. 등록되지 않은 영업시간은 ‘확인 필요’로 표시했습니다.</li>
+      <li>아이 나들이의 차량 소요시간은 성연면(성연3로 53 일대) 출발 기준 내비게이션(TMAP) 예상 시간입니다. 토요일 오전 10시 출발로 계산했으며, 실제 도로 상황에 따라 달라집니다.</li>
+      <li>입장료·운영시간은 각 시설의 공식 안내를 2026년 12월에 확인한 값입니다. 계절·행사에 따라 바뀌므로 방문 전에 한 번 더 확인하세요.</li>
+      <li>이 페이지는 시안(試案)입니다. 실제 운영 시에는 폐업·신규 매장, 요금 변경을 정기적으로 반영해야 합니다.</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="fl"><span class="fdot"></span>성연면 생활정보 · 2026.12.01 기준</span>
+    <span>지도 링크는 카카오맵·네이버지도로 연결됩니다. <a href="#top" id="totop">맨 위로</a></span>
+  </div>
+</footer>
+
+<script>
+const DATA = {"places":[{"n":"시골밥상&구구돈","sub":"한식·고기","addr":"충남 서산시 성연면 신당1로 38","jibun":"평리 133-2","tel":"041-669-9990","hours":"매일 10:30~21:00","desc":"시골밥상과 고기 구이를 함께 내는 집. 평리 주택가 쪽, 오전 10시 30분부터.","tags":"시골밥상 구구돈 고기 구이 백반 평리 신당1로 점심","kakao":"https://place.map.kakao.com/661538851","naver":"https://map.naver.com/p/search/%EC%8B%9C%EA%B3%A8%EB%B0%A5%EC%83%81%26%EA%B5%AC%EA%B5%AC%EB%8F%88%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"korean","order":0},{"n":"귀빈정","sub":"한식·해물","addr":"충남 서산시 성연면 성연2로 46-9 1층","jibun":"오사리 1657","tel":"041-663-0365","hours":"매일 10:00~21:00 · 일 휴무","desc":"해물·생선 요리 위주. 성연2로 상권 안쪽, 일요일은 쉰다.","tags":"귀빈정 해물 생선 회 매운탕 성연2로 오사리","kakao":"https://place.map.kakao.com/1771350136","naver":"https://map.naver.com/p/search/%EA%B7%80%EB%B9%88%EC%A0%95%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"korean","order":1},{"n":"원동쭈꾸미","sub":"한식·쭈꾸미","addr":"충남 서산시 성연면 성연2로 14 1층","jibun":"오사리 1762","tel":"041-665-6155","hours":"매일 11:00~22:00 · 일 휴무","desc":"쭈꾸미 볶음 전문. 성연2로 골목, 일요일 휴무.","tags":"원동쭈꾸미 쭈꾸미 볶음 성연2로 오사리 매운","kakao":"https://place.map.kakao.com/619610153","naver":"https://map.naver.com/p/search/%EC%9B%90%EB%8F%99%EC%AD%88%EA%BE%B8%EB%AF%B8%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"korean","order":2},{"n":"할아바이순대국","sub":"한식·순대국","addr":"충남 서산시 성연면 성연2로 10-1","jibun":"오사리 1770","tel":"041-665-2661","hours":"매일 07:00~22:00 · 일 휴무","desc":"순대국 전문으로 아침 7시에 연다. 일요일은 쉰다.","tags":"할아바이 순대국 순대 해장 아침 성연2로 오사리","kakao":"https://place.map.kakao.com/1513423791","naver":"https://map.naver.com/p/search/%ED%95%A0%EC%95%84%EB%B0%94%EC%9D%B4%EC%88%9C%EB%8C%80%EA%B5%AD%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"korean","order":3},{"n":"전주현대옥 서산테크노밸리점","sub":"한식·국밥","addr":"충남 서산시 성연면 성연2로 6 1층","jibun":"오사리 1784","tel":"041-662-1981","hours":"매일 07:00~20:30 · 금 휴무","desc":"전주식 콩나물국밥 프랜차이즈. 아침 7시 오픈, 금요일 휴무.","tags":"전주현대옥 콩나물국밥 국밥 아침 성연2로 오사리","kakao":"https://place.map.kakao.com/566874566","naver":"https://map.naver.com/p/search/%EC%A0%84%EC%A3%BC%ED%98%84%EB%8C%80%EC%98%A5%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"korean","order":4},{"n":"이화수전통육개장 서산테크노벨리점","sub":"한식·육개장","addr":"충남 서산시 성연면 성연4로 46 e편한세상 상가동 106, 107호","jibun":"왕정리 725","tel":"041-669-5004","hours":"매일 10:00~22:00","desc":"육개장 전문 프랜차이즈. e편한세상 상가, 매일 10시~22시.","tags":"이화수 육개장 국밥 성연4로 왕정리 e편한세상","kakao":"https://place.map.kakao.com/1953909486","naver":"https://map.naver.com/p/search/%EC%9D%B4%ED%99%94%EC%88%98%EC%A0%84%ED%86%B5%EC%9C%A1%EA%B0%9C%EC%9E%A5%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B2%A8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"korean","order":5},{"n":"자연정가 양평해장국 서산점","sub":"한식·해장국","addr":"충남 서산시 성연면 성연2로 30 1층","jibun":"오사리 1736","tel":"041-663-7790","hours":"월·수·목·금·토 07:00~24:00 · 일 07:00~22:00 · 화 휴무","desc":"해장국 계열로 아침 7시부터 늦은 밤까지. 화요일 휴무.","tags":"양평해장국 해장국 선지국 성연2로 오사리 아침","kakao":"https://place.map.kakao.com/144168603","naver":"https://map.naver.com/p/search/%EC%9E%90%EC%97%B0%EC%A0%95%EA%B0%80%20%EC%96%91%ED%8F%89%ED%95%B4%EC%9E%A5%EA%B5%AD%20%EC%84%9C%EC%82%B0%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"korean","order":6},{"n":"백년손님서서갈비 서산성연점","sub":"한식·갈비","addr":"충남 서산시 성연면 성연1로 21 1층","jibun":"오사리 1661","tel":"041-669-4492","hours":"매일 11:00~22:00","desc":"갈비 구이 전문. 성연1로, 매일 11시~22시.","tags":"백년손님 서서갈비 갈비 구이 성연1로 오사리 저녁","kakao":"https://place.map.kakao.com/1395270979","naver":"https://map.naver.com/p/search/%EB%B0%B1%EB%85%84%EC%86%90%EB%8B%98%EC%84%9C%EC%84%9C%EA%B0%88%EB%B9%84%20%EC%84%9C%EC%82%B0%EC%84%B1%EC%97%B0%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"korean","order":7},{"n":"전설의정육식당","sub":"한식·정육식당","addr":"충남 서산시 성연면 성연2로 46-9","jibun":"오사리 1657","tel":"041-665-8458","hours":"월~금 12:00~23:00 · 토 10:00~22:00 · 일 휴무","desc":"정육식당 형태로 고기를 사서 구워 먹는 집. 성연2로 46-9, 일요일 휴무.","tags":"전설의 정육식당 고기 삼겹살 목살 성연2로 오사리","kakao":"https://place.map.kakao.com/176280257","naver":"https://map.naver.com/p/search/%EC%A0%84%EC%84%A4%EC%9D%98%EC%A0%95%EC%9C%A1%EC%8B%9D%EB%8B%B9%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"korean","order":8},{"n":"원할머니보쌈족발 서산테크노밸리점","sub":"한식·보쌈족발","addr":"충남 서산시 성연면 성연3로 99","jibun":"오사리 1789","tel":"041-666-1522","hours":"매일 10:00~22:00 · 월 휴무","desc":"보쌈·족발 프랜차이즈. 성연3로 99, 월요일 휴무.","tags":"원할머니 보쌈 족발 포장 성연3로 오사리","kakao":"https://place.map.kakao.com/99660421","naver":"https://map.naver.com/p/search/%EC%9B%90%ED%95%A0%EB%A8%B8%EB%8B%88%EB%B3%B4%EC%8C%88%EC%A1%B1%EB%B0%9C%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"korean","order":9},{"n":"엄마손칼국수","sub":"한식·칼국수","addr":"충남 서산시 성연면 성연로 214 1층","jibun":"평리 292-20","tel":"041-664-5333","hours":"월~토 07:00~20:00 · 일 07:00~15:00 · 연중무휴","desc":"칼국수 전문. 성연로 평리 구간, 아침 7시에 연다.","tags":"엄마손 칼국수 국수 만두 성연로 평리 점심","kakao":"https://place.map.kakao.com/16029262","naver":"https://map.naver.com/p/search/%EC%97%84%EB%A7%88%EC%86%90%EC%B9%BC%EA%B5%AD%EC%88%98%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"korean","order":10},{"n":"서현이네한식뷔페","sub":"한식·뷔페","addr":"충남 서산시 성연면 충의로 755","jibun":"오사리 24","tel":"041-663-5844","hours":"매일 10:00~21:00 · 일 휴무","desc":"한식 뷔페. 충의로 755 큰 건물, 일요일 휴무.","tags":"서현이네 한식뷔페 뷔페 충의로 오사리 점심 가족","kakao":"https://place.map.kakao.com/186842798","naver":"https://map.naver.com/p/search/%EC%84%9C%ED%98%84%EC%9D%B4%EB%84%A4%ED%95%9C%EC%8B%9D%EB%B7%94%ED%8E%98%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"korean","order":11},{"n":"도미노피자 서산테크노밸리점","sub":"피자","addr":"충남 서산시 성연면 성연4로 27-28 유림빌딩 1층","jibun":"일람리 1100","tel":"041-920-3600","hours":"매일 11:30~21:30","desc":"피자 배달·포장 프랜차이즈. 유림빌딩 1층, 매일 11시 30분~21시 30분.","tags":"도미노 피자 배달 포장 성연4로 일람리 유림빌딩","kakao":"https://place.map.kakao.com/2133006190","naver":"https://map.naver.com/p/search/%EB%8F%84%EB%AF%B8%EB%85%B8%ED%94%BC%EC%9E%90%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"western","order":0},{"n":"피자스쿨 서산성연점","sub":"피자","addr":"충남 서산시 성연면 성연3로 57-30 고운라피네 서산테크노밸리 2동 104호","jibun":"일람리 1089","tel":"041-666-6888","hours":null,"desc":"가성비 피자 프랜차이즈. 고운라피네 상가 2동.","tags":"피자스쿨 피자 가성비 성연3로 일람리 고운라피네","kakao":"https://place.map.kakao.com/1065251445","naver":"https://map.naver.com/p/search/%ED%94%BC%EC%9E%90%EC%8A%A4%EC%BF%A8%20%EC%84%9C%EC%82%B0%EC%84%B1%EC%97%B0%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"western","order":1},{"n":"반올림피자 충남서산테크노벨리점","sub":"피자","addr":"충남 서산시 성연면 성연2로 45 이안큐브 2층 235~236호","jibun":"오사리 1645","tel":"041-662-6634","hours":"매일 12:00~23:00","desc":"이안큐브 2층. 매일 낮 12시~밤 11시.","tags":"반올림피자 피자 성연2로 오사리 이안큐브","kakao":"https://place.map.kakao.com/24977263","naver":"https://map.naver.com/p/search/%EB%B0%98%EC%98%AC%EB%A6%BC%ED%94%BC%EC%9E%90%20%EC%B6%A9%EB%82%A8%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B2%A8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"western","order":2},{"n":"프레드피자 서산테크노밸리점","sub":"피자","addr":"충남 서산시 성연면 성연4로 10 서산테크노밸리예다음아파트 상가동 1층 105호","jibun":"일람리 1134","tel":"041-664-0898","hours":"매일 11:00~23:00","desc":"예다음아파트 상가 1층, 11시~23시.","tags":"프레드피자 피자 성연4로 일람리 예다음아파트","kakao":"https://place.map.kakao.com/1406086897","naver":"https://map.naver.com/p/search/%ED%94%84%EB%A0%88%EB%93%9C%ED%94%BC%EC%9E%90%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"western","order":3},{"n":"몽s피자 서산성연점","sub":"피자","addr":"충남 서산시 성연면 성연5로 29-1 1층","jibun":"일람리 184-1","tel":"041-429-9229","hours":"매일 11:00~01:00","desc":"골든빌 1층. 밤 1시까지 해 늦은 저녁에도 열려 있다.","tags":"몽스피자 피자 성연5로 일람리 골든빌 심야","kakao":"https://place.map.kakao.com/434335787","naver":"https://map.naver.com/p/search/%EB%AA%BDs%ED%94%BC%EC%9E%90%20%EC%84%9C%EC%82%B0%EC%84%B1%EC%97%B0%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"western","order":4},{"n":"피자닭터 서산성연점","sub":"피자·치킨","addr":"충남 서산시 성연면 성연3로 36 이안서산테크노벨리아파트 상가동 지하1층 111호","jibun":"왕정리 719","tel":"041-429-0170","hours":"월~토 16:00~01:40 · 일 15:00~01:00","desc":"피자와 치킨을 같이 파는 집. 오후 4시 이후 영업.","tags":"피자닭터 피자 치킨 이안아파트 성연3로 왕정리 저녁","kakao":"https://place.map.kakao.com/1083512873","naver":"https://map.naver.com/p/search/%ED%94%BC%EC%9E%90%EB%8B%AD%ED%84%B0%20%EC%84%9C%EC%82%B0%EC%84%B1%EC%97%B0%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"western","order":5},{"n":"프랭크버거 서산성연점","sub":"수제버거","addr":"충남 서산시 성연면 성연3로 105","jibun":"오사리 1787","tel":"041-681-6705","hours":"매일 11:00~22:00","desc":"수제버거 프랜차이즈. 성연3로 105, 매일 11시~22시.","tags":"프랭크버거 수제버거 버거 성연3로 오사리","kakao":"https://place.map.kakao.com/1876484231","naver":"https://map.naver.com/p/search/%ED%94%84%EB%9E%AD%ED%81%AC%EB%B2%84%EA%B1%B0%20%EC%84%9C%EC%82%B0%EC%84%B1%EC%97%B0%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"western","order":6},{"n":"경양돈가스","sub":"돈가스","addr":"충남 서산시 성연면 성연5로 92-7 1층","jibun":"일람리 1077","tel":"041-681-0455","hours":"월~금 09:30~23:00 · 토~일 09:30~20:00","desc":"돈가스·우동집. 평일은 밤 11시까지 연다.","tags":"경양돈가스 돈까스 우동 성연5로 일람리","kakao":"https://place.map.kakao.com/341863187","naver":"https://map.naver.com/p/search/%EA%B2%BD%EC%96%91%EB%8F%88%EA%B0%80%EC%8A%A4%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"western","order":7},{"n":"하루엔소쿠 성연테크노밸리점","sub":"돈가스·우동","addr":"충남 서산시 성연면 성연4로 28 상가동","jibun":"일람리 1129","tel":"041-666-2233","hours":"매일 11:00~21:00","desc":"일본식 돈가스·우동 프랜차이즈. 성연4로 28 상가동.","tags":"하루엔소쿠 돈까스 우동 일본식 성연4로 일람리","kakao":"https://place.map.kakao.com/1749927030","naver":"https://map.naver.com/p/search/%ED%95%98%EB%A3%A8%EC%97%94%EC%86%8C%EC%BF%A0%20%EC%84%B1%EC%97%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"western","order":8},{"n":"혜화동돈까스극장 서산테크노밸리점","sub":"돈가스","addr":"충남 서산시 성연면 성연1로 16","jibun":"오사리 1727","tel":"041-664-5070","hours":"매일 10:00~20:00 · 목 휴무","desc":"돈가스 전문. 목요일 휴무, 10시~20시.","tags":"혜화동 돈까스극장 돈까스 성연1로 오사리","kakao":"https://place.map.kakao.com/383991934","naver":"https://map.naver.com/p/search/%ED%98%9C%ED%99%94%EB%8F%99%EB%8F%88%EA%B9%8C%EC%8A%A4%EA%B7%B9%EC%9E%A5%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"western","order":9},{"n":"광동성","sub":"중화요리","addr":"충남 서산시 성연면 성연3로 119 1층","jibun":"오사리 1669","tel":"041-663-1789","hours":"매일 10:30~19:20 · 화 휴무","desc":"중화요리집. 성연3로 119, 화요일 휴무.","tags":"광동성 중화요리 짜장 짬뽕 성연3로 오사리","kakao":"https://place.map.kakao.com/169248968","naver":"https://map.naver.com/p/search/%EA%B4%91%EB%8F%99%EC%84%B1%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"chinese","order":0},{"n":"보배반점 서산성연점","sub":"중화요리","addr":"충남 서산시 성연면 성연1로 10 1층 103,104호","jibun":"오사리 1674","tel":"041-429-0888","hours":"매일 11:00~21:30 · 화 휴무","desc":"짬뽕·탕수육 계열 중식. 성연1로 10, 화요일 휴무.","tags":"보배반점 짬뽕 탕수육 중식 성연1로 오사리","kakao":"https://place.map.kakao.com/1713004387","naver":"https://map.naver.com/p/search/%EB%B3%B4%EB%B0%B0%EB%B0%98%EC%A0%90%20%EC%84%9C%EC%82%B0%EC%84%B1%EC%97%B0%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"chinese","order":1},{"n":"화룡교동짬뽕","sub":"짬뽕","addr":"충남 서산시 성연면 성연3로 123 1층 109호","jibun":"오사리 1629","tel":"041-664-0205","hours":"매일 09:00~18:00 · 수 휴무","desc":"짬뽕 전문. 성연3로 123, 수요일 휴무.","tags":"화룡교동짬뽕 짬뽕 중식 성연3로 오사리","kakao":"https://place.map.kakao.com/1597505786","naver":"https://map.naver.com/p/search/%ED%99%94%EB%A3%A1%EA%B5%90%EB%8F%99%EC%A7%AC%EB%BD%95%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"chinese","order":2},{"n":"정원","sub":"중화요리","addr":"충남 서산시 성연면 두치로 6 1층","jibun":"평리 289-9","tel":"041-669-1749","hours":null,"desc":"중국요리집. 두치로 6, 성연면 중심가(평리).","tags":"정원 중화요리 중국집 두치로 평리","kakao":"https://place.map.kakao.com/349453650","naver":"https://map.naver.com/p/search/%EC%A0%95%EC%9B%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"chinese","order":3},{"n":"라이라이수타면","sub":"수타면","addr":"충남 서산시 성연면 충의로 755","jibun":"오사리 24","tel":"041-668-7667","hours":null,"desc":"수타면·중화요리. 충의로 755 건물 안.","tags":"라이라이 수타면 중화요리 충의로 오사리","kakao":"https://place.map.kakao.com/1407007721","naver":"https://map.naver.com/p/search/%EB%9D%BC%EC%9D%B4%EB%9D%BC%EC%9D%B4%EC%88%98%ED%83%80%EB%A9%B4%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"chinese","order":4},{"n":"가향양꼬치&마라탕","sub":"양꼬치·마라탕","addr":"충남 서산시 성연면 성연2로 10-8 1층","jibun":"오사리 1776","tel":"041-662-1755","hours":"매일 15:00~23:00","desc":"양꼬치와 마라탕을 같이 하는 집. 오후 3시부터.","tags":"가향 양꼬치 마라탕 성연2로 오사리 저녁","kakao":"https://place.map.kakao.com/514137679","naver":"https://map.naver.com/p/search/%EA%B0%80%ED%96%A5%EC%96%91%EA%BC%AC%EC%B9%98%26%EB%A7%88%EB%9D%BC%ED%83%95%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"chinese","order":5},{"n":"마부마라탕 서산성연점","sub":"마라탕","addr":"충남 서산시 성연면 성연4로 27-22 1층 102호","jibun":"일람리 1102","tel":"041-669-5030","hours":"매일 11:00~21:30","desc":"마라탕 전문. 매일 11시~21시 30분.","tags":"마부 마라탕 마라탕 성연4로 일람리","kakao":"https://place.map.kakao.com/1928716736","naver":"https://map.naver.com/p/search/%EB%A7%88%EB%B6%80%EB%A7%88%EB%9D%BC%ED%83%95%20%EC%84%9C%EC%82%B0%EC%84%B1%EC%97%B0%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"chinese","order":6},{"n":"부원양꼬치","sub":"양꼬치","addr":"충남 서산시 성연면 성연5로 29-1 1층","jibun":"일람리 184-1","tel":"041-669-6888","hours":"매일 14:00~23:30 · 일 휴무","desc":"양꼬치집. 오후 2시부터 밤 11시 30분, 일요일 휴무.","tags":"부원 양꼬치 중식 성연5로 일람리 저녁","kakao":"https://place.map.kakao.com/737979898","naver":"https://map.naver.com/p/search/%EB%B6%80%EC%9B%90%EC%96%91%EA%BC%AC%EC%B9%98%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"chinese","order":7},{"n":"탕화쿵푸 서산테크노밸리점","sub":"마라탕","addr":"충남 서산시 성연면 성연3로 29","jibun":"일람리 1109","tel":"","hours":"매일 11:00~23:00","desc":"마라탕 프랜차이즈. 성연3로 29, 11시~23시.","tags":"탕화쿵푸 마라탕 프랜차이즈 성연3로 일람리","kakao":"https://place.map.kakao.com/601594058","naver":"https://map.naver.com/p/search/%ED%83%95%ED%99%94%EC%BF%B5%ED%91%B8%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"chinese","order":8},{"n":"온소아청소년과의원","sub":"소아청소년과","addr":"충남 서산시 성연면 성연3로 53 4층 401호","jibun":"일람리 1091","tel":"041-429-0025","hours":"월~금 08:30~19:30 · 토 08:30~13:30 · 일 휴무","desc":"성연면 유일하게 확인된 소아청소년과. 평일 19시 30분, 토요일 13시 30분까지.","tags":"온소아청소년과 소아과 아이 감기 예방접종 성연3로 일람리","kakao":"https://place.map.kakao.com/210347349","naver":"https://map.naver.com/p/search/%EC%98%A8%EC%86%8C%EC%95%84%EC%B2%AD%EC%86%8C%EB%85%84%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"medical","order":0},{"n":"성연한의원","sub":"한의원","addr":"충남 서산시 성연면 성연1로 16 1층 101~102호","jibun":"오사리 1727","tel":"041-669-0153","hours":"월~금 09:00~19:00 · 토 09:00~14:00 · 일 휴무","desc":"한의원. 성연1로 16 1층, 평일 19시까지.","tags":"성연한의원 한의원 침 한약 성연1로 오사리","kakao":"https://place.map.kakao.com/1229559383","naver":"https://map.naver.com/p/search/%EC%84%B1%EC%97%B0%ED%95%9C%EC%9D%98%EC%9B%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"medical","order":1},{"n":"경희리본한의원","sub":"한의원","addr":"충남 서산시 성연면 성연3로 53 스타빌딩 3층 302호","jibun":"일람리 1091","tel":"041-429-0020","hours":"월~금 09:00~19:00 · 토 09:00~13:00","desc":"한의원. 스타빌딩 3층, 토요일은 13시까지.","tags":"경희리본 한의원 침 첩약 스타빌딩 성연3로 일람리","kakao":"https://place.map.kakao.com/1641390117","naver":"https://map.naver.com/p/search/%EA%B2%BD%ED%9D%AC%EB%A6%AC%EB%B3%B8%ED%95%9C%EC%9D%98%EC%9B%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"medical","order":2},{"n":"우리연합치과의원","sub":"치과","addr":"충남 서산시 성연면 성연3로 51 201호","jibun":"일람리 1092","tel":"041-662-2875","hours":"일 휴무 · 평일 진료시간은 매장 확인","desc":"치과. 성연3로 51 2층.","tags":"우리연합치과 치과 임플란트 교정 성연3로 일람리","kakao":"https://place.map.kakao.com/772630968","naver":"https://map.naver.com/p/search/%EC%9A%B0%EB%A6%AC%EC%97%B0%ED%95%A9%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"medical","order":3},{"n":"성연수치과의원","sub":"치과","addr":"충남 서산시 성연면 성연3로 53 2층","jibun":"일람리 1091","tel":"041-429-0429","hours":"월~금 09:00~18:30 · 토 09:00~13:00","desc":"치과. 스타빌딩 2층, 토요일 오전 진료.","tags":"성연수치과 치과 스타빌딩 성연3로 일람리","kakao":"https://place.map.kakao.com/564543079","naver":"https://map.naver.com/p/search/%EC%84%B1%EC%97%B0%EC%88%98%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"medical","order":4},{"n":"성연보건지소","sub":"보건지소","addr":"충남 서산시 성연면 마루들길 15","jibun":"성연면","tel":"041-662-8048","hours":"평일 09:00~18:00 · 점심 12:00~13:00","desc":"공공 보건기관. 예방접종·건강상담, 평일만 운영.","tags":"성연보건지소 보건소 예방접종 마루들길 공공","kakao":"https://map.kakao.com/link/search/%EC%84%B1%EC%97%B0%EB%B3%B4%EA%B1%B4%EC%A7%80%EC%86%8C%20%EC%84%9C%EC%82%B0","naver":"https://map.naver.com/p/search/%EC%84%B1%EC%97%B0%EB%B3%B4%EA%B1%B4%EC%A7%80%EC%86%8C%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"medical","order":5},{"n":"보룡약국","sub":"약국","addr":"충남 서산시 성연면 성연3로 45 테크노프라자 1층 103호","jibun":"일람리 1094","tel":"041-666-0995","hours":"월~금 08:30~19:30 · 토 08:30~14:30 · 일 휴무","desc":"약국. 테크노프라자 1층, 평일 19시 30분까지.","tags":"보룡약국 약국 테크노프라자 성연3로 일람리 처방","kakao":"https://place.map.kakao.com/1991656714","naver":"https://map.naver.com/p/search/%EB%B3%B4%EB%A3%A1%EC%95%BD%EA%B5%AD%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"medical","order":6},{"n":"솔내음약국","sub":"약국","addr":"충남 서산시 성연면 성연3로 53 스타빌딩 102호","jibun":"일람리 1091","tel":"041-663-0615","hours":"월~금 09:00~20:00 · 토 09:00~13:00","desc":"약국. 스타빌딩 102호, 평일 20시까지.","tags":"솔내음약국 약국 스타빌딩 성연3로 일람리","kakao":"https://place.map.kakao.com/1373296282","naver":"https://map.naver.com/p/search/%EC%86%94%EB%82%B4%EC%9D%8C%EC%95%BD%EA%B5%AD%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"medical","order":7},{"n":"성연파란약국","sub":"약국","addr":"충남 서산시 성연면 성연4로 27-20 유타워 1층 108호","jibun":"일람리 1103","tel":"041-429-2333","hours":"월~금 08:30~19:30 · 토 08:30~13:30","desc":"약국. 유타워 1층, 토요일 13시 30분까지.","tags":"성연파란약국 약국 유타워 성연4로 일람리","kakao":"https://place.map.kakao.com/919601519","naver":"https://map.naver.com/p/search/%EC%84%B1%EC%97%B0%ED%8C%8C%EB%9E%80%EC%95%BD%EA%B5%AD%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"medical","order":8},{"n":"성일약방","sub":"약국","addr":"충남 서산시 성연면 성연로 214-1","jibun":"평리 290-2","tel":"","hours":null,"desc":"성연로 평리 구간의 약방. 영업시간은 매장 확인 필요.","tags":"성일약방 약방 약국 성연로 평리","kakao":"https://place.map.kakao.com/27027008","naver":"https://map.naver.com/p/search/%EC%84%B1%EC%9D%BC%EC%95%BD%EB%B0%A9%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"medical","order":9},{"n":"스타벅스 서산테크노밸리점","sub":"카페","addr":"충남 서산시 성연면 성연4로 27-14 세도주차타워 1층","jibun":"일람리 1113","tel":"1522-3232","hours":"매일 07:00~22:00","desc":"스타벅스. 세도주차타워 1층, 매일 7시~22시.","tags":"스타벅스 커피 카페 성연4로 일람리 세도주차타워","kakao":"https://place.map.kakao.com/143080039","naver":"https://map.naver.com/p/search/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":0},{"n":"메가MGC커피 서산테크노밸리점","sub":"카페","addr":"충남 서산시 성연면 성연3로 45 테크노프라자 1층 101호","jibun":"일람리 1094","tel":"041-681-3305","hours":"매일 08:00~22:00","desc":"메가커피. 테크노프라자 1층, 8시~22시.","tags":"메가MGC 메가커피 커피 테크노프라자 성연3로 일람리","kakao":"https://place.map.kakao.com/798875267","naver":"https://map.naver.com/p/search/%EB%A9%94%EA%B0%80MGC%EC%BB%A4%ED%94%BC%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":1},{"n":"컴포즈커피 서산테크노밸리점","sub":"카페","addr":"충남 서산시 성연면 성연3로 36 이안서산테크노밸리아파트 근린생활시설 1동 1층 101~102호","jibun":"왕정리 719","tel":"041-429-2200","hours":"매일 08:00~21:00","desc":"컴포즈커피. 이안아파트 상가 1층, 8시~21시.","tags":"컴포즈커피 컴포즈 커피 이안아파트 성연3로 왕정리","kakao":"https://place.map.kakao.com/1806051853","naver":"https://map.naver.com/p/search/%EC%BB%B4%ED%8F%AC%EC%A6%88%EC%BB%A4%ED%94%BC%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":2},{"n":"이디야커피 서산테크노밸리점","sub":"카페","addr":"충남 서산시 성연면 성연1로 21 1층","jibun":"오사리 1661","tel":"041-663-3827","hours":"월~금 08:00~23:00 · 토~일 09:00~23:00","desc":"이디야커피. 성연1로 21, 밤 11시까지.","tags":"이디야 이디야커피 커피 성연1로 오사리","kakao":"https://place.map.kakao.com/2139037056","naver":"https://map.naver.com/p/search/%EC%9D%B4%EB%94%94%EC%95%BC%EC%BB%A4%ED%94%BC%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":3},{"n":"천씨씨커피 서산테크노밸리점","sub":"카페","addr":"충남 서산시 성연면 성연1로 16 1층 105호","jibun":"오사리 1727","tel":"041-429-0107","hours":"매일 08:00~22:00","desc":"천씨씨커피. 성연1로 16 1층.","tags":"천씨씨커피 커피 성연1로 오사리","kakao":"https://place.map.kakao.com/1795490721","naver":"https://map.naver.com/p/search/%EC%B2%9C%EC%94%A8%EC%94%A8%EC%BB%A4%ED%94%BC%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":4},{"n":"파우스542베이커리카페","sub":"베이커리카페","addr":"충남 서산시 성연면 생동사동길 224-16 1층","jibun":"오사리 1813","tel":"010-8022-0542","hours":"매일 10:00~19:00","desc":"빵과 커피를 같이 내는 베이커리카페. 오전 10시~저녁 7시.","tags":"파우스542 베이커리카페 빵 커피 오사리 생동사동길","kakao":"https://place.map.kakao.com/412078997","naver":"https://map.naver.com/p/search/%ED%8C%8C%EC%9A%B0%EC%8A%A4542%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%EC%B9%B4%ED%8E%98%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":5},{"n":"카페러빗","sub":"카페","addr":"충남 서산시 성연면 성연5로 46 골드클래스 상가 2층 212호","jibun":"일람리 1123","tel":"041-668-8981","hours":null,"desc":"골드클래스 상가 2층 카페. 영업시간은 매장 확인 필요.","tags":"카페러빗 러빗 카페 골드클래스 성연5로 일람리","kakao":"https://place.map.kakao.com/554614419","naver":"https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%EB%9F%AC%EB%B9%97%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":6},{"n":"카페성연","sub":"카페","addr":"충남 서산시 성연면 성연3로 141 1~2층","jibun":"오사리 1640","tel":"010-5484-1387","hours":"매일 09:00~21:00","desc":"성연3로 141 1~2층 카페. 9시~21시.","tags":"카페성연 성연 카페 성연3로 오사리 디저트","kakao":"https://place.map.kakao.com/623245375","naver":"https://map.naver.com/p/search/%EC%B9%B4%ED%8E%98%EC%84%B1%EC%97%B0%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":7},{"n":"브리이에","sub":"카페","addr":"충남 서산시 성연면 성연4로 27-8","jibun":"일람리 1116","tel":"","hours":"매일 09:30~22:00","desc":"성연4로 카페. 9시 30분~22시.","tags":"브리이에 브런치 카페 성연4로 일람리","kakao":"https://place.map.kakao.com/1086755792","naver":"https://map.naver.com/p/search/%EB%B8%8C%EB%A6%AC%EC%9D%B4%EC%97%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":8},{"n":"파리바게뜨 서산테크노밸리점","sub":"베이커리","addr":"충남 서산시 성연면 성연3로 31 주원빌딩 1층 101호","jibun":"일람리 1108","tel":"041-663-1108","hours":"매일 09:20~22:30","desc":"파리바게뜨. 주원빌딩 1층, 9시 20분~22시 30분.","tags":"파리바게뜨 빵 케이크 베이커리 주원빌딩 성연3로 일람리","kakao":"https://place.map.kakao.com/505750553","naver":"https://map.naver.com/p/search/%ED%8C%8C%EB%A6%AC%EB%B0%94%EA%B2%8C%EB%9C%A8%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":9},{"n":"뚜레쥬르 서산테크노밸리점","sub":"베이커리","addr":"충남 서산시 성연면 성연3로 35 테크노빌딩 1층 102호","jibun":"일람리 1106","tel":"041-664-0046","hours":"매일 07:00~24:00","desc":"뚜레쥬르. 테크노빌딩 1층, 아침 7시부터.","tags":"뚜레쥬르 빵 케이크 베이커리 테크노빌딩 성연3로 일람리","kakao":"https://place.map.kakao.com/27562991","naver":"https://map.naver.com/p/search/%EB%9A%9C%EB%A0%88%EC%A5%AC%EB%A5%B4%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":10},{"n":"빵집오빠 서산성연점","sub":"베이커리","addr":"충남 서산시 성연면 성연3로 36 이안아파트상가동 2층 204호","jibun":"왕정리 719","tel":"010-3915-8221","hours":"매일 00:00~24:00","desc":"이안아파트 상가 2층 빵집.","tags":"빵집오빠 빵 베이커리 이안아파트 성연3로 왕정리","kakao":"https://place.map.kakao.com/844918385","naver":"https://map.naver.com/p/search/%EB%B9%B5%EC%A7%91%EC%98%A4%EB%B9%A0%20%EC%84%9C%EC%82%B0%EC%84%B1%EC%97%B0%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":11},{"n":"교촌치킨 서산테크노점","sub":"치킨","addr":"충남 서산시 성연면 성연3로 111 1층","jibun":"오사리 1666","tel":"041-665-1992","hours":"매일 12:00~24:00","desc":"교촌치킨. 성연3로 111, 매일 12시~24시.","tags":"교촌치킨 교촌 치킨 성연3로 오사리","kakao":"https://place.map.kakao.com/1165699169","naver":"https://map.naver.com/p/search/%EA%B5%90%EC%B4%8C%EC%B9%98%ED%82%A8%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":12},{"n":"BHC치킨 서산테크노밸리점","sub":"치킨","addr":"충남 서산시 성연면 성연2로 28 1층","jibun":"오사리 1738","tel":"041-666-3116","hours":"월~금 00:00~23:00 · 토~일 12:00~23:00","desc":"BHC치킨. 성연2로 28, 늦은 밤까지.","tags":"BHC 비에이치씨 치킨 성연2로 오사리","kakao":"https://place.map.kakao.com/256366771","naver":"https://map.naver.com/p/search/BHC%EC%B9%98%ED%82%A8%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":13},{"n":"페리카나 테크노밸리점","sub":"치킨","addr":"충남 서산시 성연면 성연5로 46 서산골드클래스 상가 1동 1층 101호","jibun":"일람리 1123","tel":"041-662-6680","hours":"매일 15:00~22:00","desc":"페리카나. 골드클래스 상가 1동, 15시~22시.","tags":"페리카나 치킨 골드클래스 성연5로 일람리","kakao":"https://place.map.kakao.com/885039873","naver":"https://map.naver.com/p/search/%ED%8E%98%EB%A6%AC%EC%B9%B4%EB%82%98%20%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":14},{"n":"60계치킨 충남서산테크노밸리점","sub":"치킨","addr":"충남 서산시 성연면 성연3로 57-7 1층 104호","jibun":"일람리 1099","tel":"041-666-1160","hours":"일 12:00~24:00 · 월 휴무","desc":"60계치킨. 성연3로 57-7 1층.","tags":"60계치킨 60계 치킨 성연3로 일람리","kakao":"https://place.map.kakao.com/1931827922","naver":"https://map.naver.com/p/search/60%EA%B3%84%EC%B9%98%ED%82%A8%20%EC%B6%A9%EB%82%A8%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":15},{"n":"롯데리아 서산테크노밸리점","sub":"패스트푸드","addr":"충남 서산시 성연면 성연4로 27-28 1층","jibun":"일람리 1100","tel":"041-681-4555","hours":"월~금 09:30~21:00 · 토~일 10:00~21:00 · 연중무휴","desc":"롯데리아. 유림빌딩 1층, 아침 9시 30분부터.","tags":"롯데리아 버거 햄버거 유림빌딩 성연4로 일람리","kakao":"https://place.map.kakao.com/1236982270","naver":"https://map.naver.com/p/search/%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":16},{"n":"맘스터치 서산테크노밸리점","sub":"패스트푸드","addr":"충남 서산시 성연면 성연3로 29 금형빌딩 1층 101호","jibun":"일람리 1109","tel":"041-669-8242","hours":"매일 10:00~21:30","desc":"맘스터치. 금형빌딩 1층, 10시~21시 30분.","tags":"맘스터치 싸이버거 버거 금형빌딩 성연3로 일람리","kakao":"https://place.map.kakao.com/1517886897","naver":"https://map.naver.com/p/search/%EB%A7%98%EC%8A%A4%ED%84%B0%EC%B9%98%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":17},{"n":"김밥천국 테크노밸리점","sub":"분식","addr":"충남 서산시 성연면 성연3로 35 1층","jibun":"일람리 1106","tel":"041-662-2134","hours":"월~토 07:00~18:00","desc":"김밥천국. 성연3로 35, 아침 7시~저녁 6시.","tags":"김밥천국 김밥 분식 라면 떡볶이 성연3로 일람리","kakao":"https://place.map.kakao.com/1148548811","naver":"https://map.naver.com/p/search/%EA%B9%80%EB%B0%A5%EC%B2%9C%EA%B5%AD%20%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":18},{"n":"신전떡볶이 서산성연테크노점","sub":"분식","addr":"충남 서산시 성연면 성연3로 36 이안아파트 상가 1층 208호","jibun":"왕정리 719","tel":"041-664-8696","hours":"매일 11:00~22:00 · 일 휴무","desc":"신전떡볶이. 이안아파트 상가, 11시~22시.","tags":"신전떡볶이 떡볶이 분식 이안아파트 성연3로 왕정리","kakao":"https://place.map.kakao.com/1212824503","naver":"https://map.naver.com/p/search/%EC%8B%A0%EC%A0%84%EB%96%A1%EB%B3%B6%EC%9D%B4%20%EC%84%9C%EC%82%B0%EC%84%B1%EC%97%B0%ED%85%8C%ED%81%AC%EB%85%B8%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":19},{"n":"성연농협하나로마트","sub":"마트","addr":"충남 서산시 성연면 성연5로 67","jibun":"일람리 191","tel":"041-662-0776","hours":"매일 08:30~21:00","desc":"농협 하나로마트. 성연5로 67, 8시 30분~21시.","tags":"하나로마트 농협 마트 장보기 성연5로 일람리","kakao":"https://place.map.kakao.com/436365863","naver":"https://map.naver.com/p/search/%EC%84%B1%EC%97%B0%EB%86%8D%ED%98%91%ED%95%98%EB%82%98%EB%A1%9C%EB%A7%88%ED%8A%B8%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":20},{"n":"GS더프레시 서산테크노점","sub":"마트","addr":"충남 서산시 성연면 성연3로 37 1층","jibun":"일람리 1105","tel":"041-668-3434","hours":"매일 10:00~23:00","desc":"GS더프레시. 성연3로 37 1층, 10시~23시.","tags":"GS더프레시 지에스더프레시 마트 장보기 성연3로 일람리","kakao":"https://place.map.kakao.com/2102264586","naver":"https://map.naver.com/p/search/GS%EB%8D%94%ED%94%84%EB%A0%88%EC%8B%9C%20%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":21},{"n":"CU 서산테라스S점","sub":"편의점","addr":"충남 서산시 성연면 성연2로 44","jibun":"오사리 1659","tel":"010-6546-9112","hours":"매일 00:00~24:00","desc":"CU. 테라스S 1층, 24시간.","tags":"CU 씨유 편의점 테라스 성연2로 오사리 24시간","kakao":"https://place.map.kakao.com/346165799","naver":"https://map.naver.com/p/search/CU%20%EC%84%9C%EC%82%B0%ED%85%8C%EB%9D%BC%EC%8A%A4S%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":22},{"n":"CU 서산힐스테이트점","sub":"편의점","addr":"충남 서산시 성연면 성연3로 76 상가동 1층 205호","jibun":"왕정리 712","tel":"010-5594-5470","hours":null,"desc":"CU. 힐스테이트 상가동 1층.","tags":"CU 씨유 편의점 힐스테이트 성연3로 왕정리","kakao":"https://place.map.kakao.com/1877544578","naver":"https://map.naver.com/p/search/CU%20%EC%84%9C%EC%82%B0%ED%9E%90%EC%8A%A4%ED%85%8C%EC%9D%B4%ED%8A%B8%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":23},{"n":"GS25 서산이안점","sub":"편의점","addr":"충남 서산시 성연면 성연3로 36 근생1동 107~108호","jibun":"왕정리 719","tel":"","hours":null,"desc":"GS25. 이안아파트 근생 1동.","tags":"GS25 지에스25 편의점 이안아파트 성연3로 왕정리","kakao":"https://place.map.kakao.com/1571975044","naver":"https://map.naver.com/p/search/GS25%20%EC%84%9C%EC%82%B0%EC%9D%B4%EC%95%88%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":24},{"n":"CU 서산골드클래스점","sub":"편의점","addr":"충남 서산시 성연면 성연5로 46 1층","jibun":"일람리 1123","tel":"","hours":"매일 00:00~24:00","desc":"CU. 골드클래스 1층, 24시간.","tags":"CU 씨유 편의점 골드클래스 성연5로 일람리 24시간","kakao":"https://place.map.kakao.com/1653401901","naver":"https://map.naver.com/p/search/CU%20%EC%84%9C%EC%82%B0%EA%B3%A8%EB%93%9C%ED%81%B4%EB%9E%98%EC%8A%A4%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"franchise","order":25},{"n":"서산테크노밸리국민체육센터","sub":"공공 체육시설","addr":"충남 서산시 성연면 성연4로 102-21","jibun":"왕정리 688","tel":"041-666-6096","hours":"화~금 06:00~22:00 · 토~일 08:00~17:00 · 월 휴무","desc":"공공 체육관. 월요일 휴관, 평일은 아침 6시부터.","tags":"국민체육센터 체육관 수영 헬스 스포렉스 성연4로 왕정리 공공","kakao":"https://place.map.kakao.com/1234492530","naver":"https://map.naver.com/p/search/%EC%84%9C%EC%82%B0%ED%85%8C%ED%81%AC%EB%85%B8%EB%B0%B8%EB%A6%AC%EA%B5%AD%EB%AF%BC%EC%B2%B4%EC%9C%A1%EC%84%BC%ED%84%B0%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"fitness","order":0},{"n":"서산유아실내체육센터","sub":"유아 체육","addr":"충남 서산시 성연면 옥동샘길 11-8","jibun":"왕정리 315","tel":"041-666-1078","hours":null,"desc":"유아 대상 실내 체육시설. 이용 시간은 센터에 문의.","tags":"유아실내체육센터 아이 체육 놀이 왕정리 옥동샘길","kakao":"https://place.map.kakao.com/1123232194","naver":"https://map.naver.com/p/search/%EC%84%9C%EC%82%B0%EC%9C%A0%EC%95%84%EC%8B%A4%EB%82%B4%EC%B2%B4%EC%9C%A1%EC%84%BC%ED%84%B0%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"fitness","order":1},{"n":"에이스운동과학센터 성연점","sub":"헬스·PT","addr":"충남 서산시 성연면 성연2로 44 5층","jibun":"오사리 1659","tel":"041-665-2777","hours":"월 06:00~24:00 · 화~금 00:00~24:00 · 토~일 09:00~18:00","desc":"헬스·운동 프로그램 센터. 테라스 5층, 새벽 6시부터.","tags":"에이스운동과학센터 헬스 PT 테라스 성연2로 오사리","kakao":"https://place.map.kakao.com/1380200637","naver":"https://map.naver.com/p/search/%EC%97%90%EC%9D%B4%EC%8A%A4%EC%9A%B4%EB%8F%99%EA%B3%BC%ED%95%99%EC%84%BC%ED%84%B0%20%EC%84%B1%EC%97%B0%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"fitness","order":2},{"n":"퍼스트콜짐","sub":"헬스","addr":"충남 서산시 성연면 충의로 567-33 2층","jibun":"고남리 4-3","tel":"","hours":"월~금 06:00~24:00 · 토~일 12:00~20:00","desc":"충의로 567-33 2층 헬스장. 평일 새벽 6시~24시.","tags":"퍼스트콜짐 헬스 고남리 충의로","kakao":"https://place.map.kakao.com/1433727636","naver":"https://map.naver.com/p/search/%ED%8D%BC%EC%8A%A4%ED%8A%B8%EC%BD%9C%EC%A7%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"fitness","order":3},{"n":"리베르핏 헬스&PT 성연점","sub":"헬스·PT","addr":"충남 서산시 성연면 성연3로 105 4층","jibun":"오사리 1787","tel":"","hours":"월~금 09:00~23:00 · 토 10:00~18:00 · 일 휴무","desc":"헬스와 PT를 같이 하는 곳. 평일 9시~23시, 일요일 휴무.","tags":"리베르핏 헬스 PT 성연3로 오사리","kakao":"https://place.map.kakao.com/502653792","naver":"https://map.naver.com/p/search/%EB%A6%AC%EB%B2%A0%EB%A5%B4%ED%95%8F%20%ED%97%AC%EC%8A%A4%26PT%20%EC%84%B1%EC%97%B0%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"fitness","order":4},{"n":"LXJ PT스튜디오","sub":"PT","addr":"충남 서산시 성연면 성연3로 127","jibun":"오사리 1631","tel":"","hours":"매일 08:00~23:00 · 일 휴무","desc":"PT 트레이닝 스튜디오. 월~토 8시~23시.","tags":"LXJ PT 트레이닝 성연3로 오사리","kakao":"https://place.map.kakao.com/767791171","naver":"https://map.naver.com/p/search/LXJ%20PT%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"fitness","order":5},{"n":"리프필라테스","sub":"필라테스","addr":"충남 서산시 성연면 성연3로 97 401,402호","jibun":"오사리 1790","tel":"010-5949-2425","hours":"매일 09:30~21:30 · 토·일 휴무","desc":"필라테스 스튜디오. 평일 9시 30분~21시 30분, 주말 휴무.","tags":"리프필라테스 필라테스 성연3로 오사리","kakao":"https://place.map.kakao.com/232086748","naver":"https://map.naver.com/p/search/%EB%A6%AC%ED%94%84%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"fitness","order":6},{"n":"감각요가필라테스","sub":"요가·필라테스","addr":"충남 서산시 성연면 성연3로 37","jibun":"일람리 1105","tel":"041-664-6555","hours":"매일 09:00~22:00 · 토·일 휴무","desc":"요가·필라테스. 평일 9시~22시, 주말 휴무.","tags":"감각요가 필라테스 요가 성연3로 일람리","kakao":"https://place.map.kakao.com/701965670","naver":"https://map.naver.com/p/search/%EA%B0%90%EA%B0%81%EC%9A%94%EA%B0%80%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"fitness","order":7},{"n":"골프존파크 성연두우리점","sub":"스크린골프","addr":"충남 서산시 성연면 성연4로 141-9","jibun":"왕정리 614","tel":"041-669-3080","hours":null,"desc":"실내 스크린골프. 성연4로 141-9, 왕정리 구간.","tags":"골프존파크 스크린골프 실내 왕정리 성연4로","kakao":"https://place.map.kakao.com/195690576","naver":"https://map.naver.com/p/search/%EA%B3%A8%ED%94%84%EC%A1%B4%ED%8C%8C%ED%81%AC%20%EC%84%B1%EC%97%B0%EB%91%90%EC%9A%B0%EB%A6%AC%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"fitness","order":8},{"n":"골프존파크 성연유림스크린점","sub":"스크린골프","addr":"충남 서산시 성연면 성연4로 27-28 유림빌딩 5층","jibun":"일람리 1100","tel":"041-668-3080","hours":"매일 10:00~24:00","desc":"실내 스크린골프. 유림빌딩 5층.","tags":"골프존파크 스크린골프 유림빌딩 성연4로 일람리","kakao":"https://place.map.kakao.com/861531121","naver":"https://map.naver.com/p/search/%EA%B3%A8%ED%94%84%EC%A1%B4%ED%8C%8C%ED%81%AC%20%EC%84%B1%EC%97%B0%EC%9C%A0%EB%A6%BC%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%A0%90%20%EC%84%B1%EC%97%B0%EB%A9%B4%20%EC%84%9C%EC%82%B0","cat":"fitness","order":9}],"kids":[{"n":"서산유기방가옥","region":"서산시 운산면","min":24,"km":17.9,"band":"1h","age":"공통","fee":"마당 관람 자유(한옥체험은 예약제)","hours":"07:00~19:00","desc":"솔숲에 둘러싸인 고택. 사진 찍기 좋고 아이와 천천히 걷기 좋다.","tags":"서산유기방가옥 서산시 운산면 솔숲에 둘러싸인 고택. 사진 찍기 좋고 아이와 천천히 걷기 좋다. 공통 마당 관람 자유(한옥체험은 예약제)","kakao":"https://maps.google.com/?cid=1587599813975336756&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EC%84%9C%EC%82%B0%EC%9C%A0%EA%B8%B0%EB%B0%A9%EA%B0%80%EC%98%A5","cat":"kids"},{"n":"류방택천문기상과학관","region":"서산시 인지면","min":25,"km":13.5,"band":"1h","age":"초등","fee":"무료(천체투영실·관측 프로그램 포함)","hours":"14:00~22:00 · 매주 월 휴관","desc":"별자리 영상과 천체관측, 손으로 만지는 기상 체험. 저녁 프로그램이 알차다.","tags":"류방택천문기상과학관 서산시 인지면 별자리 영상과 천체관측, 손으로 만지는 기상 체험. 저녁 프로그램이 알차다. 초등 무료(천체투영실·관측 프로그램 포함)","kakao":"https://maps.google.com/?cid=5408315770799445836&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EB%A5%98%EB%B0%A9%ED%83%9D%EC%B2%9C%EB%AC%B8%EA%B8%B0%EC%83%81%EA%B3%BC%ED%95%99%EA%B4%80","cat":"kids"},{"n":"해미읍성","region":"서산시 해미면","min":36,"km":21.1,"band":"1h","age":"초등","fee":"무료 · 연중무휴","hours":"06:00~19:00(11~2월)","desc":"600년 된 성곽을 한 바퀴 걷는 코스. 4~10월 토요일엔 전통 공연이 열린다.","tags":"해미읍성 서산시 해미면 600년 된 성곽을 한 바퀴 걷는 코스. 4~10월 토요일엔 전통 공연이 열린다. 초등 무료 · 연중무휴","kakao":"https://maps.google.com/?cid=1400287582814853225&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%ED%95%B4%EB%AF%B8%EC%9D%8D%EC%84%B1","cat":"kids"},{"n":"서산버드랜드","region":"서산시 부석면","min":45,"km":28.3,"band":"1h","age":"유아·초등","fee":"어른 3,000원 · 만 12세 이하 무료 · 4D영상관 별도","hours":"10:00~17:00(11~2월) · 매주 월 휴관","desc":"천수만 철새 전시관과 4D영상관. 실내 위주라 겨울에도 보기 좋고, 서산시민은 입장료 할인.","tags":"서산버드랜드 서산시 부석면 천수만 철새 전시관과 4D영상관. 실내 위주라 겨울에도 보기 좋고, 서산시민은 입장료 할인. 유아·초등 어른 3,000원 · 만 12세 이하 무료 · 4D영상관 별도","kakao":"https://maps.google.com/?cid=9037760570717242898&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EC%84%9C%EC%82%B0%EB%B2%84%EB%93%9C%EB%9E%9C%EB%93%9C","cat":"kids"},{"n":"아미미술관","region":"당진시 순성면","min":47,"km":35.3,"band":"1h","age":"초등","fee":"어른 7,000원 · 24개월~고등학생 5,000원","hours":"10:00~18:00(입장 마감 17:30) · 연중무휴","desc":"폐교를 고친 미술관. 잔디마당과 교실을 그대로 살린 전시 공간이 넓다.","tags":"아미미술관 당진시 순성면 폐교를 고친 미술관. 잔디마당과 교실을 그대로 살린 전시 공간이 넓다. 초등 어른 7,000원 · 24개월~고등학생 5,000원","kakao":"https://maps.google.com/?cid=13257518671265200904&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EC%95%84%EB%AF%B8%EB%AF%B8%EC%88%A0%EA%B4%80","cat":"kids"},{"n":"왜목마을","region":"당진시 석문면","min":49,"km":34.3,"band":"1h","age":"공통","fee":"무료","hours":"24시간","desc":"일출과 일몰을 한자리에서 볼 수 있는 마을. 해 뜨고 지는 시간에 맞춰 가면 좋다.","tags":"왜목마을 당진시 석문면 일출과 일몰을 한자리에서 볼 수 있는 마을. 해 뜨고 지는 시간에 맞춰 가면 좋다. 공통 무료","kakao":"https://maps.google.com/?cid=16452415451545539510&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EC%99%9C%EB%AA%A9%EB%A7%88%EC%9D%84","cat":"kids"},{"n":"예당호 출렁다리","region":"예산군 응봉면","min":50,"km":55.6,"band":"1h","age":"공통","fee":"무료","hours":"09:00~20:00","desc":"호수 위로 놓인 출렁다리와 산책로. 걷는 데 1시간 안팎.","tags":"예당호 출렁다리 예산군 응봉면 호수 위로 놓인 출렁다리와 산책로. 걷는 데 1시간 안팎. 공통 무료","kakao":"https://maps.google.com/?cid=5401477478898470467&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EC%98%88%EB%8B%B9%ED%98%B8%20%EC%B6%9C%EB%A0%81%EB%8B%A4%EB%A6%AC","cat":"kids"},{"n":"삽교호 관광지","region":"당진시 신평면","min":51,"km":46.0,"band":"1h","age":"유아·초등","fee":"무료(시설 이용료 별도)","hours":"상시 개방","desc":"삽교호 방조제를 따라 걷고 바람 쐬기 좋은 곳. 차로 잠깐 들르기 좋다.","tags":"삽교호 관광지 당진시 신평면 삽교호 방조제를 따라 걷고 바람 쐬기 좋은 곳. 차로 잠깐 들르기 좋다. 유아·초등 무료(시설 이용료 별도)","kakao":"https://maps.google.com/?cid=15834189779334750485&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EC%82%BD%EA%B5%90%ED%98%B8%20%EA%B4%80%EA%B4%91%EC%A7%80","cat":"kids"},{"n":"안면도 쥬라기박물관","region":"태안군 남면","min":54,"km":34.8,"band":"1h","age":"유아·초등","fee":"통합권 어른 13,000원 · 청소년 11,000원 · 어린이 10,000원","hours":"09:30~17:30 · 매주 월 휴관","desc":"실내 공룡 전시와 천문과학관. 월요일이 공휴일이면 다음 날 쉰다.","tags":"안면도 쥬라기박물관 태안군 남면 실내 공룡 전시와 천문과학관. 월요일이 공휴일이면 다음 날 쉰다. 유아·초등 통합권 어른 13,000원 · 청소년 11,000원 · 어린이 10,000원","kakao":"https://maps.google.com/?cid=8983086884460804431&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EC%95%88%EB%A9%B4%EB%8F%84%20%EC%A5%AC%EB%9D%BC%EA%B8%B0%EB%B0%95%EB%AC%BC%EA%B4%80","cat":"kids"},{"n":"네이처월드(코리아플라워파크)","region":"태안군 남면","min":54,"km":34.5,"band":"1h","age":"유아","fee":"빛축제 성인 10,000원 · 36개월~18세 8,000원","hours":"17:30 입장 시작 · 21:00 입장 마감 · 22:00 폐장","desc":"봄·가을엔 꽃박람회, 겨울엔 빛축제. 지금 시기엔 저녁 빛축제로 가는 편.","tags":"네이처월드(코리아플라워파크) 태안군 남면 봄·가을엔 꽃박람회, 겨울엔 빛축제. 지금 시기엔 저녁 빛축제로 가는 편. 유아 빛축제 성인 10,000원 · 36개월~18세 8,000원","kakao":"https://maps.google.com/?cid=6154865896941775117&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EB%84%A4%EC%9D%B4%EC%B2%98%EC%9B%94%EB%93%9C%28%EC%BD%94%EB%A6%AC%EC%95%84%ED%94%8C%EB%9D%BC%EC%9B%8C%ED%8C%8C%ED%81%AC%29","cat":"kids"},{"n":"스플라스 리솜","region":"예산군 덕산면","min":54,"km":36.0,"band":"1h","age":"유아","fee":"스파&워터파크 종일권 대인 55,000원 · 소인 40,000원(오전·오후권 할인)","hours":"09:00~18:00 · 연중무휴","desc":"실내 물놀이와 온천을 같이. 36개월 미만은 무료, 지역민 할인 있다.","tags":"스플라스 리솜 예산군 덕산면 실내 물놀이와 온천을 같이. 36개월 미만은 무료, 지역민 할인 있다. 유아 스파&워터파크 종일권 대인 55,000원 · 소인 40,000원(오전·오후권 할인)","kakao":"https://maps.google.com/?cid=16646501146438742216&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EC%8A%A4%ED%94%8C%EB%9D%BC%EC%8A%A4%20%EB%A6%AC%EC%86%9C","cat":"kids"},{"n":"천리포수목원","region":"태안군 소원면","min":55,"km":41.3,"band":"1h","age":"공통","fee":"어른 13,000원 · 중·고생 10,000원 · 36개월~초등 6,000원","hours":"09:00~17:00(11월부터) · 연중무휴","desc":"90분쯤 걷는 숲길과 서해 바다 전망. 4~5월은 요금이 조금 오른다.","tags":"천리포수목원 태안군 소원면 90분쯤 걷는 숲길과 서해 바다 전망. 4~5월은 요금이 조금 오른다. 공통 어른 13,000원 · 중·고생 10,000원 · 36개월~초등 6,000원","kakao":"https://maps.google.com/?cid=17133453579776444994&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EC%B2%9C%EB%A6%AC%ED%8F%AC%EC%88%98%EB%AA%A9%EC%9B%90","cat":"kids"},{"n":"대천해수욕장","region":"보령시","min":65,"km":77.4,"band":"2h","age":"유아·초등","fee":"무료","hours":"상시 개방","desc":"겨울엔 모래사장을 걷고 바람 쐬기 좋다. 여름엔 물놀이로 다시 올 만한 곳.","tags":"대천해수욕장 보령시 겨울엔 모래사장을 걷고 바람 쐬기 좋다. 여름엔 물놀이로 다시 올 만한 곳. 유아·초등 무료","kakao":"https://maps.google.com/?cid=9514752049025339179&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EB%8C%80%EC%B2%9C%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5","cat":"kids"},{"n":"파라다이스 스파 도고","region":"아산시 도고면","min":70,"km":53.8,"band":"2h","age":"유아","fee":"스파 주중 45,000원·주말 53,000원(12/17까지) · 온천대욕장만 13,000원 · 36개월 미만 무료","hours":"스파 09:00~19:00(월~목)·21:00(금~일)","desc":"실내외 온천풀과 파도풀. 겨울엔 키즈랜드·유수풀 중심으로 논다.","tags":"파라다이스 스파 도고 아산시 도고면 실내외 온천풀과 파도풀. 겨울엔 키즈랜드·유수풀 중심으로 논다. 유아 스파 주중 45,000원·주말 53,000원(12/17까지) · 온천대욕장만 13,000원 · 36개월 미만 무료","kakao":"https://maps.google.com/?cid=5430137178036424459&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%ED%8C%8C%EB%9D%BC%EB%8B%A4%EC%9D%B4%EC%8A%A4%20%EC%8A%A4%ED%8C%8C%20%EB%8F%84%EA%B3%A0","cat":"kids"},{"n":"꽃지해수욕장","region":"태안군 안면읍","min":72,"km":49.5,"band":"2h","age":"유아·초등","fee":"무료","hours":"상시 개방","desc":"할미할아비바위 너머로 지는 일몰이 유명. 모래가 곱고 경사가 완만하다.","tags":"꽃지해수욕장 태안군 안면읍 할미할아비바위 너머로 지는 일몰이 유명. 모래가 곱고 경사가 완만하다. 유아·초등 무료","kakao":"https://maps.google.com/?cid=1796549802770470951&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EA%BD%83%EC%A7%80%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5","cat":"kids"},{"n":"보령석탄박물관","region":"보령시 성주면","min":73,"km":82.3,"band":"2h","age":"초등","fee":"어른 2,000원 · 청소년·군인 1,500원 · 어린이 1,000원","hours":"09:00~17:00(11~2월) · 월 휴관","desc":"갱도를 재현한 전시실에서 석탄 캐던 이야기를 아이가 직접 걸으며 본다.","tags":"보령석탄박물관 보령시 성주면 갱도를 재현한 전시실에서 석탄 캐던 이야기를 아이가 직접 걸으며 본다. 초등 어른 2,000원 · 청소년·군인 1,500원 · 어린이 1,000원","kakao":"https://maps.google.com/?cid=9767006318103467095&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EB%B3%B4%EB%A0%B9%EC%84%9D%ED%83%84%EB%B0%95%EB%AC%BC%EA%B4%80","cat":"kids"},{"n":"국립공주박물관","region":"공주시","min":77,"km":94.3,"band":"2h","age":"유아·초등","fee":"무료","hours":"09:00~18:00 · 월 휴관","desc":"웅진백제 어린이체험실(진묘수 놀이터)이 있어 40분 회차로 체험한다. 무령왕릉·공산성이 차로 5분.","tags":"국립공주박물관 공주시 웅진백제 어린이체험실(진묘수 놀이터)이 있어 40분 회차로 체험한다. 무령왕릉·공산성이 차로 5분. 유아·초등 무료","kakao":"https://maps.google.com/?cid=10789855416744967157&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EA%B3%B5%EC%A3%BC%EB%B0%95%EB%AC%BC%EA%B4%80","cat":"kids"},{"n":"외암민속마을","region":"아산시 송악면","min":81,"km":69.8,"band":"2h","age":"초등","fee":"어른 2,000원 · 어린이·청소년 1,000원(보호자 동반 7세 이하 무료)","hours":"09:00~17:00(11~2월) · 마을 상시 개방(민속관 등 월 휴관)","desc":"돌담길과 초가집 마을. 전통 체험 프로그램은 따로 예약한다.","tags":"외암민속마을 아산시 송악면 돌담길과 초가집 마을. 전통 체험 프로그램은 따로 예약한다. 초등 어른 2,000원 · 어린이·청소년 1,000원(보호자 동반 7세 이하 무료)","kakao":"https://maps.google.com/?cid=14819563765158628469&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EC%99%B8%EC%95%94%EB%AF%BC%EC%86%8D%EB%A7%88%EC%9D%84","cat":"kids"},{"n":"백제문화단지","region":"부여군 규암면","min":87,"km":108.1,"band":"2h","age":"초등","fee":"성인 6,000원 · 청소년 4,500원 · 어린이 3,000원","hours":"09:00~17:00(11~2월) · 월 휴관","desc":"사비궁 재현 건물과 고분공원 키즈존. 넓어서 반나절 잡아야 한다.","tags":"백제문화단지 부여군 규암면 사비궁 재현 건물과 고분공원 키즈존. 넓어서 반나절 잡아야 한다. 초등 성인 6,000원 · 청소년 4,500원 · 어린이 3,000원","kakao":"https://maps.google.com/?cid=4095542605494014672&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EB%B0%B1%EC%A0%9C%EB%AC%B8%ED%99%94%EB%8B%A8%EC%A7%80","cat":"kids"},{"n":"독립기념관","region":"천안시 동남구","min":92,"km":100.3,"band":"2h","age":"초등","fee":"무료(일부 체험관 유료)","hours":"09:30~17:00 · 월 휴관","desc":"실내 전시관이 커서 겨울·비 오는 날에 특히 좋다. 야외 겨레의 탑도 산책 코스.","tags":"독립기념관 천안시 동남구 실내 전시관이 커서 겨울·비 오는 날에 특히 좋다. 야외 겨레의 탑도 산책 코스. 초등 무료(일부 체험관 유료)","kakao":"https://maps.google.com/?cid=18000888139776416684&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EB%8F%85%EB%A6%BD%EA%B8%B0%EB%85%90%EA%B4%80","cat":"kids"},{"n":"국립중앙과학관","region":"대전 유성구","min":102,"km":125.7,"band":"2h","age":"초등","fee":"무료(창의나래관·천체관 등 유료관 2,000원)","hours":"09:30~17:30 · 월 휴관","desc":"과학기술관·자연사관·어린이과학관까지 하루로도 모자란 규모.","tags":"국립중앙과학관 대전 유성구 과학기술관·자연사관·어린이과학관까지 하루로도 모자란 규모. 초등 무료(창의나래관·천체관 등 유료관 2,000원)","kakao":"https://maps.google.com/?cid=8042050746581066674&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EA%B5%AD%EB%A6%BD%EC%A4%91%EC%95%99%EA%B3%BC%ED%95%99%EA%B4%80","cat":"kids"},{"n":"대전 오월드","region":"대전 중구","min":110,"km":135.8,"band":"2h","age":"유아·초등","fee":"입장 성인 12,000원·어린이 5,000원(온라인 6,000·3,000원), 자유이용권 별도","hours":"09:30~18:00(주말 연장 운영)","desc":"동물원과 놀이시설을 한 번에. 3세 미만은 무료 입장.","tags":"대전 오월드 대전 중구 동물원과 놀이시설을 한 번에. 3세 미만은 무료 입장. 유아·초등 입장 성인 12,000원·어린이 5,000원(온라인 6,000·3,000원), 자유이용권 별도","kakao":"https://maps.google.com/?cid=15699822287193467470&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA","naver":"https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%98%A4%EC%9B%94%EB%93%9C","cat":"kids"}],"nearby":{"1h":["홍성 스카이타워(58분, 서해 바다 전망)","수덕사(54분, 예산 덕산면)","간월암(50분, 서산 부석면)","마애삼존불·보원사지(36분, 서산 운산면)"],"2h":["천안 상록리조트(100분)","공주 공산성(75분)","무령왕릉과 왕릉원(79분)","국립부여박물관(83분)","홍성 남당항(68분, 대하·꽃게철)"]}};
+
+const ICONS = {
+  all:'<rect x="3.2" y="3.2" width="7.2" height="7.2" rx="2.2"/><rect x="13.6" y="3.2" width="7.2" height="7.2" rx="2.2"/><rect x="3.2" y="13.6" width="7.2" height="7.2" rx="2.2"/><rect x="13.6" y="13.6" width="7.2" height="7.2" rx="2.2"/>',
+  korean:'<path d="M4 11.2h16a8 8 0 0 1-8 7.6 8 8 0 0 1-8-7.6Z"/><path d="M2.8 11.2h18.4"/><path d="M9.2 7.6c0-1.1.9-1.6.9-2.6"/><path d="M13.4 7.6c0-1.1.9-1.6.9-2.6"/>',
+  western:'<path d="M7.2 3.4v6.2a2.4 2.4 0 0 0 4.8 0V3.4"/><path d="M9.6 9.6v11"/><path d="M17.4 3.2c-1.5 1.4-2.2 3.4-2.2 5.4 0 1.4.9 2.4 2.2 2.4v9.6"/>',
+  chinese:'<path d="M3.8 11.4h16.4a8.2 8.2 0 0 1-8.2 7.4 8.2 8.2 0 0 1-8.2-7.4Z"/><path d="M7 9.2 8.6 4"/><path d="m12.2 9.2 1.2-5.4"/><path d="m17.4 9.2 1.6-5.2"/>',
+  medical:'<rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2"/><path d="M12 8v8"/><path d="M8 12h8"/>',
+  franchise:'<path d="M4.6 8h10.2v5.6a5 5 0 0 1-5 5h-.2a5 5 0 0 1-5-5V8Z"/><path d="M14.8 9.2h1.8a2.6 2.6 0 0 1 0 5.2h-1.8"/><path d="M4 21.2h12.6"/>',
+  fitness:'<path d="M6.6 7.6v8.8"/><path d="M17.4 7.6v8.8"/><path d="M3.6 10v4"/><path d="M20.4 10v4"/><path d="M6.6 12h10.8"/>',
+  kids:'<path d="M12 3.4 6.4 12h3.1l-3.1 4.9h11.2L14.5 12h3.1L12 3.4Z"/><path d="M12 16.9v3.7"/>',
+  pin:'<path d="M12 21.2s6.9-6 6.9-10.9a6.9 6.9 0 1 0-13.8 0C5.1 15.2 12 21.2 12 21.2Z"/><circle cx="12" cy="10" r="2.5"/>',
+  clock:'<circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 1.8"/>',
+  phone:'<path d="M6.3 3.6h2.6l1.5 3.8-2 1.4a11.4 11.4 0 0 0 5.9 5.9l1.4-2 3.8 1.5v2.6a2.1 2.1 0 0 1-2.3 2.1A15.9 15.9 0 0 1 4.2 5.9a2.1 2.1 0 0 1 2.1-2.3Z"/>',
+  car:'<path d="M3.6 15.4v-2.9l1.8-4.4h13.2l1.8 4.4v2.9"/><rect x="2.4" y="15.2" width="19.2" height="3.4" rx="1.2"/><circle cx="6.6" cy="18.9" r="1.2"/><circle cx="17.4" cy="18.9" r="1.2"/>',
+  info:'<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.8v.1"/>',
+  none:'<circle cx="11" cy="11" r="6.8"/><path d="m16 16 4.4 4.4"/><path d="M8.6 11h4.8"/>'
+};
+
+const CATS = [
+  { id:'all',       label:'전체',        icon:'all',      c:'#3d4a44', tint:'#f1f3ee' },
+  { id:'korean',    label:'한식',        icon:'korean',   c:'#1f6b52', tint:'#e8f2ec' },
+  { id:'western',   label:'양식',        icon:'western',  c:'#a8642f', tint:'#f7eee4' },
+  { id:'chinese',   label:'중식',        icon:'chinese',  c:'#a8483f', tint:'#f9ecea' },
+  { id:'medical',   label:'병원·약국',    icon:'medical',  c:'#2f6ea8', tint:'#e9f1f8' },
+  { id:'franchise', label:'프랜차이즈',   icon:'franchise',c:'#7a5a2f', tint:'#f4efe5' },
+  { id:'fitness',   label:'운동',        icon:'fitness',  c:'#4b5a86', tint:'#eceff7' },
+  { id:'kids',      label:'아이 나들이',  icon:'kids',     c:'#3f7f4f', tint:'#eaf3ec' }
+];
+const CAT_MAP = {};
+CATS.forEach(c => CAT_MAP[c.id] = c);
+const GROUP_TITLE = {
+  korean:'한식', western:'양식 · 피자 · 돈가스', chinese:'중식', medical:'병원 · 약국',
+  franchise:'카페 · 치킨 · 베이커리 · 마트', fitness:'운동 · 체육시설'
+};
+const KID_BAND = { '1h':'성연면에서 차로 1시간 이내', '2h':'성연면에서 차로 1시간 ~ 2시간' };
+
+const state = { cat:'all', kid:'all', q:'' };
+const el = {
+  q: document.getElementById('q'),
+  clear: document.getElementById('clear'),
+  searchbox: document.getElementById('searchbox'),
+  tabs: document.getElementById('tabs'),
+  kidfilter: document.getElementById('kidfilter'),
+  scope: document.getElementById('scope'),
+  count: document.getElementById('count'),
+  list: document.getElementById('list')
+};
+
+const svg = (name, cls) =>
+  `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+
+function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,' '); }
+
+function haystack(p){
+  if (p.cat === 'kids'){
+    const band = p.band === '1h' ? '1시간 내 60분 이내' : '1~2시간 2시간 내 90분';
+    return norm([p.n, p.region, p.age, p.desc, p.fee, p.hours, p.tags, band, '아이나들이 나들이'].join(' '));
+  }
+  return norm([p.n, p.sub, p.addr, p.jibun, p.desc, p.tags, p.hours].join(' '));
+}
+
+function counts(){
+  const c = { all: DATA.places.length + DATA.kids.length };
+  DATA.places.forEach(p => c[p.cat] = (c[p.cat]||0) + 1);
+  c.kids = DATA.kids.length;
+  return c;
+}
+
+function renderTabs(){
+  const c = counts();
+  el.tabs.innerHTML = CATS.map(cat => {
+    const on = state.cat === cat.id;
+    return `<button class="tab" type="button" role="tab" data-cat="${cat.id}" aria-selected="${on}" tabindex="${on ? 0 : -1}">`
+      + `${svg(cat.icon,'ic')}<span>${cat.label}</span><span class="num">${c[cat.id]||0}</span></button>`;
+  }).join('');
+}
+
+function renderKidFilter(){
+  const on = state.cat === 'kids';
+  el.kidfilter.classList.toggle('on', on);
+  if (!on) { el.kidfilter.innerHTML = ''; return; }
+  const n1 = DATA.kids.filter(k=>k.band==='1h').length;
+  const n2 = DATA.kids.filter(k=>k.band==='2h').length;
+  const opts = [['all','전체', n1+n2],['1h','1시간 내', n1],['2h','1~2시간 내', n2]];
+  el.kidfilter.innerHTML = opts.map(([id,label,n]) =>
+    `<button type="button" data-kid="${id}" aria-selected="${state.kid===id}">${label}<span class="n">${n}</span></button>`
+  ).join('');
+}
+
+function scopeHTML(){
+  if (state.cat === 'kids') {
+    return `<span class="sico">${svg('kids')}</span><div class="stx"><strong>아이 나들이</strong>는 성연면에서 차로 갈 수 있는 곳만, 1시간 이내와 1~2시간으로 나눴습니다.
+      <span class="detail">소요시간은 성연면(성연3로 53 일대) 출발 · 토요일 오전 10시 기준 내비게이션 예상 시간입니다.</span></div>`;
+  }
+  if (state.cat === 'all') {
+    return `<span class="sico">${svg('info')}</span><div class="stx"><strong>성연면 주소지만</strong> 담았습니다. 아래 업종은 모두 주소가 ‘충남 서산시 성연면’인 곳이고, 아이 나들이는 성연면에서 차로 1~2시간 거리입니다.
+      <span class="detail">영업시간은 카카오맵 등록 정보 기준(2026.12.01), 등록되지 않은 곳은 ‘확인 필요’로 표시했습니다.</span></div>`;
+  }
+  const cat = CAT_MAP[state.cat] || {};
+  return `<span class="sico" style="background:${cat.tint};color:${cat.c}">${svg(cat.icon)}</span><div class="stx"><strong>${GROUP_TITLE[state.cat] || ''}</strong> — 주소가 ‘충남 서산시 성연면’인 곳만 담았습니다.
+    <span class="detail">영업시간·휴무는 카카오맵 등록 정보 기준(2026.12.01)입니다.</span></div>`;
+}
+
+function placeCard(p){
+  const cat = CAT_MAP[p.cat] || {};
+  const facts = [];
+  facts.push(p.hours
+    ? `<div><dt>영업</dt><dd>${p.hours}</dd></div>`
+    : `<div><dt>영업</dt><dd class="na">확인 필요</dd></div>`);
+  if (p.tel) facts.push(`<div><dt>전화</dt><dd>${p.tel}</dd></div>`);
+  const jibun = p.jibun && p.jibun !== '성연면' ? `<span class="jibun">${p.jibun}</span>` : '';
+  const telBtn = p.tel ? `<a class="btn solid" href="tel:${p.tel.replace(/[^0-9+]/g,'')}">${svg('phone')}전화</a>` : '';
+  return `<article class="card" data-cat="${p.cat}" style="--c:${cat.c};--tint:${cat.tint}">
+    <div class="card-top">
+      <span class="ico">${svg(p.cat)}</span>
+      <div class="card-id"><h3>${p.n}</h3><span class="chip">${p.sub}</span></div>
+    </div>
+    <p class="addr">${svg('pin')}<span>${p.addr}${jibun}</span></p>
+    <dl class="facts">${facts.join('')}</dl>
+    <p class="desc">${p.desc}</p>
+    <div class="acts">${telBtn}
+      <a class="btn" href="${p.kakao}" target="_blank" rel="noopener"><span class="brand k" aria-hidden="true"></span>카카오맵</a>
+      <a class="btn" href="${p.naver}" target="_blank" rel="noopener"><span class="brand n" aria-hidden="true"></span>네이버지도</a>
+    </div>
+  </article>`;
+}
+
+function kidCard(k){
+  const band = k.band === '1h'
+    ? `<span class="badge time">${svg('car')}차 ${k.min}분</span>`
+    : `<span class="badge h2b">${svg('car')}차 ${k.min}분</span>`;
+  return `<article class="card" data-cat="kids" style="--c:#3f7f4f;--tint:#eaf3ec">
+    <div class="card-top">
+      <span class="ico">${svg('kids')}</span>
+      <div class="card-id"><h3>${k.n}</h3><span class="chip">${k.region}</span></div>
+    </div>
+    <div class="badges">${band}<span class="badge">${k.age}</span><span class="badge">약 ${k.km}km</span></div>
+    <dl class="facts">
+      <div><dt>입장</dt><dd>${k.fee}</dd></div>
+      <div><dt>운영</dt><dd>${k.hours}</dd></div>
+    </dl>
+    <p class="desc">${k.desc}</p>
+    <div class="acts">
+      <a class="btn solid" href="${k.kakao}" target="_blank" rel="noopener">${svg('pin')}지도</a>
+      <a class="btn" href="${k.naver}" target="_blank" rel="noopener"><span class="brand n" aria-hidden="true"></span>네이버지도</a>
+    </div>
+  </article>`;
+}
+
+function grpHead(title, sub, tint, c, icon){
+  const gn = sub ? `<span class="gn">${sub}</span>` : '';
+  return `<h2 class="grp" style="--tint:${tint};--c:${c}"><span class="gi">${svg(icon)}</span>${title}${gn}<span class="rule"></span></h2>`;
+}
+
+function render(){
+  const q = norm(state.q);
+  const matchQ = o => !q || haystack(o).includes(q);
+  const parts = [];
+  let shownN = 0;
+
+  const addBlock = (catId, title, items, cardFn) => {
+    if (!items.length) return;
+    const cat = CAT_MAP[catId] || {};
+    shownN += items.length;
+    parts.push(grpHead(title, `${items.length}곳`, cat.tint, cat.c, cat.icon)
+      + `<div class="grid">${items.map(cardFn).join('')}</div>`);
+  };
+
+  if (state.cat === 'all'){
+    ['korean','western','chinese','medical','franchise','fitness'].forEach(cat => {
+      addBlock(cat, GROUP_TITLE[cat], DATA.places.filter(p => p.cat === cat && matchQ(p)), placeCard);
+    });
+    ['1h','2h'].forEach(band => {
+      addBlock('kids', KID_BAND[band], DATA.kids.filter(k => k.band === band && matchQ(k)), kidCard);
+    });
+  } else if (state.cat === 'kids'){
+    ['1h','2h'].forEach(band => {
+      if (state.kid !== 'all' && state.kid !== band) return;
+      addBlock('kids', KID_BAND[band], DATA.kids.filter(k => k.band === band && matchQ(k)), kidCard);
+    });
+  } else {
+    const items = DATA.places.filter(p => p.cat === state.cat && matchQ(p));
+    if (state.cat === 'medical'){
+      parts.push(`<div class="extra"><b>확인되지 않은 진료과</b> — 내과·이비인후과·피부과 등은 지도 검색에서 성연면 소재로 확인하지 못했습니다. 필요하면 서산 시내(차 15~20분) 의료기관을 이용하세요. 응급 상황은 119.</div>`);
+    }
+    if (state.cat === 'western'){
+      parts.push(`<div class="extra"><b>참고</b> — 성연면 안에서 파스타 전문점은 확인되지 않았습니다. 파스타·브런치는 서산 시내(호수공원 일대)에 몰려 있습니다.</div>`);
+    }
+    addBlock(state.cat, GROUP_TITLE[state.cat] || '', items, placeCard);
+  }
+
+  el.count.innerHTML = q
+    ? `<b>${shownN}</b>곳이 검색되었습니다`
+    : `<b>${shownN}</b>곳을 정리했습니다`;
+
+  el.list.innerHTML = parts.join('')
+    || `<div class="empty">${svg('none')}<p>조건에 맞는 곳이 없습니다. 다른 검색어를 넣어 보세요.</p></div>`;
+}
+
+function onTab(e){
+  const b = e.target.closest('[data-cat]');
+  if (!b || !b.classList.contains('tab')) return;
+  state.cat = b.dataset.cat;
+  state.kid = 'all';
+  renderTabs(); renderKidFilter(); el.scope.innerHTML = scopeHTML(); render();
+  const tb = document.querySelector('.toolbar');
+  if (window.scrollY > tb.offsetTop) window.scrollTo({ top: tb.offsetTop, behavior:'smooth' });
+}
+function onKid(e){
+  const b = e.target.closest('[data-kid]');
+  if (!b) return;
+  state.kid = b.dataset.kid;
+  renderKidFilter(); render();
+}
+
+el.tabs.addEventListener('click', onTab);
+el.tabs.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const list = [...el.tabs.querySelectorAll('.tab')];
+  const i = list.findIndex(t => t.getAttribute('aria-selected') === 'true');
+  const next = list[(i + (e.key === 'ArrowRight' ? 1 : list.length - 1)) % list.length];
+  if (next) { e.preventDefault(); next.focus(); next.click(); }
+});
+el.kidfilter.addEventListener('click', onKid);
+el.q.addEventListener('input', () => {
+  state.q = el.q.value;
+  el.searchbox.classList.toggle('has-q', !!state.q);
+  render();
+});
+el.clear.addEventListener('click', () => {
+  el.q.value = ''; state.q = ''; el.searchbox.classList.remove('has-q'); render(); el.q.focus();
+});
+document.getElementById('totop').addEventListener('click', e => {
+  e.preventDefault(); window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+renderTabs();
+renderKidFilter();
+el.scope.innerHTML = scopeHTML();
+render();
+</script>
+</body>
+</html>
