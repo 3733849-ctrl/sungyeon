@@ -2522,7 +2522,7 @@ function addFavChips(){
   }
   if (FAV_TIERS.indexOf(state.tier) < 0) return;
   if (!row.querySelector('[data-sub="fav"]'))
-    row.insertAdjacentHTML('afterbegin', mk('fav', '⭐ 즐겨찾기', favPlaceCount(), state.sub === 'fav'));
+    row.insertAdjacentHTML('afterbegin', mk('fav', '⭐ 즐겨찾기', subCount(state.tier, 'fav'), state.sub === 'fav'));
   if (state.tier === 'clinic'){
     const oc = openCount();
     if (oc > 0 && !row.querySelector('[data-sub="opennow"]'))
