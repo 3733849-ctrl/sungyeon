@@ -811,6 +811,25 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
 .tbook{margin-left:auto;display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:9px;background:var(--green);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
 .tbook:hover{background:var(--green-d)}
 @media(hover:hover){.tchip:hover{border-color:var(--green-l)}}
+
+/* ── 히어로 제목 오른쪽: 홈 화면에 추가 (작은 알약 버튼) ───────── */
+.hero-titlerow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}
+.hero-titlerow h1{min-width:0}
+.hero-install{flex:0 0 auto;margin:0;padding:6px 11px;gap:5px;font-size:11.8px;font-weight:700;letter-spacing:-.02em;
+  background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.72);color:var(--ink);
+  box-shadow:0 1px 3px rgba(0,0,0,.16);backdrop-filter:blur(6px);white-space:nowrap}
+.hero-install .hi-ic{font-size:12.5px;line-height:1}
+.hero-install .hi-st{display:none}
+@media(hover:hover){.hero-install:hover{background:#fff;border-color:#fff;color:var(--green-d)}}
+@media(max-width:560px){
+  .hero-titlerow{gap:8px}
+  .hero-install{padding:5px 9px;font-size:11.2px}
+}
+@media(max-width:400px){
+  .hero-install .hi-tx{display:none}
+  .hero-install .hi-st{display:inline}
+  .hero-install{padding:5px 8px;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -822,7 +841,10 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
   </div>
   <div class="wrap hero-inner">
     <div class="hero-card">
-      <h1><span class="mark">성연면 생활정보</span></h1>
+      <div class="hero-titlerow">
+        <h1><span class="mark">성연면 생활정보</span></h1>
+        <button class="install hero-install" id="installBtn" type="button" aria-label="홈 화면에 추가"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx">홈 화면 추가</span><span class="hi-st" aria-hidden="true">설치</span></button>
+      </div>
       <a class="hero-deal" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener" aria-label="오늘의 온·오프라인 꿀템 특가모음 — 지금 가장 핫한 특가만 골랐어요 (새 탭)">
         <span class="db-in">
           <span class="db-badge">오늘의 특가</span>
@@ -892,7 +914,6 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
 
 <footer>
   <div class="wrap">
-    <button class="install" id="installBtn" type="button">📲 홈 화면에 추가</button>
     <span class="fl"><span class="fdot"></span>성연면 생활정보 · 2026.12.01 기준 · 네이버지도·카카오맵 교차확인</span>
     <span><a class="frep" href="https://docs.google.com/forms/d/e/1FAIpQLSf08DzWuei77Vv6THRoII-qvpmer-6SCgwhXgoTnW2fMtG35g/viewform" target="_blank" rel="noopener">가게 추천 · 정보 수정 제보</a> · 지도 링크는 카카오맵·네이버지도로 연결됩니다 · <a href="#top" id="totop">맨 위로</a></span>
     <p class="fnote">할인정보 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
