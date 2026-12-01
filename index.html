@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>성연면 생활정보 | 성연면·테크노밸리 맛집·병원·놀이터·축제·공연 148곳</title>
+<title>성연면 생활정보 | 성연면·테크노밸리 맛집·병원·놀이터·축제·공연 148곳 · 버스 시간표</title>
 <meta name="description" content="충남 서산시 성연면(서산테크노밸리) 생활 정보. 성연면 안 맛집·카페·생활·병원·약국·운동 시설 94곳, 놀이터·공원 9곳, 차로 2시간 안 아이 나들이 45곳, 2026년 12월~2027년 2월 축제·공연 29건을 한 장에 정리했습니다. 가게 추천·정보 수정 제보도 받습니다.">
 <meta name="theme-color" content="#f5f6f2">
 <meta property="og:type" content="website">
@@ -43,25 +43,42 @@ img{max-width:100%}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ── 최상단 할인정보 띠 배너 ─────────────────────────── */
+/* ── 최상단 할인정보 배너 (리틀리) ─────────────────── */
 .dealbar{
-  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
-  padding:11px 16px; text-decoration:none; text-align:center;
-  color:#fff6df; font-size:13.5px; font-weight:650; letter-spacing:-.02em;
-  background:linear-gradient(94deg,#1b2b23 0%,#2a3d31 46%,#3a4a2c 100%);
-  border-bottom:1px solid rgba(255,255,255,.08);
-  position:relative; overflow:hidden;
+  display:block; position:relative; overflow:hidden; text-decoration:none;
+  color:#fff; border-bottom:1px solid rgba(90,20,8,.22);
+  background:linear-gradient(96deg,#b02a19 0%,#d8451f 44%,#ef7c15 100%);
 }
-.dealbar::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(120% 140% at 12% 0%,rgba(255,206,102,.20),transparent 58%)}
-.dealbar:hover{color:#fff}
-.dealbar .fl{font-size:15px;line-height:1}
-.dealbar .db-t{color:rgba(255,246,223,.86)}
-.dealbar b{color:#ffd76e;font-weight:750}
-.dealbar .arr{font-weight:700;color:#ffd76e;transition:transform .18s ease}
-.dealbar:hover .arr{transform:translateX(3px)}
-@media(hover:hover){.dealbar:hover{background:linear-gradient(94deg,#1f3127 0%,#2e4335 46%,#414f31 100%)}}
-@media(max-width:560px){.dealbar{padding:9px 12px;font-size:12.3px;gap:6px;line-height:1.35}.dealbar .fl{font-size:14px}}
+.dealbar::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 160% at 8% -30%,rgba(255,224,138,.45),transparent 55%),
+    radial-gradient(90% 150% at 92% 130%,rgba(255,120,40,.55),transparent 60%)}
+.dealbar::after{content:"";position:absolute;left:-30%;top:0;width:26%;height:100%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.34),rgba(255,255,255,0));
+  transform:skewX(-18deg); animation:dbShine 6.5s ease-in-out infinite}
+@keyframes dbShine{0%,72%{left:-30%}86%,100%{left:130%}}
+.dealbar .db-in{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:10px 18px;
+  display:flex;align-items:center;justify-content:center;gap:10px}
+.db-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:6px;
+  background:#ffe08a;color:#7d230a;font-size:11.5px;font-weight:800;letter-spacing:-.03em;
+  box-shadow:0 2px 8px rgba(80,20,5,.22)}
+.db-txt{display:flex;align-items:baseline;gap:8px;min-width:0}
+.db-txt b{font-size:14.5px;font-weight:800;letter-spacing:-.035em;white-space:nowrap;text-shadow:0 1px 6px rgba(90,20,8,.28)}
+.db-txt .db-sub{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-cta{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:6px 12px;border-radius:999px;
+  background:#fff;color:#b02a19;font-size:12.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;
+  box-shadow:0 3px 10px rgba(90,20,8,.26);transition:transform .18s ease,box-shadow .18s ease}
+.db-cta svg{width:13px;height:13px}
+.dealbar:hover .db-cta{transform:translateX(2px);box-shadow:0 5px 14px rgba(90,20,8,.32)}
+.dealbar:focus-visible{outline:3px solid #ffe08a;outline-offset:-3px}
+@media(max-width:560px){
+  .dealbar .db-in{padding:8px 12px;gap:7px}
+  .db-badge{font-size:10.5px;padding:3px 7px}
+  .db-txt{gap:6px}
+  .db-txt b{font-size:13px}
+  .db-txt .db-sub{font-size:11.5px}
+  .db-cta{font-size:11.5px;padding:5px 9px}
+}
 
 /* ── hero ───────────────────────────────────────────── */
 .hero{position:relative;background:#10271f;color:#fff;overflow:hidden}
@@ -72,7 +89,7 @@ img{max-width:100%}
     linear-gradient(180deg,rgba(11,29,23,0) 0%,rgba(11,29,23,0) 52%,rgba(11,29,23,.38) 100%),
     linear-gradient(97deg,rgba(12,31,24,.72) 0%,rgba(12,31,24,.46) 26%,rgba(12,31,24,.10) 52%,rgba(12,31,24,0) 72%);
 }
-.hero-inner{position:relative;z-index:1;min-height:clamp(410px,35vw,490px);display:flex;align-items:flex-end;padding-top:56px;padding-bottom:36px}
+.hero-inner{position:relative;z-index:1;min-height:clamp(300px,26vw,380px);display:flex;align-items:center;padding-top:34px;padding-bottom:34px}
 .hero-card{width:100%;max-width:650px}
 .kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 15px;padding:6px 13px 6px 10px;border-radius:999px;
   font-size:12.5px;font-weight:600;letter-spacing:.01em;color:rgba(255,255,255,.94);
@@ -117,8 +134,8 @@ img{max-width:100%}
 .searchbox.has-q .clear{display:flex}
 
 /* 1단 탭 */
-.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;padding:0}
-.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:8px 12px 8px 11px;
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;padding:0}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:8px 10px 8px 9px;
   border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);font:inherit;font-size:13.5px;font-weight:650;
   letter-spacing:-.02em;white-space:nowrap;cursor:pointer;box-shadow:0 1px 1px rgba(22,33,28,.03);
   transition:background .16s,border-color .16s,color .16s,transform .16s,box-shadow .16s}
@@ -131,6 +148,12 @@ img{max-width:100%}
 .tab[aria-selected="true"] .ic{opacity:1}
 .tab[aria-selected="true"] .num{background:rgba(255,255,255,.22);color:#fff}
 .tab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(min-width:861px){
+  .tabs{gap:5px}
+  .tab{padding:8px 8px 8px 7px;font-size:13px;gap:4px}
+  .tab .ic{width:15px;height:15px}
+  .tab .num{min-width:18px;padding:1px 5px;font-size:11px}
+}
 
 /* 2단 세부 필터 */
 .subs{display:none;margin:14px 0 0}
@@ -147,6 +170,83 @@ img{max-width:100%}
 .subrow button[aria-selected="true"]{background:var(--green-s);border-color:var(--green-l);color:var(--green-d);box-shadow:0 1px 2px rgba(31,107,82,.08)}
 .subrow button[aria-selected="true"] .n{color:var(--green)}
 .subrow button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* ── 버스 시간표 ─────────────────────────────────────── */
+.busintro{padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh1)}
+.busintro .bl{display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px;font-size:13px;color:var(--ink2);line-height:1.55}
+.busintro .bl b{color:var(--green-d);font-weight:750}
+.busintro .bsep{color:var(--muted2)}
+.bussrc{margin:9px 0 0;font-size:11.7px;color:var(--muted2);line-height:1.6;word-break:keep-all}
+.bussrc b{color:var(--muted);font-weight:650}
+.bnotice{margin:12px 0 0;padding:13px 15px;border:1px solid var(--gold-l);border-radius:14px;background:var(--gold-s);
+  font-size:12.6px;line-height:1.65;color:#6c4d11;word-break:keep-all}
+.bnotice .bnh{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:13px;font-weight:800;color:#7a5810;letter-spacing:-.02em}
+.bnotice .bnh svg{width:14px;height:14px}
+.bnotice p{margin:0}
+.bnotice b{color:#6b4a08}
+
+.bsec{display:flex;align-items:center;gap:9px;margin:26px 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.bsec:first-of-type{margin-top:20px}
+.bsec h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.bsec .bsub{font-size:11.8px;font-weight:650;color:var(--muted);background:#f1f3ee;border-radius:999px;padding:2px 9px}
+
+.ttwrap{display:grid;gap:12px}
+@media(min-width:780px){.ttwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ttbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 15px;box-shadow:var(--sh1)}
+.tthead{display:flex;align-items:center;gap:6px;margin:0 0 11px;font-size:13.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.tthead .tdir{font-size:11.5px;font-weight:650;color:var(--muted)}
+.tthead .tcnt{margin-left:auto;padding:2px 8px;border-radius:999px;background:var(--green-s);
+  color:var(--green-d);font-size:11px;font-weight:750}
+.ttgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media(min-width:470px){.ttgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:780px){.ttgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.ttgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tm{display:flex;align-items:baseline;justify-content:center;gap:3px;padding:6px 2px;
+  background:#fbfcf8;border:1px solid var(--line2);border-radius:9px}
+.tm b{font-size:13px;font-weight:750;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.tm i{font-style:normal;font-size:10px;font-weight:700;color:var(--muted)}
+.tm.peak{background:var(--green-s);border-color:var(--green-l)}
+.tm.peak b{color:var(--green-d)}
+.ttnote{margin:11px 0 0;font-size:11.6px;color:var(--muted2);line-height:1.6;word-break:keep-all}
+
+.tlist{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.tlist li{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:baseline;gap:8px;
+  padding:7px 10px;background:#fff;border:1px solid var(--line2);border-radius:10px}
+.tlist .tt{font-size:13.5px;font-weight:750;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.tlist .tw{font-size:12px;color:var(--ink2);line-height:1.4}
+.tlist .tno{display:inline-block;margin-right:5px;padding:0 5px;border-radius:5px;background:var(--green-s);
+  color:var(--green-d);font-size:10.5px;font-weight:750;vertical-align:1px}
+
+.rlist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+@media(min-width:780px){.rlist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rlist li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:start;
+  padding:11px 13px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--sh1)}
+.rlist .rno{display:inline-flex;align-items:center;justify-content:center;padding:4px 0;border-radius:8px;
+  background:var(--green);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.03em}
+.rlist .rname{display:block;font-size:13.2px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.rlist .rvia{margin:3px 0 0;font-size:12px;line-height:1.5;color:var(--ink2);word-break:keep-all}
+.rlist .rmeta{margin:5px 0 0;font-size:11.5px;color:var(--muted2)}
+
+.tablecard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 4px 4px;box-shadow:var(--sh1);overflow:hidden}
+.tablecard .tch{padding:10px 12px 6px;font-size:13.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.tablecard .tch span{display:block;margin-top:2px;font-size:11.8px;font-weight:600;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.8px}
+.tbl th,.tbl td{padding:9px 7px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:middle}
+.tbl th{font-size:11.3px;font-weight:700;color:var(--muted2);background:#fafbf8;letter-spacing:-.01em}
+.tbl th:first-child,.tbl td:first-child{padding-left:12px}
+.tbl th:last-child,.tbl td:last-child{padding-right:12px}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.tm2{font-size:14px;font-weight:750;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl td.fare{text-align:right;white-space:nowrap;color:var(--ink2);font-weight:650}
+.tbl td .grade{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:5px;background:#f1f3ee;
+  color:var(--muted);font-size:10.5px;font-weight:700}
+.seoulrow{display:grid;gap:12px;margin-top:12px}
+@media(min-width:780px){.seoulrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.infobox{margin-top:12px;padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  font-size:12.5px;line-height:1.65;color:var(--ink2);word-break:keep-all}
+.infobox b{color:var(--ink);font-weight:750}
+.infobox ul{margin:6px 0 0;padding-left:16px}
+.infobox li{margin:3px 0}
 
 /* ── main ───────────────────────────────────────────── */
 main{padding:20px 0 46px}
@@ -280,7 +380,7 @@ footer .frep{color:var(--green);border-bottom-color:var(--green-l);font-weight:6
     background:
       linear-gradient(180deg,rgba(11,29,23,.30) 0%,rgba(11,29,23,.46) 32%,rgba(11,29,23,.72) 72%,rgba(11,29,23,.88) 100%),
       linear-gradient(100deg,rgba(12,31,24,.46) 0%,rgba(12,31,24,.20) 56%,rgba(12,31,24,0) 86%)}
-  .hero-inner{display:flex;align-items:flex-end;min-height:min(54vw,330px);padding-top:24px;padding-bottom:20px}
+  .hero-inner{display:flex;align-items:center;min-height:min(44vw,286px);padding-top:22px;padding-bottom:22px}
   .hero-card{width:auto;max-width:none;margin-top:0;padding:0;background:none;
     border:0;border-radius:0;box-shadow:none;
     backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -312,8 +412,8 @@ footer .frep{color:var(--green);border-bottom-color:var(--green-l);font-weight:6
 /* 모바일: 1단 탭 8개를 4×2로 한 화면에 (짧은 이름) */
 @media(max-width:560px){
   .toolbar .wrap{padding-top:10px;padding-bottom:9px}
-  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}
-  .tab{justify-content:center;gap:3px;padding:7px 2px;font-size:11.8px;letter-spacing:-.03em;min-width:0}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px}
+  .tab{justify-content:center;gap:3px;padding:7px 2px;font-size:12px;letter-spacing:-.03em;min-width:0}
   .tab .ic{display:none}
   .tab .num{font-size:10px;padding:0 4px;min-width:0;background:transparent;color:var(--muted2)}
   .tab[aria-selected="true"] .num{background:transparent;color:rgba(255,255,255,.8)}
@@ -332,7 +432,8 @@ footer .frep{color:var(--green);border-bottom-color:var(--green-l);font-weight:6
 @media(max-width:400px){
   .btn{min-width:72px;font-size:12px;gap:4px}
   .btn svg{width:13px;height:13px}
-  .dealbar .db-t{display:none}
+  .db-txt .db-sub{display:none}
+  .ttgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
@@ -342,10 +443,11 @@ footer .frep{color:var(--green);border-bottom-color:var(--green-l);font-weight:6
 <body>
 
 <a class="dealbar" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener" aria-label="쿠팡특가할인정보 리틀리 — 온·오프라인 최저가 오늘의 할인정보 모아보기 (새 탭)">
-  <span class="fl" aria-hidden="true">🔥</span>
-  <span class="db-t">온·오프라인 최저가 · 오늘의 할인정보 모아보기</span>
-  <b>⭐쿠팡특가할인정보⭐ 리틀리</b>
-  <span class="arr" aria-hidden="true">→</span>
+  <span class="db-in">
+    <span class="db-badge">할인혜택</span>
+    <span class="db-txt"><b>쿠팡특가할인정보 · 리틀리</b><span class="db-sub">온·오프라인 최저가, 오늘의 할인정보 모아보기</span></span>
+    <span class="db-cta">지금 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12.5 5.5 6.5 6.5-6.5 6.5"/></svg></span>
+  </span>
 </a>
 
 <header class="hero" id="top">
@@ -355,20 +457,12 @@ footer .frep{color:var(--green);border-bottom-color:var(--green-l);font-weight:6
   </div>
   <div class="wrap hero-inner">
     <div class="hero-card">
-      <p class="kicker"><span class="dot"></span>충남 서산시 성연면 · 서산테크노밸리</p>
       <h1><span class="mark">성연면 생활정보</span></h1>
-      <p class="sub">우리 동네 맛집·병원·운동·놀이터부터 아이와 주말 나들이, 이번 겨울 축제·공연까지</p>
-      <ul class="hero-stats">
-        <li><b>148<em>곳</em></b><span>모두 정리</span></li>
-        <li><b>45<em>곳</em></b><span>아이 나들이</span></li>
-        <li><b>29<em>건</em></b><span>축제·공연</span></li>
-      </ul>
       <div class="hero-cta">
         <a class="report" href="https://docs.google.com/forms/d/e/1FAIpQLSf08DzWuei77Vv6THRoII-qvpmer-6SCgwhXgoTnW2fMtG35g/viewform" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.4h16"/><path d="M14.2 4.4a2.4 2.4 0 0 1 3.4 3.4L8.4 17H5v-3.4Z"/></svg>
           가게 추천 · 정보 수정 제보
         </a>
-        <span class="hero-note">로그인 없이 바로 보내실 수 있어요</span>
       </div>
     </div>
   </div>
@@ -405,11 +499,12 @@ footer .frep{color:var(--green);border-bottom-color:var(--green-l);font-weight:6
   <div class="notes">
     <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.8v.1"/></svg>이 정보에 대해</h4>
     <ul>
-      <li>분류는 <b>큰 갈래 8개(전체·맛집·카페·생활·병원·약국·운동·놀이터·공원·아이 나들이·축제·공연)</b>를 고른 뒤, 바로 아래 세부 필터로 좁혀 볼 수 있습니다.</li>
+      <li>분류는 <b>큰 갈래 9개(전체 · 맛집 · 카페·생활 · 병원·약국 · 운동 · 놀이터·공원 · 아이 나들이 · 축제·공연 · 버스 시간표)</b>를 고른 뒤, 바로 아래 세부 필터로 좁혀 볼 수 있습니다.</li>
       <li>숫자는 <b>성연면 주소지 상점·시설 94곳</b>(맛집 41 · 카페·생활 33 · 병원·약국 11 · 운동 9) + <b>성연면 안 놀이터·공원·키즈카페 9곳</b> + <b>아이 나들이 45곳</b> = <b>148곳</b>, 그리고 <b>축제·행사 8건 · 공연 21건</b>입니다.</li>
       <li>성연면 갈래는 <b>주소가 ‘충남 서산시 성연면’인 곳만</b> 넣었습니다. 테크노밸리 상가, 오사리·왕정리·일람리·평리 일대가 포함됩니다.</li>
       <li>상호·주소·전화·영업시간은 카카오맵 등록 정보와 각 가게 공개 정보를 기준으로 2026년 12월 1일에 확인했습니다. 등록되지 않은 영업시간은 ‘확인 필요’로 표시했습니다.</li>
       <li>아이 나들이의 차량 소요시간은 성연면(성연4로 102 일대) 출발 기준 내비게이션(TMAP·구글) 예상 시간입니다. 실제 도로 상황에 따라 달라집니다.</li>
+      <li><b>버스 시간표</b> — 시내버스는 서산교통(주) 공지 <b>「성연 힐스테이트(이안) 시간표」·「성연방면 시간표」</b>(2026년 3월 1일 시행)를 2026년 12월 1일에 확인해 그대로 옮겼습니다. 서울행은 서울호남 ↔ 대산 고속버스(성연 경유) 공공데이터(2026-11-28 기준)를 참고했습니다. 서산시가 2026년 11월 23일 공개한 <b>노선 개편 최초안</b>이 주민설명회(11.25~12.11)를 거쳐 확정되면 노선 번호·시간표가 바뀔 수 있습니다.</li>
       <li>축제·공연은 <b>2026년 12월 ~ 2027년 2월</b> 일정만 담았고, 공식 홈페이지·지자체 안내·공공데이터로 날짜가 확인된 것만 넣었습니다. 세부 시간·요금이 아직 공지되지 않은 항목은 ‘공지 예정’으로 적었으니 방문·예매 전에 공식 안내를 한 번 더 확인하세요.</li>
       <li>입장료·운영시간은 각 시설의 공식 안내를 기준으로 했고, 계절·행사에 따라 바뀔 수 있습니다.</li>
       <li>이 페이지는 시안(試案)입니다. 폐업·신규 매장·요금 변경은 아래 제보 창구로 알려주시면 정기 업데이트에 반영합니다.</li>
@@ -468,7 +563,8 @@ const ICONS = {
   info:'<circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4"/><path d="M12 7.8v.1"/>',
   filter:'<path d="M4 6.4h16"/><path d="M7 12h10"/><path d="M10 17.6h4"/>',
   none:'<circle cx="11" cy="11" r="6.8"/><path d="m16 16 4.4 4.4"/><path d="M8.6 11h4.8"/>',
-  link:'<path d="M10.4 13.6a3.6 3.6 0 0 1 0-5.1l2.1-2.1a3.6 3.6 0 0 1 5.1 5.1l-1 1"/><path d="M13.6 10.4a3.6 3.6 0 0 1 0 5.1l-2.1 2.1a3.6 3.6 0 0 1-5.1-5.1l1-1"/>'
+  link:'<path d="M10.4 13.6a3.6 3.6 0 0 1 0-5.1l2.1-2.1a3.6 3.6 0 0 1 5.1 5.1l-1 1"/><path d="M13.6 10.4a3.6 3.6 0 0 1 0 5.1l-2.1 2.1a3.6 3.6 0 0 1-5.1-5.1l1-1"/>',
+  bus:'<rect x="3.4" y="4.6" width="17.2" height="12.6" rx="2.2"/><path d="M3.4 11.4h17.2"/><path d="M7 20.2v-3"/><path d="M17 20.2v-3"/><circle cx="7.9" cy="14.6" r=".9"/><circle cx="16.1" cy="14.6" r=".9"/>'
 };
 
 /* 1단 탭 */
@@ -488,7 +584,9 @@ const TIERS = [
   { id:'kids',    label:'아이 나들이',  sm:'나들이', icon:'kids', cat:'kids',
     subs:[['all','전체'],['1h','1시간 내'],['2h','1~2시간 내'],['indoor','복합몰·실내']] },
   { id:'events',  label:'축제·공연',    sm:'축제',   icon:'ev', cat:'events',
-    subs:[] }
+    subs:[] },
+  { id:'bus',     label:'버스 시간표',  sm:'버스',   icon:'bus',
+    subs:[['city','성연 시내버스'],['seoul','서울 가는 버스']] }
 ];
 const TIER_MAP = {};
 TIERS.forEach(t => TIER_MAP[t.id] = t);
@@ -529,8 +627,162 @@ const BLOCKS = {
   fitness:['public','health','golf'],
   park:['park_play','park_indoor','park_etc'],
   kids:['1h','2h'],
-  events:[]
+  events:[],
+  bus:[]
 };
+
+/* ── 버스 시간표 데이터 ───────────────────────────────
+   · 시내버스: 서산교통 공지 시간표 (2026.3.1 시행)
+       「성연 힐스테이트(이안) 시간표」(수정 2026-05-26)
+       「성연방면 시간표」(게시 2026-02-27)
+   · 서울: 서울호남(센트럴시티) ↔ 대산 고속버스 성연 경유 (2026.8.1부터 1일 4회)
+   · 기준일 2026.12.01 확인
+*/
+const BUS_CITY = {
+  /* 터미널 → 힐스테이트 · 이안 (터미널 출발) */
+  toTown: [
+    ['07:05','380','롯데캐슬·라피네·이안'],
+    ['07:25','383','보건소·오사삼·산업단지·이안'],
+    ['07:25','275*','롯데캐슬·이안·오스카·서일고'],
+    ['07:45','220','롯데캐슬·이안·삼길포'],
+    ['07:55','262','롯데캐슬·이안·성연·중왕'],
+    ['08:25','376','롯데캐슬·이안·오스카·산업단지'],
+    ['08:30','383','보건소·오사삼·산업단지·이안'],
+    ['08:40','380','롯데캐슬·라피네·이안'],
+    ['08:50','363','부영·이안A·성연·갈현'],
+    ['09:25','380','롯데캐슬·라피네·이안'],
+    ['09:50','384','보건소·이안·성연'],
+    ['10:10','361','부영·이안A·성연·문양'],
+    ['11:05','373','부영·이안A·성연·송전'],
+    ['11:25','380','롯데캐슬·라피네·이안'],
+    ['11:50','376','롯데캐슬·이안·오스카·산업단지'],
+    ['13:00','380','롯데캐슬·라피네·이안'],
+    ['13:25','384','보건소·이안·성연'],
+    ['14:05','370','부영·이안A·성연·송전'],
+    ['14:30','380','롯데캐슬·라피네·이안'],
+    ['15:20','384','보건소·이안A·성연'],
+    ['15:45','360','부영·이안A·성연·문양'],
+    ['16:05','380','롯데캐슬·라피네·이안'],
+    ['16:25','371','부영·이안A·송전'],
+    ['16:40','376','롯데캐슬·이안·오스카·산업단지'],
+    ['17:00','385','보건소·이안·성연'],
+    ['17:25','360','부영·이안A·성연·문양'],
+    ['17:50','383','보건소·오사삼·산업단지·이안'],
+    ['18:05','380','롯데캐슬·라피네·이안'],
+    ['18:25','385','보건소·이안A·산업단지'],
+    ['19:10','380','롯데캐슬·라피네·이안'],
+    ['19:25','374','부영·이안A·성연·송전'],
+    ['20:30','272*','롯데캐슬·이안·오스카'],
+    ['21:00','272*','롯데캐슬·이안·오스카']
+  ],
+  /* 힐스테이트 → 터미널 (힐스테이트 출발) */
+  toHome: [
+    ['07:05','374','부영·터미널'],
+    ['07:30','380','광장·터미널'],
+    ['08:00','380','광장·터미널'],
+    ['08:20','420','부영·터미널'],
+    ['09:05','387','보건소·광장·터미널'],
+    ['09:05','380','롯데캐슬·광장·터미널'],
+    ['09:35','376','광장·터미널'],
+    ['09:50','380','광장·터미널'],
+    ['10:25','384','보건소·광장·터미널'],
+    ['11:50','380','광장·터미널'],
+    ['12:20','373','부영·터미널'],
+    ['12:52','376','광장·터미널'],
+    ['13:05','300','부영·터미널'],
+    ['13:25','380','광장·터미널'],
+    ['14:02','384','보건소·광장·터미널'],
+    ['15:00','380','광장·터미널'],
+    ['15:30','370','부영·터미널'],
+    ['16:00','386','보건소·터미널'],
+    ['16:15','420','경찰서·터미널'],
+    ['16:30','380','광장·터미널'],
+    ['17:10','273','경찰서·터미널'],
+    ['17:15','264','경찰서·터미널'],
+    ['17:25','311','광장·터미널'],
+    ['17:30','931','경찰서·터미널'],
+    ['17:35','386','보건소·터미널'],
+    ['17:40','371','경찰서·터미널'],
+    ['17:52','376','경찰서·터미널'],
+    ['18:15','351','경찰서·터미널'],
+    ['18:25','380','롯데캐슬·광장·터미널'],
+    ['18:30','380','경찰서·터미널'],
+    ['18:45','310','경찰서·터미널'],
+    ['18:55','386','경찰서·터미널'],
+    ['19:35','380','경찰서·터미널'],
+    ['20:30','203','경찰서·터미널'],
+    ['21:35','203','롯데마트·터미널']
+  ],
+  /* 터미널 → 성연 마을 */
+  townDown: [
+    ['06:10','374','성연·해성·송전'],
+    ['07:55','262','이안A·성연·중왕'],
+    ['08:35','372','성연·해성·내성·송전·예덕'],
+    ['08:50','363','성연·갈현'],
+    ['09:50','384','보건소·이안A·성연'],
+    ['10:10','361','성연·문양'],
+    ['11:05','373','성연·내성·예덕·해성·송전'],
+    ['12:15','300','율목·성연'],
+    ['13:25','384','보건소·이안A·성연'],
+    ['14:05','353','성연·예덕·송전·해성'],
+    ['14:10','370','율목·갈현·성연'],
+    ['15:20','384','보건소·이안A·성연'],
+    ['15:45','362','이안A·성연'],
+    ['16:25','372','성연·예덕·송전'],
+    ['16:55','311','율목·성연'],
+    ['17:05','351','율목·갈현·성연·내성'],
+    ['17:25','360','성연·문양'],
+    ['18:10','310','율목·성연'],
+    ['19:25','374','성연·예덕·송전·해성'],
+    ['20:00','303','율목·산성·성연']
+  ],
+  /* 성연 마을 → 터미널 */
+  townUp: [
+    ['07:00','이안A·부영A·서산'],
+    ['08:15','이안A·부영A·서산'],
+    ['08:20','율목·서산'],
+    ['09:15','갈현·서산'],
+    ['09:40','오사·부영A·서산'],
+    ['10:20','이안A·보건소·터미널'],
+    ['12:15','이안A·부영A·서산'],
+    ['13:00','이안A·부영A·서산'],
+    ['13:55','이안A·보건소·터미널'],
+    ['14:40','이안A·광장·서산'],
+    ['15:25','이안A·부영A·서산'],
+    ['15:55','이안A·보건소·터미널'],
+    ['16:10','이안A·산마루·서산'],
+    ['17:20','이안A·광장·서산'],
+    ['17:35','이안A·산마루·서산'],
+    ['18:10','이안A·산마루·서산'],
+    ['18:40','이안A·산마루·서산'],
+    ['20:25','오사·산마루·서산']
+  ],
+  routes: [
+    ['384','터미널 ↔ 평2리(성연) 순환','보건소 · 이안아파트 · 성연 경유','터미널 출발 09:50 · 13:25 · 15:20'],
+    ['380','터미널 ↔ 고운라피네 · 골드클래스','롯데캐슬 · 라피네 · 이안 경유','1일 9회 · 약 1시간 간격 (터미널 07:05 ~ 19:10)'],
+    ['383','터미널 ↔ 성연 산업단지','보건소 · 오사삼거리 · 이안 경유','터미널 출발 07:25 · 08:30 · 17:50'],
+    ['376·385','터미널 ↔ 이안 · 오스카 · 산업단지','롯데캐슬 · 이안 경유','376 08:25·11:50·16:40 / 385 17:00·18:25'],
+    ['371외','터미널 ↔ 성연 · 송전 · 문양','부영 · 이안A 경유 (311 · 360 · 361 · 370 · 373 · 374 등)','터미널 06:10부터 19:25까지'],
+    ['363·351','터미널 ↔ 성연 · 갈현','부영 · 이안A · 율목 경유','363 08:50 · 351 17:05'],
+    ['262외','터미널 ↔ 성연 · 예덕 · 해성 · 송전','이안A · 성연 경유','262 07:55 / 372 08:35·16:25 / 353 14:05'],
+    ['272·220','터미널 ↔ 대산 · 지곡 · 삼길포','롯데캐슬 · 이안 · 오스카 경유','220 07:45 · 272 20:30·21:00(대산방면 승차)']
+  ]
+};
+const BUS_SEOUL = {
+  to: [
+    ['06:45','08:40'],
+    ['10:15','12:10'],
+    ['14:45','16:40'],
+    ['18:25','20:20']
+  ],
+  from: [
+    ['10:30','12:25'],
+    ['14:10','16:05'],
+    ['18:10','20:05'],
+    ['21:40','23:35']
+  ]
+};
+
 const isKid = o => o.cat === 'kids';
 const isPark = o => o.cat === 'park';
 
@@ -582,6 +834,7 @@ function inSub(o, tier, sub){
   return o.g === sub;
 }
 function tierCount(tier){
+  if (tier === 'bus') return null;
   if (tier === 'events') return EVENTS.length;
   return ALL.filter(o => inTier(o, tier)).length;
 }
@@ -599,7 +852,7 @@ function renderTabs(){
     const on = state.tier === t.id;
     return `<button class="tab" type="button" role="tab" data-tier="${t.id}" aria-selected="${on}" tabindex="${on ? 0 : -1}">`
       + `${svg(t.icon,'ic')}<span class="lg">${t.label}</span><span class="sm">${t.sm}</span>`
-      + `<span class="num">${tierCount(t.id)}</span></button>`;
+      + (tierCount(t.id) === null ? '' : `<span class="num">${tierCount(t.id)}</span>`) + `</button>`;
   }).join('');
 }
 
@@ -612,6 +865,12 @@ function chipRow(label, items, act){
 
 function renderSubs(){
   const t = TIER_MAP[state.tier];
+  if (state.tier === 'bus'){
+    el.subs.classList.add('on');
+    el.subs.innerHTML = chipRow('보기', TIERS.find(x => x.id === 'bus').subs
+      .map(([id, label]) => [id, label, busCount(id), state.sub === id]), 'sub');
+    return;
+  }
   if (state.tier === 'events'){
     el.subs.classList.add('on');
     const months = [['all','전체', evMonthCount('all', state.evt), state.evm === 'all']]
@@ -821,8 +1080,125 @@ function renderEvents(){
   el.list.innerHTML = parts.join('');
 }
 
+/* ── 버스 시간표 ── */
+function busCount(sub){
+  if (sub === 'seoul') return BUS_SEOUL.to.length + BUS_SEOUL.from.length;
+  const C = BUS_CITY;
+  return C.toTown.length + C.toHome.length + C.townDown.length + C.townUp.length;
+}
+
+function busChips(rows){
+  return `<div class="ttgrid">` + rows.map(([t, no]) =>
+    `<span class="tm${no.indexOf('*') > -1 ? ' peak' : ''}"><b>${t}</b><i>${no}</i></span>`).join('') + `</div>`;
+}
+
+function renderBus(){
+  if (state.sub === 'seoul') renderSeoul();
+  else renderCity();
+}
+
+function renderCity(){
+  const C = BUS_CITY;
+  el.count.innerHTML = `<b>${busCount('city')}</b>개의 출발 시각을 정리했습니다`;
+  el.list.innerHTML = `
+  <div class="busintro">
+    <div class="bl">
+      <span><b>요금</b> 교통카드 1,500원 · 현금 1,600원</span>
+      <span><b>문의</b> 서산교통 1577-5028</span>
+    </div>
+    <p class="bussrc">시간표 출처 — 서산교통 공지 <b>「성연 힐스테이트(이안) 시간표」</b> · <b>「성연방면 시간표」</b>(2026년 3월 1일 시행 / 2026년 12월 1일 확인). 기점 출발 시각이고, 중간 정류장은 도로 사정에 따라 2~5분 차이가 날 수 있습니다.</p>
+  </div>
+
+  <div class="bnotice">
+    <p class="bnh">${svg('info')}지금은 노선 개편을 논의하는 중입니다</p>
+    <p>서산시가 2026년 11월 23일 시내버스 노선체계 전면 개편 <b>최초안</b>을 공개했습니다. 성연면을 지나는 노선 번호 64개를 16개(성연1~4 + 지나는 노선 12개)로 줄이는 안이며, 11월 25일~12월 11일 주민설명회를 거쳐 최종안과 시간표가 따로 공지됩니다. 아래는 <b>지금 운행 중인 2026년 3월 1일 시행 시간표</b>입니다.</p>
+  </div>
+
+  <div class="bsec"><h2>테크노밸리 아파트단지 ↔ 서산터미널</h2><span class="bsub">힐스테이트·이안 정류장</span></div>
+  <div class="ttwrap">
+    <section class="ttbox">
+      <h3 class="tthead"><span class="tdir">터미널 →</span> 힐스테이트·이안<span class="tcnt">${C.toTown.length}편</span></h3>
+      ${busChips(C.toTown)}
+      <p class="ttnote">* 275는 회송 차량, 272는 대산 방면 버스로 이안·오스카를 거쳐 섭니다.</p>
+    </section>
+    <section class="ttbox">
+      <h3 class="tthead"><span class="tdir">힐스테이트·이안 →</span> 터미널<span class="tcnt">${C.toHome.length}편</span></h3>
+      ${busChips(C.toHome)}
+      <p class="ttnote">오전 9시 5분에는 두 대(387 · 380)가 함께 섭니다.</p>
+    </section>
+  </div>
+
+  <div class="bsec"><h2>성연 마을 ↔ 서산터미널</h2><span class="bsub">평리·일람리·송전·갈현 등</span></div>
+  <div class="ttwrap">
+    <section class="ttbox">
+      <h3 class="tthead"><span class="tdir">터미널 →</span> 성연 마을<span class="tcnt">${C.townDown.length}편</span></h3>
+      <ul class="tlist">${C.townDown.map(([t, no, via]) => `<li><span class="tt">${t}</span><span class="tw"><span class="tno">${no}</span>${via}</span></li>`).join('')}</ul>
+    </section>
+    <section class="ttbox">
+      <h3 class="tthead"><span class="tdir">성연 마을 →</span> 터미널<span class="tcnt">${C.townUp.length}편</span></h3>
+      <ul class="tlist">${C.townUp.map(([t, via]) => `<li><span class="tt">${t}</span><span class="tw">${via}</span></li>`).join('')}</ul>
+      <p class="ttnote">마을 정류장 출발 시각은 서산교통 공지 표에 적힌 것만 옮겼습니다. 아파트단지 정류장은 위 표를 보세요.</p>
+    </section>
+  </div>
+
+  <div class="bsec"><h2>성연면을 지나는 주요 노선</h2><span class="bsub">경유지</span></div>
+  <ul class="rlist">${C.routes.map(([no, name, via, meta]) =>
+    `<li><span class="rno">${no}</span><div><span class="rname">${name}</span><p class="rvia">${via}</p><p class="rmeta">${meta}</p></div></li>`).join('')}</ul>
+  <p class="bussrc" style="margin-top:12px">노선 번호와 경유지는 서산교통 시간표의 행선지 표기를 그대로 옮겼습니다. 지금 버스 위치는 카카오맵 · 네이버지도에서 볼 수 있습니다.</p>`;
+}
+
+function renderSeoul(){
+  const S = BUS_SEOUL;
+  el.count.innerHTML = `<b>${busCount('seoul')}</b>편의 출발 시각을 정리했습니다`;
+  el.list.innerHTML = `
+  <div class="busintro">
+    <div class="bl">
+      <span><b>성연 정류장</b>에서 서울호남(센트럴시티)로 바로 가는 우등고속</span>
+      <span><b>16,000원</b> · 약 1시간 55분</span>
+    </div>
+    <p class="bussrc">출처 — 서울호남(센트럴시티) ↔ 대산 고속버스가 성연을 경유해 1일 4회 운행합니다. 2026년 8월 1일부터 충남고속·한양고속 공동배차로 증회됐고, 같은 날 서울남부터미널행 시외버스는 폐지됐습니다. 시각·요금은 국토교통부 공공데이터(2026-11-28 기준)와 운수사 안내로 2026년 12월 1일 확인했습니다.</p>
+  </div>
+
+  <div class="seoulrow">
+    <div class="tablecard">
+      <p class="tch">성연 → 서울<span>서울호남(센트럴시티) 도착 · 우등 16,000원</span></p>
+      <table class="tbl">
+        <thead><tr><th>성연 출발</th><th>서울 도착</th><th>등급</th><th class="fare">요금</th></tr></thead>
+        <tbody>${S.to.map(([a, b]) => `<tr><td class="tm2">${a}</td><td>${b}</td><td>우등</td><td class="fare">16,000원</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div class="tablecard">
+      <p class="tch">서울 → 성연<span>센트럴시티 출발 · 우등 16,000원</span></p>
+      <table class="tbl">
+        <thead><tr><th>서울 출발</th><th>성연 도착</th><th>등급</th><th class="fare">요금</th></tr></thead>
+        <tbody>${S.from.map(([a, b]) => `<tr><td class="tm2">${a}</td><td>${b}</td><td>우등</td><td class="fare">16,000원</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="infobox">
+    <b>타는 곳이 다릅니다</b>
+    <ul>
+      <li>서울로 갈 때 — <b>우미린 103동 앞</b> 승강장</li>
+      <li>성연에 내릴 때 — <b>힐스테이트 402동 앞</b> 승강장</li>
+      <li>버스는 대산을 06:30에 출발해 15분 뒤 성연에 도착합니다. 예매는 티머니GO · 코버스에서 하고, 성연 정류장에는 무인발매기가 없습니다.</li>
+    </ul>
+  </div>
+
+  <div class="bsec"><h2>시간이 안 맞을 때</h2><span class="bsub">서산터미널 경유</span></div>
+  <div class="infobox">
+    <b>성연 → 서산터미널 → 서울(센트럴시티)</b>
+    <ul>
+      <li>시내버스로 서산공용버스터미널까지 나간 뒤 서울행 고속버스를 타는 방법입니다. 위 ‘성연 시내버스’ 탭에 시각이 있습니다.</li>
+      <li>서산공용버스터미널 → 서울호남(센트럴시티) 고속버스는 <b>1일 48회</b>, 첫차 06:00 · 막차 21:50, 우등 15,100원 · 약 1시간 40분입니다.</li>
+      <li>성연 직행이 하루 4편뿐이라, 시각이 맞지 않으면 이쪽이 더 빠를 수 있습니다.</li>
+    </ul>
+  </div>`;
+}
+
 function render(){
-  if (state.tier === 'events') renderEvents();
+  if (state.tier === 'bus') renderBus();
+  else if (state.tier === 'events') renderEvents();
   else renderPlaces();
 }
 
@@ -831,7 +1207,9 @@ function renderAll(){
 }
 
 function selectTier(id){
-  state.tier = id; state.sub = 'all'; state.evm = 'all'; state.evt = 'all';
+  state.tier = id; state.sub = id === 'bus' ? 'city' : 'all'; state.evm = 'all'; state.evt = 'all';
+  if (id === 'bus'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
+  el.searchbox.style.display = id === 'bus' ? 'none' : '';
   renderAll();
   const tb = document.querySelector('.toolbar');
   if (window.scrollY > tb.offsetTop) window.scrollTo({ top: tb.offsetTop, behavior:'smooth' });
@@ -841,7 +1219,7 @@ el.tabs.addEventListener('click', e => {
   const b = e.target.closest('[data-tier]');
   if (!b) return;
   if (b.dataset.tier === state.tier){
-    if (state.sub !== 'all' || state.evm !== 'all' || state.evt !== 'all'){ state.sub = 'all'; state.evm = 'all'; state.evt = 'all'; renderAll(); }
+    if (state.sub !== 'all' || state.evm !== 'all' || state.evt !== 'all'){ state.sub = state.tier === 'bus' ? 'city' : 'all'; state.evm = 'all'; state.evt = 'all'; renderAll(); }
     return;
   }
   selectTier(b.dataset.tier);
