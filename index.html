@@ -1713,7 +1713,7 @@ function rnoBtn(no){
   return `<button type="button" class="sn rlink${peak ? ' peak' : ''}${unk}" data-route="${num}" title="${tip}" aria-label="${tip}">${ESC_HTML(raw)}</button>`;
 }
 
-const RM = { on:false, no:null, ci:0, map:null, layer:null, marks:{}, trigger:null };
+const RM = { on:false, no:null, ci:0, map:null, layer:null, marks:{}, trigger:null, goingBack:false };
 const rm = {
   root: document.getElementById('rmodal'),
   no: document.getElementById('rmNo'),
@@ -1871,7 +1871,7 @@ function openRoute(raw, opts){
     rm.note.hidden = true; rm.note.innerHTML = '';
   }
   rm.scroll.scrollTop = 0;
-  if (!(opts && opts.noHash)) setRouteHash(no);
+  if (!(opts && opts.noHash)) pushRouteHash(no);
   try{ statTab('route' + no); }catch(e){}
   try{ rm.close.focus({ preventScroll:true }); }catch(e){}
 }
@@ -1881,16 +1881,35 @@ function closeRoute(opts){
   RM.on = false;
   rm.root.hidden = true;
   document.body.classList.remove('rm_lock');
-  if (!(opts && opts.keepHash)) setRouteHash(null);
+  if (!(opts && opts.keepHash)){
+    /* 열 때 쌓은 히스토리 항목을 되돌려서, 모달을 닫으면 기록이 남지 않게 */
+    if (history.state && history.state.routeModal){
+      RM.goingBack = true;
+      try{ history.back(); }catch(e){ RM.goingBack = false; setRouteHash(null); }
+    } else setRouteHash(null);
+  }
   const t = RM.trigger;
   if (t && t.focus){ try{ t.focus({ preventScroll:true }); }catch(e){} }
 }
+/* 휴대폰 뒤로가기: 모달이 열려 있으면 사이트를 나가지 않고 모달만 닫는다 */
+window.addEventListener('popstate', () => {
+  if (RM.goingBack){ RM.goingBack = false; return; }
+  if (RM.on) closeRoute({ keepHash:true });
+});
 
 function setRouteHash(no){
   try{
     const base = location.pathname + location.search;
     history.replaceState(null, '', no ? base + '#bus-' + no : base);
   }catch(e){}
+}
+/* 노선 지도를 열면 히스토리에 상태를 하나 쌓는다 — 뒤로가기로 모달만 닫히게 */
+function pushRouteHash(no){
+  try{
+    const url = location.pathname + location.search + '#bus-' + no;
+    if (history.state && history.state.routeModal) history.replaceState({ routeModal:true, route:no }, '', url);
+    else history.pushState({ routeModal:true, route:no }, '', url);
+  }catch(e){ setRouteHash(no); }
 }
 
 function focusStop(li){
@@ -2121,6 +2140,12 @@ try{ statView(); }catch(e){}
 (function routeFromHash(){
   const m = /^#bus-([0-9]+)$/.exec(location.hash || '');
   if (!m) return;
+  /* 뒤로가기가 사이트를 나가지 않고 모달만 닫히도록 기준 항목을 먼저 둔다 */
+  try{
+    const base = location.pathname + location.search;
+    history.replaceState(null, '', base);
+    history.pushState({ routeModal:true, route:m[1] }, '', base + '#bus-' + m[1]);
+  }catch(e){}
   if (state.tier !== 'bus') selectTier('bus');
   openRoute(m[1], { noHash:true });
 })();
