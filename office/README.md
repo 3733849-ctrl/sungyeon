@@ -85,4 +85,9 @@ curl -s -X PATCH "$B/tasks/<task_id>.json" -d '{"status":"working"}'
 curl -s -X PATCH "$B/agents/namu.json" -d '{"status":"idle"}'
 ```
 
-> ⚠️ 이 DB는 공개 읽기/쓰기(테스트 모드)로 열려 있습니다. 비밀번호·개인정보는 채팅에 쓰지 마세요.
+## 운영 메모
+
+- 파일을 고친 뒤에는 `index.html`의 `app.js?v=...` 버전 문자열을 올려야 브라우저 캐시에 옛 화면이 남지 않습니다.
+- 5분 감지용 도우미: `python3 office/tools/office_tool.py pending` (미처리 지시), `reply <msg_key> <agent> "답장"`, `task-done <task_key> <agent>`.
+
+> ⚠️ 이 DB는 공개 읽기/쓰기(규칙 `.read/.write: true`)로 열려 있습니다. 비밀번호·개인정보는 채팅에 쓰지 마세요.
