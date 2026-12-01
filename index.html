@@ -329,7 +329,9 @@ img{max-width:100%}
 .xmeta li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px}
 .xmeta b{color:var(--muted);font-size:11.4px;font-weight:750;line-height:1.7}
 .xtables{display:grid;gap:10px;align-items:start}
-@media(min-width:700px){.xtables{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:700px){.xtables{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  /* 하나를 펼치면 그 표가 두 칸을 다 쓰도록 */
+  .xtables:has(> .acc[data-open="true"]){grid-template-columns:minmax(0,1fr)}}
 .xtbox{border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#fff}
 .xthead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;padding:8px 11px;background:#f8faf6;
   font-size:12.4px;font-weight:750;color:var(--ink);letter-spacing:-.02em;word-break:keep-all}
