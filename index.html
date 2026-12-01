@@ -366,8 +366,8 @@ html.docked .toolbar{top:var(--dock-h,46px)}
 .xtab tr:last-child td{border-bottom:0}
 .xtab td.xt0{font-weight:750;color:var(--ink)}
 .xtab.ct{table-layout:fixed}
-.xtab.ct th:nth-child(1),.xtab.ct td:nth-child(1){width:50px}
-.xtab.ct th:nth-child(2),.xtab.ct td:nth-child(2){width:48px}
+.xtab.ct th:nth-child(1),.xtab.ct td:nth-child(1){width:48px}
+.xtab.ct th:nth-child(3),.xtab.ct td:nth-child(3){width:58px}
 .xtab.ct td{white-space:normal;font-size:11.8px;padding:6px 7px;line-height:1.4;overflow-wrap:anywhere}
 .xtab.ct th{padding:6px 7px}
 .xtab tr.bd td{background:#f3f7f2;color:var(--green-d);font-size:10.8px;font-weight:800;padding:5px 8px}
@@ -381,35 +381,7 @@ html.docked .toolbar{top:var(--dock-h,46px)}
 .ttnote{margin:11px 0 0;font-size:11.6px;color:var(--muted2);line-height:1.6;word-break:keep-all}
 
 
-.rlist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-@media(min-width:780px){.rlist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.rlist li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:start;
-  padding:11px 13px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--sh1)}
-.rlist .rno{display:inline-flex;align-items:center;justify-content:center;padding:4px 0;border-radius:8px;
-  background:var(--green);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.03em}
-.rlist .rname{display:block;font-size:13.2px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
-.rlist .rvia{margin:3px 0 0;font-size:12px;line-height:1.5;color:var(--ink2);word-break:keep-all}
-.rlist .rmeta{margin:5px 0 0;font-size:11.5px;color:var(--muted2)}
-
-/* ── 노선 번호 → 정류장 지도 (rlist·시간표 배지 버튼) ───────── */
-.rlist .rno{width:100%;margin:0;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.03em;
-  border:0;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
-.rlist .rno-col{display:flex;flex-direction:column;gap:3px;align-items:stretch}
-.rlist .rno-oe{text-align:center;font-size:10.5px;font-weight:750;color:var(--muted2);line-height:1.2}
-.rlist .rno.unk{background:#f1f3ee;color:#6f7a73;box-shadow:inset 0 0 0 1px #dfe5dd}
-.rlist .rno:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-@media(hover:hover){
-  .rlist .rno:hover{background:var(--green-d);box-shadow:0 4px 12px rgba(31,107,82,.26)}
-  .rlist .rno.unk:hover{background:#7d877f;color:#fff}
-}
-.rgroup{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0 0}
-.rgroup .rgl{font-size:10.8px;font-weight:650;color:var(--muted2);margin-right:1px}
-.gchip{padding:1px 7px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);
-  font:inherit;font-size:11px;font-weight:750;letter-spacing:-.01em;cursor:pointer;line-height:1.5;
-  transition:background .15s,border-color .15s,color .15s}
-.gchip:focus-visible{outline:2px solid var(--green);outline-offset:1px}
-.gchip.unk{background:#f6f7f3;color:#7b857e;border-style:dashed}
-@media(hover:hover){.gchip:hover{background:var(--green-s);border-color:var(--green-l);color:var(--green-d)}}
+/* ── 시간표 행: 노선 번호 버튼 + 노선도 버튼 ───────── */
 .xtab .sn{font-family:inherit;line-height:1.5;border:0;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
 .xtab .sn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .xtab .sn.unk{background:#f1f3ee;color:#6f7a73;box-shadow:inset 0 0 0 1px #dfe5dd}
@@ -417,6 +389,22 @@ html.docked .toolbar{top:var(--dock-h,46px)}
   .xtab .sn:hover{background:var(--green);color:#fff;box-shadow:0 2px 7px rgba(31,107,82,.3)}
   .xtab .sn.peak:hover{background:#7a5810;color:#fff}
   .xtab .sn.unk:hover{background:#7d877f;color:#fff}
+}
+.xtab.ct td.xc,.xtab.ct th:nth-child(2){padding:5px 6px}
+.xtab.ct td.xc{white-space:normal;line-height:1.45;font-size:11.4px}
+.xtab.ct td.xc .sn{min-width:34px;margin-right:5px;vertical-align:1.5px}
+.xtab.ct .xvia{font-size:11.2px;line-height:1.45;color:var(--ink2);word-break:keep-all}
+.xtab.ct th.thmap{text-align:right;padding-right:8px}
+.xtab.ct td.xmap{text-align:right;padding:4px 8px 4px 2px}
+.rbtn{display:inline-flex;align-items:center;justify-content:center;padding:3px 6px;border-radius:7px;border:1px solid var(--green-l);
+  background:#f4f9f6;color:var(--green-d);font:inherit;font-size:10.5px;font-weight:750;letter-spacing:-.03em;
+  white-space:nowrap;cursor:pointer;line-height:1.4;transition:background .15s,color .15s,border-color .15s}
+.rbtn svg{width:10px;height:10px;flex:0 0 auto}
+.rbtn.unk{background:#f6f7f3;color:#6f7a73;border-color:#e2e7e0;border-style:dashed}
+.rbtn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(hover:hover){
+  .rbtn:hover{background:var(--green);border-color:var(--green);color:#fff}
+  .rbtn.unk:hover{background:#7d877f;border-color:#7d877f;color:#fff}
 }
 
 /* ── 노선 지도 모달 ───────────────────────────────────────── */
@@ -499,6 +487,8 @@ body.rm_lock{overflow:hidden}
   .rm-cols{padding:9px 13px 0}
   .rm-map{height:44vh;height:44dvh;min-height:220px}
   .rm-note{padding:9px 13px 12px}
+  .rmodal.is-unk .rmpanel{height:auto;max-height:100dvh}
+  .rmodal.is-unk .rm-cols{padding-bottom:14px}
 }
 /* 리플릿 마커·팝업 */
 .bpin-w{background:none;border:0}
@@ -1563,14 +1553,14 @@ function busCount(sub){
   return BUS_CITY.fromTerminal.length + BUS_CITY.fromSeongyeon.length;
 }
 
-function cityTable(rows, dir, dirCls, path, cnt, viaHead){
+function cityTable(rows, dir, dirCls, path, cnt){
   const body = BANDS.map(([k, label, sub]) => {
     const items = rows.filter(r => bandOf(r[0]) === k);
     if (!items.length) return '';
     return `<tr class="bd"><td colspan="3">${label}<i>${sub}</i></td></tr>`
       + items.map(([t, no, via]) => `<tr><td class="xt0">${t}</td>`
-          + `<td>${rnoBtn(no)}</td>`
-          + `<td>${via || ''}</td></tr>`).join('');
+          + `<td class="xc">${rnoBtn(no)}<span class="xvia">${via || ''}</span></td>`
+          + `<td class="xmap">${mapBtn(no)}</td></tr>`).join('');
   }).join('');
   return `<div class="xtbox acc" data-open="false">
     <button class="acc-h" type="button" aria-expanded="false">
@@ -1580,7 +1570,7 @@ function cityTable(rows, dir, dirCls, path, cnt, viaHead){
       <span class="tg" aria-hidden="true">▾</span>
     </button>
     <div class="acc-b">
-      <table class="xtab ct"><thead><tr><th>출발</th><th>노선</th><th>${viaHead || '경유'}</th></tr></thead><tbody>${body}</tbody></table>
+      <table class="xtab ct"><thead><tr><th>출발</th><th>노선 · 경유</th><th class="thmap">노선도</th></tr></thead><tbody>${body}</tbody></table>
     </div>
   </div>`;
 }
@@ -1594,16 +1584,12 @@ function renderCity(){
   const C = BUS_CITY;
   el.count.innerHTML = `<b>${busCount('city')}</b>개의 출발 시각을 노선별로 접어 두었습니다`;
   el.list.innerHTML = `
-  <p class="bupd"><span class="bchip">최종 업데이트 2026. 12. 1.</span> 시내버스 2026. 3. 1. 시행 · 서산교통 공지 · 노선을 누르면 시간표, 번호를 누르면 정류장 지도가 열립니다</p>
+  <p class="bupd"><span class="bchip">최종 업데이트 2026. 12. 1.</span> 시내버스 2026. 3. 1. 시행 · 서산교통 공지 · 노선을 누르면 시간표, 노선도를 누르면 정류장 지도가 열립니다</p>
   <div class="xtables">
-    ${cityTable(C.fromSeongyeon, '가는 편', 'go', '성연(힐스테이트·이안) → 서산터미널', C.fromSeongyeon.length, '경유')}
-    ${cityTable(C.fromTerminal, '오는 편', 'back', '서산터미널 → 성연(힐스테이트·이안)', C.fromTerminal.length, '경유')}
+    ${cityTable(C.fromSeongyeon, '가는 편', 'go', '성연(힐스테이트·이안) → 서산터미널', C.fromSeongyeon.length)}
+    ${cityTable(C.fromTerminal, '오는 편', 'back', '서산터미널 → 성연(힐스테이트·이안)', C.fromTerminal.length)}
   </div>
   <p class="ttnote">* 275는 회송 차량, 272는 대산 방면 버스로 이안·오스카를 거쳐 섭니다. 오전 9시 5분에는 두 대(387 · 380)가 함께 섭니다.</p>
-
-  <div class="bsec"><h2>노선 번호가 뜻하는 곳</h2><span class="bsub">번호를 누르면 정류장 지도</span></div>
-  <ul class="rlist">${C.routes.map(([no, name, via, meta, extra]) =>
-    `<li>${rnoCell(no)}<div><span class="rname">${name}</span><p class="rvia">${via}</p><p class="rmeta">${meta}</p>${groupRow(extra)}</div></li>`).join('')}</ul>
 
   <div class="bref">
     <span><b>요금</b> 교통카드 1,500원 · 현금 1,600원</span>
@@ -1714,24 +1700,13 @@ function loadLeaflet(){
 const shapeTxt = s => (s === 'loop' ? '순환' : '편도');
 const stopLabel = s => s[0] + '. ' + s[1] + (s[2] ? ' (정류장 ' + s[2] + ')' : '');
 
-/* 노선 카드 왼쪽 번호 칸 (여러 번호면 위아래로) */
-function rnoCell(no){
-  const hasOe = /외$/.test(String(no));
-  const parts = String(no).replace(/외$/, '').split('·').map(s => s.trim()).filter(Boolean);
-  const btns = parts.map(n => {
-    const unk = hasGeo(n) ? '' : ' unk';
-    const tip = hasGeo(n) ? n + '번 노선 정류장 지도' : n + '번 노선 — 정류장 정보 확인 안 됨, 카카오맵 검색';
-    return `<button type="button" class="rno${unk}" data-route="${n}" title="${tip}" aria-label="${tip}">${n}</button>`;
-  }).join('');
-  return `<span class="rno-col">${btns}${hasOe ? '<span class="rno-oe">외</span>' : ''}</span>`;
-}
-
-/* 같은 카드에 묶인 다른 노선 바로가기 */
-function groupRow(extra){
-  if (!extra || !extra.length) return '';
-  return `<p class="rgroup"><span class="rgl">같은 묶음</span>`
-    + extra.map(n => `<button type="button" class="gchip${hasGeo(n) ? '' : ' unk'}" data-route="${n}" title="${n}번 노선 정류장 지도">${n}</button>`).join('')
-    + '</p>';
+/* 시간표 행 오른쪽 '노선도' 버튼 → 정류장 지도 모달 */
+function mapBtn(no){
+  const num = String(no == null ? '' : no).replace(/\*/g, '').trim();
+  if (!num) return '';
+  const known = hasGeo(num);
+  const tip = known ? num + '번 노선 정류장 지도' : num + '번 노선 — 정류장 정보 확인 안 됨, 카카오맵 검색';
+  return `<button type="button" class="rbtn${known ? '' : ' unk'}" data-route="${num}" title="${tip}" aria-label="${tip}">노선도</button>`;
 }
 
 function rmTabs(d){
@@ -1813,11 +1788,13 @@ function openRoute(raw, opts){
   RM.on = true; RM.no = no; RM.ci = 0;
   RM.trigger = (opts && opts.trigger) || document.activeElement;
   rm.root.hidden = false;
+  rm.root.classList.toggle('is-unk', !d);
   document.body.classList.add('rm_lock');
   rm.no.textContent = no;
   rm.list.scrollTop = 0;
   if (d){
     rm.no.classList.remove('unk');
+    rm.note.hidden = false;
     rm.title.textContent = BUS_CARD_NAME[no] || (no + '번 노선');
     rm.sub.textContent = [d.type, '코스 ' + d.courses.length + '개', d.sy ? '성연면 경유' : ''].filter(Boolean).join(' · ');
     rm.mapbox.hidden = false;
@@ -1836,9 +1813,9 @@ function openRoute(raw, opts){
     rm.courses.hidden = true; rm.courses.innerHTML = '';
     rm.cnote.textContent = '';
     rm.mapbox.hidden = true;
-    rm.list.innerHTML = `<li class="rm-empty">${ESC_HTML(u.reason || '이 노선의 정류장 목록을 찾지 못했습니다.')}</li>`;
+    rm.list.innerHTML = '<li class="rm-empty">이 번호 노선의 정류장을 TAGO·카카오맵에서 찾지 못했습니다. 노선 개편으로 번호가 바뀌었을 수 있습니다.</li>';
     rm.actions.innerHTML = `<a class="rm-btn kakao" href="${u.kakao || ('https://map.kakao.com/?q=' + encodeURIComponent(no + '번버스 서산'))}" target="_blank" rel="noopener">${svg('pin')}카카오맵에서 ${no}번 버스 검색</a>`;
-    rm.note.innerHTML = '<b>지도에 그리지 않았습니다.</b> TAGO·카카오맵에서 이 번호 노선을 찾지 못했습니다.';
+    rm.note.hidden = true; rm.note.innerHTML = '';
   }
   rm.scroll.scrollTop = 0;
   if (!(opts && opts.noHash)) setRouteHash(no);
