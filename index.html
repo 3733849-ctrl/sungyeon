@@ -776,6 +776,41 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
 .im-close{width:100%;margin-top:4px;padding:10px;border:0;border-radius:11px;background:var(--green);color:#fff;
   font:inherit;font-size:13px;font-weight:750;cursor:pointer}
 @media(max-width:400px){.pick b{font-size:12.4px}.im-card{padding:16px 14px 12px}}
+
+/* ── 서산터미널 출발 노선: 검색 · 필터 · 카드 ───────────────── */
+.term{display:flex;flex-direction:column;gap:0}
+.tsearch{position:relative;display:flex;align-items:center;margin:0 0 8px}
+.tsic{position:absolute;left:11px;display:flex;color:var(--muted);pointer-events:none}
+.tsearch input{width:100%;height:44px;padding:0 40px 0 38px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:15px;color:var(--ink);box-shadow:var(--sh1)}
+.tsearch input:focus{outline:2px solid var(--green-l);outline-offset:1px;border-color:var(--green)}
+.tclear{position:absolute;right:6px;width:30px;height:30px;border:0;border-radius:50%;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;display:none}
+.tsearch.has-q .tclear{display:block}
+.tchips{display:flex;gap:6px;overflow-x:auto;padding:0 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tchips::-webkit-scrollbar{display:none}
+.tchip{flex:0 0 auto;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tchip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.thint{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.tcnt{margin:10px 0 8px;font-size:13px;color:var(--muted)}
+.tlist{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:760px){.tlist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tcard{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:6px;min-width:0}
+.tc-h{display:flex;align-items:center;gap:8px;min-width:0}
+.tbadge{flex:0 0 auto;font-size:11.5px;font-weight:700;line-height:1.2;padding:3px 7px;border-radius:6px}
+.tbadge.fx{background:var(--blue-s);color:var(--blue)}
+.tbadge.ix{background:var(--green-s);color:var(--green)}
+.tbadge.ap{background:var(--gold-s);color:var(--gold)}
+.tc-d{flex:1 1 auto;min-width:0;font-size:15px;font-weight:700;color:var(--ink);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-m{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.45}
+.tc-note{margin:0;font-size:12px;color:var(--muted);line-height:1.45}
+.tc-times{display:flex;flex-wrap:wrap;gap:5px;max-height:54px;overflow:hidden}
+.tcard[data-open="true"] .tc-times{max-height:none}
+.tt{font-size:12.5px;font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--line2);border-radius:7px;padding:2px 7px;color:var(--ink2)}
+.tt.none{background:none;border-style:dashed;color:var(--muted)}
+.tc-f{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.tmore{border:0;background:none;color:var(--blue);font:inherit;font-size:12.5px;font-weight:600;padding:4px 0;cursor:pointer}
+.tbook{margin-left:auto;display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:9px;background:var(--green);color:#fff;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.tbook:hover{background:var(--green-d)}
+@media(hover:hover){.tchip:hover{border-color:var(--green-l)}}
 </style>
 </head>
 <body>
@@ -971,7 +1006,7 @@ const TIERS = [
     subs:[['all','전체'],['live','🔥 이벤트 중'],['cvs','편의점'],['beauty','뷰티·생활'],
           ['cafe','카페·빵·간식'],['chicken','버거·치킨·피자'],['mart','마트']] },
   { id:'bus',     label:'버스노선표',    sm:'버스',     emo:'🚌', icon:'bus',
-    subs:[['city','시내버스'],['inter','시외·고속']] }
+    subs:[['city','시내버스'],['inter','시외·고속·공항 (서산터미널 출발)']] }
 ];
 const TIER_MAP = {};
 TIERS.forEach(t => TIER_MAP[t.id] = t);
@@ -1114,53 +1149,22 @@ const BUS_CITY = {
 
 /* ── 시외·고속버스 (2026년 서산시 시외·고속버스 개통 안내, 2026.12.01 확인) ──
    · 상행/하행 모두 기점 출발, 경유지 도착 시각 순으로 적었다. */
-const BUS_INTER = [
-  {
-    id:'seoul',
-    name:'대산 ↔ 성연 ↔ 서울 강남센트럴시티',
-    badge:'2026. 8. 1.부터 변경',
-    ride:'성연 — 우미린 103동 앞에서 타고, 내릴 때는 힐스테이트 402동 앞',
-    fare:'성연 14,700원 · 서산 15,300원',
-    dur:'2시간 5분 (대산 기준) · 성연 → 서울 1시간 55분',
-    book:'티머니GO',
-    tel:'충남·한양고속 041-333-2911~7',
-    up:{label:'상행', path:'대산 → 성연 → 서울', cols:['대산','성연','서울(강남센트럴시티)'],
-        rows:[['06:30','06:45','08:40'],['10:00','10:15','12:10'],['14:30','14:45','16:40'],['18:10','18:25','20:00']]},
-    down:{label:'하행', path:'서울 → 성연 → 대산', cols:['서울(강남센트럴시티)','성연','대산'],
-        rows:[['10:30','12:25','12:40'],['14:10','16:05','16:20'],['18:10','20:05','20:20'],['21:40','23:35','23:50']]},
-    note:'기존 서울남부터미널(대산–성연–서울남부터미널) 노선은 2026. 8. 1.자로 폐지됐습니다. 성연 정류장에는 무인발매기가 없으니 티머니GO로 미리 예매하세요.'
-  },
-  {
-    id:'jeonju',
-    name:'서산 ↔ 해미 ↔ 전주',
-    badge:'2026. 8. 1.부터',
-    ride:'서산공용버스터미널 (성연면 미경유 · 시내버스로 이동)',
-    fare:'서산 16,300원 · 해미 15,000원',
-    dur:'1시간 55분',
-    book:'티머니GO',
-    tel:'충남·한양고속 041-333-2911~7',
-    up:{label:'상행', path:'서산 → 해미 → 전주', cols:['서산','해미','전주'],
-        rows:[['07:10','07:23','09:10'],['10:50','11:03','12:50'],['14:30','14:43','16:30'],['18:30','18:43','20:30']]},
-    down:{label:'하행', path:'전주 → 해미 → 서산', cols:['전주','해미','서산'],
-        rows:[['07:10','08:55','09:10'],['10:30','12:15','12:30'],['14:30','15:45','16:30'],['18:20','20:05','20:20']]},
-    note:'성연면에는 서지 않습니다. 서산터미널까지 시내버스로 나간 뒤 타세요.'
-  },
-  {
-    id:'cheongju',
-    name:'서산 ↔ 당진 ↔ 청주북부 ↔ 청주공항',
-    badge:'2026. 8. 6.부터',
-    ride:'서산공용버스터미널 (성연면 미경유 · 시내버스로 이동)',
-    fare:'18,900원',
-    dur:'2시간 5분',
-    book:'티머니GO',
-    tel:'금호고속 042-822-0386',
-    up:{label:'상행', path:'서산 → 청주북부 → 청주공항', cols:['서산','청주북부','청주공항'],
-        rows:[['04:00','05:50','06:05'],['10:05','11:55','12:10'],['14:10','16:00','16:15']]},
-    down:{label:'하행', path:'청주공항 → 청주북부 → 서산', cols:['청주공항','청주북부','서산'],
-        rows:[['07:00','07:15','09:05'],['10:55','11:10','13:00'],['16:40','16:55','18:45']]},
-    note:'첫차가 서산 04:00 출발입니다. 새벽에는 시내버스가 없으니 승용차나 택시로 터미널까지 가야 합니다.'
-  }
-];
+/* ── 서산공용버스터미널 출발 시외·고속·공항 (2026. 12. 1. 확인) ─────────
+   · 출발 시각은 서산공용버스터미널 공식 배차시간표와 버스타고·코버스 조회(2026. 12. 2. 기준)를
+     대조해 정리한 참고값입니다. 요일·계절에 따라 달라질 수 있습니다.
+   · 실제 좌석·등급·요금은 예매 페이지에서 날짜와 시간을 골라 확인합니다. */
+const TERM_INFO = {"name":"서산공용버스터미널","addr":"충청남도 서산시 안견로 190","tel":"041-665-0465","date":"2026. 12. 2.(수)"};
+const TERM_ROUTES = [{"id":"central-city","dest":"센트럴시티(서울)","kind":"고속","fare":"우등 15,100원 · 일반 10,300원","dur":"1시간 40분","times":["06:00","06:30","06:50","07:10","07:30","07:50","08:05","08:20","08:40","09:00","09:20","09:40","10:00","10:20","10:40","11:00","11:20","11:40","12:00","12:20","12:40","13:00","13:20","13:40","14:00","14:20","14:40","15:00","15:20","15:40","16:00","16:20","16:40","17:00","17:20","17:40","18:00","18:20","18:40","19:00","19:20","19:40","20:00","20:20","20:40","21:00","21:20","21:50"],"book":"kobus","srch":"센트럴시티(서울) 서울(호남) 서울경부/센트럴시티","note":"공식 시간표(48회, 06:00~21:50)와 코버스 실시간 조회 화면의 회차가 조회 시점에 따라 조금 다를 수 있음. 공식 시간표에는 등급이 일반/우등으로만 표기되어 있고, 예매처(코버스)는 일반을 '고속'으로 표기(10,300원)."},{"id":"seoul-nambu","dest":"서울남부","kind":"시외","fare":"우등 13,400원 · 일반 10,300원","dur":"1시간 50분(공식)","times":["08:30","08:40","10:10","11:25","12:30","13:25","14:30","16:10","17:25","18:30","20:10"],"book":"bustago","srch":"서울남부 해미·한서대 음암·운산·당진·기지시 태안·안면도 출발편이 서산 경유","note":"일반(10,300원) 편은 10:10·18:30."},{"id":"dongseoul","dest":"동서울","kind":"시외","fare":"우등 13,400원","dur":"직통 2시간 10분 / 경유 2시간 40분","times":["06:30","10:40","14:20","18:50"],"book":"bustago","srch":"동서울","note":"태안 출발편이 서산을 경유."},{"id":"incheon-airport","dest":"인천공항 T1·T2","kind":"공항","fare":"우등 26,200원 · 심야 31,400원","dur":"","times":["03:50","05:20","06:50","09:00","11:10","12:40","14:10","15:40","17:40"],"book":"bustago","srch":"인천공항 T1·T2","note":"태안→서산→당진→기지시→인천공항→인천공항 제2터미널 순으로 운행. T1·T2 동일 시각·요금."},{"id":"gimpo-airport","dest":"김포공항","kind":"공항","fare":"우등 19,300원","dur":"","times":["06:30","08:30","10:10","12:00","13:30","15:10","16:50","18:30","20:10"],"book":"bustago","srch":"김포공항","note":"김포공항을 거쳐 고양종합터미널(백석동)까지 운행. 공식 표기 김포공항 2시간 20분·고양 2시간 30분."},{"id":"goyang","dest":"고양종합터미널","kind":"시외","fare":"우등 22,200원","dur":"","times":["06:30","08:30","10:10","12:00","13:30","15:10","16:50","18:30","20:10"],"book":"bustago","srch":"고양종합터미널","note":"김포공항 경유 노선의 종점."},{"id":"incheon","dest":"인천종합터미널","kind":"시외","fare":"우등 12,000원","dur":"2시간 20분","times":["07:30","11:00","14:30","19:10"],"book":"bustago","srch":"인천종합터미널","note":"해미·한서대 경유. 별도로 코버스에 인천 고속 13회(07:00~21:10)가 있다(아래 incheon-express)."},{"id":"incheon-express","dest":"인천(고속)","kind":"고속","fare":"우등 13,500원","dur":"1시간 30분","times":["07:00","08:20","09:30","10:40","11:50","13:00","14:20","15:20","16:30","17:50","18:50","20:00","21:10"],"book":"kobus","srch":"인천(고속)","note":""},{"id":"suwon","dest":"수원터미널","kind":"시외","fare":"우등 13,600원","dur":"","times":["07:20","08:20","09:20","10:10","11:00","12:10","13:20","14:20","15:20","16:20","17:20","18:10","19:35","20:50"],"book":"bustago","srch":"수원터미널","note":""},{"id":"seongnam","dest":"성남종합버스터미널","kind":"시외","fare":"우등 17,400원","dur":"","times":["07:10","10:30","13:10","15:30","17:40","19:10"],"book":"bustago","srch":"성남종합버스터미널","note":"13:10·17:40편은 17,500원"},{"id":"ansan","dest":"안산버스터미널","kind":"시외","fare":"우등 17,700원 · 일반 13,600원","dur":"","times":["07:05","09:00","10:40","13:00","14:40","16:50","18:35","20:10"],"book":"bustago","srch":"안산버스터미널","note":"공식 터미널 시간표는 7회(07:05~18:35)만 게시. 버스타고 실시간 조회에는 20:10 일반 편이 추가로 조회됨. 20:10편은 일반 13,600원"},{"id":"bucheon","dest":"부천터미널소풍","kind":"시외","fare":"우등 12,200원","dur":"","times":["07:10","09:45","11:05","13:45","16:25","19:05","20:25"],"book":"bustago","srch":"부천터미널소풍","note":"공식 시간표에 '고속운행중단'으로 표기 — 고속은 운행하지 않고 시외(버스타고)만 운행. 19:05편은 12,300원"},{"id":"gwangmyeong","dest":"광명(안양역 경유)","kind":"시외","fare":"우등 15,200원 · 일반 11,700원","dur":"광명 1시간 40분 / 안양 2시간","times":["06:55","08:25","09:55","10:55","12:25","13:55","14:55","17:25","18:45","20:30"],"book":"bustago","srch":"광명(안양역 경유)","note":"광명 종점(안양역 경유). 일반(11,700원) 편은 08:25·12:25·17:25"},{"id":"uijeongbu","dest":"의정부","kind":"시외","fare":"우등 24,000원","dur":"2시간 50분(공식)","times":["08:20","13:50","18:20"],"book":"bustago","srch":"의정부","note":""},{"id":"daejeon-express","dest":"대전복합(고속)","kind":"고속","fare":"우등 15,400원 · 고속 10,500원","dur":"1시간 40분","times":["06:30","07:30","08:30","09:30","10:30","11:30","12:30","13:30","14:30","15:30","16:30","17:30","18:30","19:30","20:30"],"book":"kobus","srch":"대전복합(고속)","note":"공식 터미널 시간표는 11:30·18:30을 '일반'으로 표기, 코버스 실시간 조회에서는 18:30이 '고속'(10,500원·45석)으로 표시됨. 18:30편만 고속 10,500원(45석), 나머지는 우등 15,400원"},{"id":"daejeon-intercity","dest":"대전복합(시외)","kind":"시외","fare":"우등 13,700원","dur":"","times":["09:05","15:00","16:35","17:00","18:55"],"book":"bustago","srch":"대전복합(시외)","note":"09:05편은 홍성·내포·예산 경유, 16:35편은 당진·세종·유성 경유."},{"id":"yuseong","dest":"유성복합","kind":"시외","fare":"일반 10,500원 · 우등 13,700원","dur":"","times":["13:35","14:20","16:35","20:15"],"book":"bustago","srch":"유성복합","note":"공식 시간표에는 07:25편(음암·운산·당진·기지시·합덕·신평·신례원·예산·유구·공주 경유)이 추가로 게시되어 있으나 버스타고 예매 조회에는 없음(현장 발권 추정). 16:35편만 우등 13,700원"},{"id":"sejong","dest":"세종시","kind":"시외","fare":"일반 10,500원 · 우등 13,700원","dur":"","times":["13:35","16:35","20:15"],"book":"bustago","srch":"세종시","note":""},{"id":"gongju","dest":"공주","kind":"시외","fare":"일반 10,500원","dur":"","times":["13:35","20:15"],"book":"bustago","srch":"공주","note":""},{"id":"cheonan","dest":"천안","kind":"시외","fare":"일반 13,900원 · 우등 18,000원","dur":"","times":["07:00","08:00","08:30","09:00","10:00","11:00","12:00","13:00","14:00","15:00","15:30","16:00","17:00","18:00","19:00","20:00","21:00"],"book":"bustago","srch":"천안","note":"매시 정각 출발이 기본이고 08:30·15:30편이 추가."},{"id":"cheonan-asan-stn","dest":"천안아산역(KTX)","kind":"시외","fare":"일반 12,700원 · 우등 16,500원","dur":"","times":["07:00","08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00"],"book":"bustago","srch":"천안아산역(KTX)","note":"천안 경유 노선 중 천안아산역을 정차하는 편만 조회됨."},{"id":"asan-onyang","dest":"아산(온양)","kind":"시외","fare":"일반 11,100원 · 우등 14,500원","dur":"","times":["07:00","08:00","08:30","09:00","10:00","11:00","12:00","13:00","14:00","15:00","15:30","16:00","17:00","18:00","19:00","20:00","21:00"],"book":"bustago","srch":"아산(온양)","note":""},{"id":"hongseong","dest":"홍성","kind":"시외","fare":"요금 미표시","dur":"약 1시간 5분","times":["09:05","14:20"],"book":"bustago","srch":"홍성","note":"요금은 화면에 표시되지 않음(0). 홍성·예산 방면은 현장 발권 배차가 별도로 있을 수 있음."},{"id":"yesan","dest":"예산","kind":"시외","fare":"요금 미표시","dur":"약 1시간 45분","times":["09:05"],"book":"bustago","srch":"예산","note":""},{"id":"naepo","dest":"내포신도시","kind":"시외","fare":"요금 미표시","dur":"약 1시간 20분","times":["09:05","14:20","20:15"],"book":"bustago","srch":"내포신도시","note":""},{"id":"haemi","dest":"해미","kind":"시외","fare":"요금 미표시","dur":"","times":["08:30","09:05","14:20","15:30","20:15"],"book":"bustago","srch":"해미","note":"경유 노선의 중간 정차 구간만 예매 가능한 형태."},{"id":"dangjin","dest":"당진","kind":"시외","fare":"우등 4,100원","dur":"","times":["03:50","05:20","06:50","07:05","07:10","09:00","09:00","10:30","10:40","11:10","12:40","13:00","13:10","13:25","13:35","14:10","14:40","15:30","15:40","16:50","17:40","17:40","18:35","19:10","20:10"],"book":"bustago","srch":"당진","note":"서울·인천공항·수원·안산·성남·부천·세종 방면 노선이 모두 서산 다음에 당진을 경유하므로 배차가 합산된 값. 코버스 고속 시간표에는 배차 없음."},{"id":"boryeong","dest":"보령","kind":"시외","fare":"우등 9,000원","dur":"약 1시간 5분","times":["08:10","12:10","16:10","19:30"],"book":"bustago","srch":"보령","note":""},{"id":"gunsan","dest":"군산","kind":"시외","fare":"우등 18,300원","dur":"약 2시간","times":["08:10","12:10","16:10","19:30"],"book":"bustago","srch":"군산","note":"보령 경유."},{"id":"gwangju","dest":"광주(유스퀘어)","kind":"시외","fare":"프리미엄 33,700원","dur":"","times":["08:15","11:10","12:40","15:40","17:05"],"book":"bustago","srch":"광주(유스퀘어)","note":"토요일(2026-12-05) 조회 시 20:10편이 추가로 6회."},{"id":"busan","dest":"부산종합버스터미널","kind":"고속","fare":"우등 45,800원","dur":"5시간 15분","times":["07:35","17:45"],"book":"kobus","srch":"부산종합버스터미널","note":""},{"id":"busan-sasang","dest":"부산서부(사상)","kind":"고속","fare":"우등 45,700원","dur":"5시간(공식)/4시간 55분(코버스)","times":["08:55","14:55"],"book":"kobus","srch":"부산서부(사상)","note":""},{"id":"jeonju","dest":"전주고속터미널","kind":"고속","fare":"우등 17,800원","dur":"2시간","times":["07:10","10:50","14:30","18:30"],"book":"kobus","srch":"전주고속터미널 해미","note":"버스타고(시외)에서는 조회되지 않는 고속 전용 노선."},{"id":"cheongju-airport","dest":"청주공항","kind":"고속","fare":"우등 20,600원","dur":"1시간 55분(공식)/2시간 5분(코버스)","times":["04:00","10:05","14:10"],"book":"kobus","srch":"청주공항","note":""},{"id":"cheongju-bukbu","dest":"청주북부","kind":"고속","fare":"우등 19,100원","dur":"1시간 50분","times":["04:00","10:05","14:10"],"book":"kobus","srch":"청주북부","note":"청주공항과 같은 차량이 이어서 운행."}];
+const TERM_BOOK = {
+  kobus: 'https://www.kobus.co.kr/mrs/rotinf.do',
+  bustago: 'https://www.bustago.or.kr/newweb/kr/ticket/ticket.do'
+};
+const TERM_BANDS = [['all','전체'],['am','오전 (~12시)'],['pm','오후 (12~18시)'],['ev','저녁 (18시~)']];
+const TERM_KINDS = [['all','전체'],['고속','고속'],['시외','시외'],['공항','공항']];
+const TERM_ST = { q:'', band:'all', kind:'all' };
+const termBandOf = t => { const h = parseInt(String(t).slice(0, 2), 10); return h < 12 ? 'am' : (h < 18 ? 'pm' : 'ev'); };
+const termBandLabel = k => (TERM_BANDS.filter(b => b[0] === k)[0] || ['', ''])[1];
+const termEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[m]));
 
 const isKid = o => o.cat === 'kids';
 const isPark = o => o.cat === 'park';
@@ -1661,7 +1665,7 @@ const BANDS = [['am','오전','12시 전'],['pm','오후','12시 ~ 18시'],['ev'
 const bandOf = t => { const h = parseInt(t.slice(0,2), 10); return h < 12 ? 'am' : (h < 18 ? 'pm' : 'ev'); };
 
 function busCount(sub){
-  if (sub === 'inter') return BUS_INTER.reduce((n, r) => n + r.up.rows.length + r.down.rows.length, 0);
+  if (sub === 'inter') return TERM_ROUTES.length;
   return BUS_CITY.fromTerminal.length + BUS_CITY.fromSeongyeon.length;
 }
 
@@ -1710,46 +1714,109 @@ function renderCity(){
   </div>`;
 }
 
-function interCard(r, idx){
-  const tbl = (k) => {
-    const d = r[k];
-    const go = k === 'up';
-    return `<div class="xtbox">
-      <p class="xthead"><span class="xdir ${go ? 'go' : 'back'}">${go ? '가는 편' : '오는 편'}<em>출발 → 도착</em></span><span class="xpath">${d.path}</span></p>
-      <table class="xtab">
-        <thead><tr>${d.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
-        <tbody>${d.rows.map(row => `<tr>` + row.map((t, i) => `<td${i === 0 ? ' class="xt0"' : ''}>${t}</td>`).join('') + `</tr>`).join('')}</tbody>
-      </table>
-    </div>`;
-  };
-  const open = false;
-  return `<section class="xcard acc" data-open="false">
-    <button class="acc-h" type="button" aria-expanded="false">
-      <span class="xh2" role="heading" aria-level="2">${r.name}</span><span class="xbadge">${r.badge}</span>
-      <span class="tg" aria-hidden="true">▾</span>
-    </button>
-    <div class="acc-b">
-      <ul class="xmeta">
-        <li><b>승차</b><span>${r.ride}</span></li>
-        <li><b>요금</b><span>${r.fare}</span></li>
-        <li><b>소요</b><span>${r.dur}</span></li>
-        <li><b>예매</b><span>${r.book}</span></li>
-        <li><b>문의</b><span>${r.tel}</span></li>
-      </ul>
-      <div class="xtables">${tbl('up')}${tbl('down')}</div>
-      ${r.note ? `<p class="xnote">${r.note}</p>` : ''}
-    </div>
-  </section>`;
+/* ── 서산터미널 출발 노선: 검색 · 시간대/종류 필터 · 카드 ───────────── */
+function termMatch(r){
+  if (TERM_ST.kind !== 'all' && r.kind !== TERM_ST.kind) return false;
+  const q = TERM_ST.q.trim().toLowerCase();
+  if (!q) return true;
+  const hay = (r.dest + ' ' + (r.srch || '') + ' ' + r.kind).toLowerCase();
+  return q.split(/\s+/).every(t => hay.indexOf(t) > -1);
 }
-
+function termTimesOf(r){
+  return TERM_ST.band === 'all' ? r.times : r.times.filter(t => termBandOf(t) === TERM_ST.band);
+}
+function termCard(r){
+  const times = termTimesOf(r);
+  const cls = r.kind === '고속' ? 'fx' : (r.kind === '공항' ? 'ap' : 'ix');
+  const meta = [r.fare, r.dur, TERM_ST.band === 'all'
+      ? '하루 ' + r.times.length + '회'
+      : termBandLabel(TERM_ST.band) + ' ' + times.length + '회'].filter(Boolean).join(' · ');
+  const many = times.length > 12;
+  const chips = times.length
+    ? times.map(t => `<span class="tt">${t}</span>`).join('')
+    : `<span class="tt none">${TERM_ST.band === 'all' ? '등록된 출발 시각 없음' : '이 시간대 출발 없음'}</span>`;
+  return `<article class="tcard" data-open="false" data-kind="${r.kind}">
+    <div class="tc-h"><span class="tbadge ${cls}">${r.kind}</span><b class="tc-d">${termEsc(r.dest)}</b>${favBtn('bus:' + r.id, true, false)}</div>
+    <p class="tc-m">${meta}</p>
+    ${r.note ? `<p class="tc-note">${termEsc(r.note)}</p>` : ''}
+    <div class="tc-times">${chips}</div>
+    <div class="tc-f">
+      ${many ? `<button class="tmore" type="button" data-label="${times.length}회 모두 보기">${times.length}회 모두 보기</button>` : ''}
+      <a class="tbook" href="${TERM_BOOK[r.book]}" target="_blank" rel="noopener">예매하기</a>
+    </div>
+  </article>`;
+}
+function termUI(){
+  const chip = (key, val, label) => `<button type="button" class="tchip" data-${key}="${val}" aria-pressed="${TERM_ST[key] === val}">${label}</button>`;
+  return `<div class="term">
+    <div class="tsearch${TERM_ST.q ? ' has-q' : ''}">
+      <span class="tsic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.7 15.7 4.6 4.6"/></svg></span>
+      <input id="tq" type="search" inputmode="search" autocomplete="off" placeholder="도착지 검색 (예: 서울, 인천공항, 대전, 천안)" aria-label="도착지 검색" value="${termEsc(TERM_ST.q)}">
+      <button class="tclear" type="button" aria-label="검색어 지우기">×</button>
+    </div>
+    <div class="tchips" role="group" aria-label="시간대">${TERM_BANDS.map(b => chip('band', b[0], b[1])).join('')}</div>
+    <div class="tchips" role="group" aria-label="노선 종류">${TERM_KINDS.map(k => chip('kind', k[0], k[1])).join('')}</div>
+    <p class="thint">${TERM_INFO.name}(${TERM_INFO.addr}) 출발 · ${TERM_INFO.date} 조회 기준 참고용 시간표입니다. 좌석·등급은 예매 페이지에서 날짜를 골라 확인하세요.</p>
+    <p class="tcnt" id="tcnt"></p>
+    <div class="tlist" id="tlist"></div>
+  </div>`;
+}
+function termListRender(){
+  const box = document.getElementById('tlist');
+  if (!box) return;
+  const list = TERM_ROUTES.filter(termMatch);
+  const cnt = document.getElementById('tcnt');
+  const filtered = TERM_ST.q.trim() !== '' || TERM_ST.band !== 'all' || TERM_ST.kind !== 'all';
+  if (cnt) cnt.textContent = filtered
+    ? list.length + '개 노선 표시 중 · 전체 ' + TERM_ROUTES.length + '개'
+    : '전체 ' + TERM_ROUTES.length + '개 노선';
+  box.innerHTML = list.length
+    ? list.map(termCard).join('')
+    : '<div class="empty"><p>조건에 맞는 노선이 없습니다. 도착지를 다시 입력하거나 필터를 ‘전체’로 바꿔 보세요.</p></div>';
+}
+function termBind(){
+  const q = document.getElementById('tq');
+  const wrap = document.querySelector('#list .tsearch');
+  if (q){
+    q.addEventListener('input', () => {
+      TERM_ST.q = q.value;
+      if (wrap) wrap.classList.toggle('has-q', !!q.value);
+      termListRender();
+    });
+  }
+  const clr = document.querySelector('#list .tclear');
+  if (clr) clr.addEventListener('click', () => {
+    if (!q) return;
+    q.value = ''; TERM_ST.q = '';
+    if (wrap) wrap.classList.remove('has-q');
+    termListRender(); q.focus();
+  });
+  document.querySelectorAll('#list .tchip').forEach(b => b.addEventListener('click', () => {
+    const key = b.dataset.band !== undefined ? 'band' : 'kind';
+    const val = key === 'band' ? b.dataset.band : b.dataset.kind;
+    TERM_ST[key] = val;
+    document.querySelectorAll('#list .tchip[data-' + key + ']').forEach(x => x.setAttribute('aria-pressed', String(x.dataset[key] === val)));
+    termListRender();
+  }));
+  const list = document.getElementById('tlist');
+  if (list && !list.dataset.bound){
+    list.dataset.bound = '1';
+    list.addEventListener('click', e => {
+      const m = e.target.closest('.tmore');
+      if (!m) return;
+      const card = m.closest('.tcard');
+      if (!card) return;
+      const open = card.dataset.open === 'true';
+      card.dataset.open = String(!open);
+      m.textContent = open ? (m.dataset.label || '더 보기') : '접기';
+    });
+  }
+}
 function renderInter(){
-  el.count.innerHTML = `<b>${busCount('inter')}</b>편의 출발 시각을 노선별로 접어 두었습니다`;
-  el.list.innerHTML = `<p class="bupd"><span class="bchip">최종 업데이트 2026. 12. 1.</span> 서산시 「2026년 서산시 시외·고속 버스 개통 안내」 기준 · 노선을 누르면 시간표가 펼쳐집니다</p>`
-    + BUS_INTER.map((r, i) => interCard(r, i)).join('')
-    + `<div class="bref">
-        <span><b>예매</b> 티머니GO (앱·홈페이지) · 정류장 무인발매기 없음</span>
-        <span><b>기준</b> 서산시 「2026년 서산시 시외·고속 버스 개통 안내」 2026. 12. 1. 확인</span>
-      </div>`;
+  el.count.innerHTML = `<b>${TERM_ROUTES.length}</b>개 노선 <span class="where">서산터미널 출발 시외·고속·공항</span>`;
+  el.list.innerHTML = termUI();
+  termListRender();
+  termBind();
 }
 
 /* ── 노선 정류장 지도 (Leaflet + OpenStreetMap — 열 때만 불러옴) ─────── */
@@ -2335,15 +2402,6 @@ function decorateCards(){
       }
     }
   });
-  document.querySelectorAll('#list .xcard.acc .acc-h').forEach(hd => {
-    const t = hd.querySelector('.xh2');
-    if (!t || hd.querySelector('[data-fav]')) return;
-    const r = BUS_INTER.filter(x => x.name === t.textContent.trim())[0];
-    if (!r) return;
-    const tg = hd.querySelector('.tg');
-    const html = favBtn('bus:' + r.id, true, true);
-    if (tg) tg.insertAdjacentHTML('beforebegin', html); else hd.insertAdjacentHTML('beforeend', html);
-  });
 }
 
 /* ── 세부 필터에 ⭐·🟢 칩 추가 ── */
@@ -2381,10 +2439,10 @@ renderSubs = function(){ _renderSubs0(); addFavChips(); };
 const _renderBus0 = renderBus;
 renderBus = function(){
   if (state.sub === 'favbus'){
-    const list = BUS_INTER.filter(r => isFav('bus:' + r.id));
-    el.count.innerHTML = '<b>' + list.length + '</b>개 <span class="where">즐겨찾는 시외·고속 노선</span>';
+    const list = TERM_ROUTES.filter(r => isFav('bus:' + r.id));
+    el.count.innerHTML = '<b>' + list.length + '</b>개 <span class="where">즐겨찾는 시외·고속·공항 노선</span>';
     el.list.innerHTML = list.length
-      ? list.map((r, i) => interCard(r, i)).join('')
+      ? list.map(termCard).join('')
       : '<div class="empty"><p>즐겨찾는 노선이 없습니다. 노선 오른쪽 ☆를 눌러 담아 두면 다음에 바로 볼 수 있어요.</p></div>';
     return;
   }
