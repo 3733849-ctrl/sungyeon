@@ -1567,8 +1567,7 @@ function renderEvents(){
 
   order.forEach(mo => {
     const items = EVENTS.filter(e => {
-      const eMonth = state.evm === 'all' ? e.months[0] : mo;
-      if (eMonth !== mo) return false;
+      if (state.evm === 'all' ? e.months[0] !== mo : !e.months.includes(mo)) return false;
       return !q || evHay(e).includes(q);
     }).sort((a, b) => evEndKey(a) - evEndKey(b) || String(a.name).localeCompare(String(b.name), 'ko'));
     if (!items.length) return;
