@@ -481,6 +481,10 @@ body.rm_lock{overflow:hidden}
 .rm-empty{padding:14px 4px;font-size:12.2px;line-height:1.6;color:var(--muted);word-break:keep-all}
 .rm-list li.rm-empty{display:block;cursor:default;border-bottom:0}
 @media(hover:hover){.rm-list li.rm-empty:hover{background:none}}
+.rm-side::-webkit-scrollbar{width:7px}
+.rm-side::-webkit-scrollbar-thumb{background:#dbe1da;border-radius:8px}
+.rm-side::-webkit-scrollbar-track{background:transparent}
+.rm-side{scrollbar-width:thin;scrollbar-color:#dbe1da transparent}
 @media(min-width:900px){
   .rm-cols{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:15px}
   .rm-map{height:min(56vh,460px)}
