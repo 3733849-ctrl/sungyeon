@@ -1421,7 +1421,7 @@ function clinicHint(){
   if (state.nt === 'night'){
     return `<div class="nhline">${ico}<span><b>야간진료</b>가 확인된 ${nn.length}곳입니다 — ${nn.map(o => `${o.n.replace(/의원$/, '')}(${o.night.d} ${o.night.to})`).join(' · ')} · 네이버 지도 2026. 12. 1. 확인</span></div>`;
   }
-  return `<div class="nhline">${ico}<span><b>야간진료</b> ${nn.length}곳(${nn.map(o => o.night.d).join('·')} 20시 이후) · <b>일·공휴일 진료</b> 확인된 곳 ${nh.length}곳 · 네이버지도·카카오맵 2026. 12. 1. 확인</span></div>`;
+  return `<div class="nhline">${ico}<span><b>야간진료</b> ${nn.length}곳(${nn.map(o => `${o.night.d} ${o.night.to} 마감`).join(' · ')}) · <b>일·공휴일 진료</b> 확인된 곳 ${nh.length}곳 · 네이버지도·카카오맵 2026. 12. 1. 확인</span></div>`;
 }
 
 function renderPlaces(){
