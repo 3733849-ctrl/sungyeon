@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>🏢 피클 합동 비서실</title>
+<meta name="theme-color" content="#0e1116" />
+<meta name="description" content="덕환님 전용 피클 합동 비서실 — 오피스 맵 + 실시간 지시창" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <div class="left">
+    <header class="top">
+      <div class="brand">
+        <span class="logo">🏢</span>
+        <div>
+          <h1>피클 합동 비서실</h1>
+          <p class="sub">덕환님 전용 · 나무 외 피클 합류 대기</p>
+        </div>
+      </div>
+      <div class="conn" id="conn"><span class="dot"></span><span id="connText">연결 중…</span></div>
+    </header>
+
+    <section class="card map-wrap">
+      <div class="card-head">
+        <h2>오피스 맵</h2>
+        <span class="hint" id="mapHint">탭하면 아래 카드로 이동</span>
+      </div>
+      <div class="map">
+        <div class="room room-work" data-room="work">
+          <div class="room-tag">작업실</div>
+          <div class="room-ghost">💻</div>
+          <div class="tokens" id="room-work"></div>
+        </div>
+        <div class="room room-meeting" data-room="meeting">
+          <div class="room-tag">회의실</div>
+          <div class="room-ghost">🗣️</div>
+          <div class="tokens" id="room-meeting"></div>
+        </div>
+        <div class="room room-lounge" data-room="lounge">
+          <div class="room-tag">휴게실</div>
+          <div class="room-ghost">☕</div>
+          <div class="tokens" id="room-lounge"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>피클 현황</h2>
+        <span class="hint">한도·상태·방은 탭해서 변경</span>
+      </div>
+      <div id="agentCards" class="agent-cards"></div>
+      <p class="foot">새 피클은 DB <code>/agents</code>에 추가되면 자동으로 표시됩니다. <b>오늘 건수는 매일 새벽 4시에 리셋</b>.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>최근 작업</h2>
+        <span class="hint" id="taskCount"></span>
+      </div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+
+    <section class="card rules">
+      <div class="card-head">
+        <h2>자동 배정 규칙</h2>
+      </div>
+      <ol class="rule-list">
+        <li><b>1순위</b> 한도 여유가 많은 피클 (상 › 중 › 하, 같으면 오늘 건수 적은 순)</li>
+        <li><b>2순위</b> 지금 하는 일이 없는 피클 (전원 작업중이면 한도 많은 쪽에 배정)</li>
+        <li><b>3순위</b> 마지막 배정이 가장 오래된 피클 (순차 배정)</li>
+      </ol>
+      <p class="foot">앱의 실제 잔여 %는 밖에서 읽을 수 없어서, <b>오늘 처리 건수 + 직접 설정한 한도 여유</b>로 근사합니다.</p>
+    </section>
+  </div>
+
+  <aside class="chat">
+    <div class="chat-head">
+      <div>
+        <h2>지시창</h2>
+        <p>@없이 보내거나 <b>@자동</b>이면 알아서 배정합니다</p>
+      </div>
+      <button id="scrollBottom" class="ghost" title="맨 아래로">↓</button>
+    </div>
+
+    <div class="quick" id="quick"></div>
+
+    <div class="chat-list" id="chatList"></div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <input id="input" type="text" placeholder="할 일을 적으세요 (예: 리틀리 가격 점검해줘)" maxlength="500" />
+      <button id="send" type="submit" aria-label="전송">↑</button>
+    </form>
+  </aside>
+
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
