@@ -563,7 +563,7 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
   <div class="wrap">
     <div class="searchbox" id="searchbox">
       <span class="sic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.7 15.7 4.6 4.6"/></svg></span>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="이름·진료과·지역 검색 (예: 소아과, 약국, 키즈카페)" aria-label="검색">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="이름·진료과·지역 검색" aria-label="검색">
       <button class="clear" id="clear" type="button" aria-label="검색어 지우기">×</button>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="큰 분류"></div>
@@ -1381,6 +1381,9 @@ function renderAll(){
 
 function selectTier(id){
   state.tier = id; state.sub = id === 'bus' ? 'city' : 'all'; state.evm = 'all'; state.evt = 'all';
+  const gr = document.querySelector('.georow');
+  if (gr) gr.style.display = (id === 'bus' || id === 'events') ? 'none' : '';
+  if (geoState.on && (id === 'bus' || id === 'events')) geoMsg('', false);
   if (id === 'bus'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
   el.searchbox.style.display = id === 'bus' ? 'none' : '';
   renderAll();
