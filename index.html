@@ -817,9 +817,10 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
   .hero-install{padding:5px 8px;font-size:11px}
 }
 
-/* 🎉 축제·공연 월 필터: '전체' 한 줄 + 12월·1월·2월 3열 (모바일·데스크톱 동일) */
+/* 🎉 축제·공연 월 필터: 12월·1월·2월 3열 (모바일·데스크톱 동일) */
 .subrow.evmon{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.subrow.evmon > button[data-m="all"]{grid-column:1/-1}
+/* 버스노선 보기(시내버스·시외·고속·공항): 모바일·데스크톱 모두 2열 */
+.subrow.split2{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 .acts .btn.dd{color:#2f5f9e;border-color:#ccdaee;background:#f7faff}
 
@@ -1015,23 +1016,23 @@ const ICONS = {
 /* 1단 탭 */
 const TIERS = [
   { id:'clinic',  label:'병의원·약국',   sm:'병의원·약국', emo:'🏥', icon:'medical', cats:['clinic','pharm'],
-    subs:[['all','전체'],['소아청소년과','소아청소년과'],['내과·가정의학과','내과·가정의학과'],['이비인후과','이비인후과'],
+    subs:[['소아청소년과','소아청소년과'],['내과·가정의학과','내과·가정의학과'],['이비인후과','이비인후과'],
           ['치과','치과'],['한의원','한의원'],['약국','약국']] },
   { id:'mart',    label:'마트·편의',     sm:'마트·편의', emo:'🛒', icon:'mart', cat:'mart',
-    subs:[['all','전체'],['대형마트·슈퍼','대형마트·슈퍼'],['편의점','편의점'],['생활·편의','생활·편의']] },
+    subs:[['대형마트·슈퍼','대형마트·슈퍼'],['편의점','편의점'],['생활·편의','생활·편의']] },
   { id:'fitness', label:'운동·체육',     sm:'운동·체육', emo:'💪', icon:'fitness', cat:'fit',
-    subs:[['all','전체'],['헬스·PT','헬스·PT'],['요가·필라테스','요가·필라테스'],['골프','골프'],
+    subs:[['헬스·PT','헬스·PT'],['요가·필라테스','요가·필라테스'],['골프','골프'],
           ['태권도·무예','태권도·무예'],['체육관·구기','체육관·구기'],['당구','당구']] },
   { id:'park',    label:'놀이터·키즈',   sm:'놀이터·키즈', emo:'🛝', icon:'park', cat:'park',
-    subs:[['all','전체'],['근린공원·놀이터','근린공원·놀이터'],['키즈카페·실내놀이터','키즈카페·실내'],['계절 테마파크','계절 테마파크']] },
+    subs:[['근린공원·놀이터','근린공원·놀이터'],['키즈카페·실내놀이터','키즈카페·실내'],['계절 테마파크','계절 테마파크']] },
   { id:'kids',    label:'나들이',        sm:'나들이',   emo:'🚗', icon:'kids', cat:'kids',
-    subs:[['all','전체'],['1h','1시간 내'],['2h','1~2시간 내'],['indoor','복합몰·실내']] },
+    subs:[['1h','1시간 내'],['2h','1~2시간 내'],['indoor','복합몰·실내']] },
   { id:'events',  label:'축제·공연',     sm:'축제·공연', emo:'🎉', icon:'ev', cat:'events', subs:[] },
   { id:'deal',    label:'할인·이벤트',   sm:'할인·이벤트', emo:'🎁', icon:'gift', cat:'deal',
-    subs:[['all','전체'],['live','🔥 이벤트 중'],['cvs','편의점'],['beauty','뷰티·생활'],
+    subs:[['live','🔥 이벤트 중'],['cvs','편의점'],['beauty','뷰티·생활'],
           ['cafe','카페·빵·간식'],['chicken','버거·치킨·피자'],['mart','마트']] },
   { id:'bus',     label:'버스노선표',    sm:'버스',     emo:'🚌', icon:'bus',
-    subs:[['city','시내버스'],['inter','시외·고속·공항 (서산터미널 출발)']] },
+    subs:[['city','시내버스'],['inter','시외·고속·공항']] },
   { id:'fav',     label:'즐겨찾기',      sm:'즐겨찾기',  emo:'⭐', icon:'star', subs:[] }
 ];
 const TIER_MAP = {};
@@ -1185,8 +1186,8 @@ const TERM_BOOK = {
   kobus: 'https://www.kobus.co.kr/mrs/rotinf.do',
   bustago: 'https://www.bustago.or.kr/newweb/kr/ticket/ticket.do'
 };
-const TERM_BANDS = [['all','전체'],['am','오전 (~12시)'],['pm','오후 (12~18시)'],['ev','저녁 (18시~)']];
-const TERM_KINDS = [['all','전체'],['고속','고속'],['시외','시외'],['공항','공항']];
+const TERM_BANDS = [['am','오전 (~12시)'],['pm','오후 (12~18시)'],['ev','저녁 (18시~)']];
+const TERM_KINDS = [['고속','고속'],['시외','시외'],['공항','공항']];
 const TERM_ST = { q:'', band:'all', kind:'all' };
 const termBandOf = t => { const h = parseInt(String(t).slice(0, 2), 10); return h < 12 ? 'am' : (h < 18 ? 'pm' : 'ev'); };
 const termBandLabel = k => (TERM_BANDS.filter(b => b[0] === k)[0] || ['', ''])[1];
@@ -1328,8 +1329,8 @@ function renderTabs(){
   }).join('');
 }
 
-function chipRow(label, items, act){
-  return `<div class="subrow">` + items.map(([id, text, n, sel]) =>
+function chipRow(label, items, act, mod){
+  return `<div class="subrow${mod ? ' ' + mod : ''}">` + items.map(([id, text, n, sel]) =>
     `<button type="button" data-${act}="${id}" aria-selected="${sel}" aria-pressed="${sel}" title="${text}">${text}<span class="n">${n}</span></button>`
   ).join('') + `</div>`;
 }
@@ -1347,13 +1348,12 @@ function renderSubs(){
   if (state.tier === 'bus'){
     el.subs.classList.add('on');
     el.subs.innerHTML = chipRow('보기', TIERS.find(x => x.id === 'bus').subs
-      .map(([id, label]) => [id, label, busCount(id), state.sub === id]), 'sub');
+      .map(([id, label]) => [id, label, busCount(id), state.sub === id]), 'sub', 'split2');
     return;
   }
   if (state.tier === 'events'){
     el.subs.classList.add('on');
-    const months = [['all','전체', evMonthCount('all'), state.evm === 'all']]
-      .concat(MONTHS.map(m => [m, MONTH_LABEL[m], evMonthCount(m), state.evm === m]));
+    const months = MONTHS.map(m => [m, MONTH_LABEL[m], evMonthCount(m), state.evm === m]);
     el.subs.innerHTML = chipRow(null, months, 'm', 'evmon');
     return;
   }
@@ -1364,8 +1364,7 @@ function renderSubs(){
     const nNight = cAll.filter(o => o.night).length;
     const nHol = cAll.filter(o => o.hol).length;
     el.subs.innerHTML = chipRow('진료과목', list.map(([id, label]) => [id, label, subCount('clinic', id), state.sub === id]), 'sub')
-      + chipRow('야간·휴일', [['all','전체', cAll.length, state.nt === 'all'],
-          ['night','🌙 야간진료', nNight, state.nt === 'night'],
+      + chipRow('야간·휴일', [['night','🌙 야간진료', nNight, state.nt === 'night'],
           ['hol','📅 일·공휴일 진료', nHol, state.nt === 'hol']], 'nt');
     return;
   }
@@ -1805,7 +1804,7 @@ function termListRender(){
     : '전체 ' + TERM_ROUTES.length + '개 노선';
   box.innerHTML = list.length
     ? list.map(termCard).join('')
-    : '<div class="empty"><p>조건에 맞는 노선이 없습니다. 도착지를 다시 입력하거나 필터를 ‘전체’로 바꿔 보세요.</p></div>';
+    : '<div class="empty"><p>조건에 맞는 노선이 없습니다. 도착지를 다시 입력하거나 켜 둔 필터를 한 번 더 눌러 해제해 보세요.</p></div>';
 }
 function termBind(){
   const q = document.getElementById('tq');
@@ -1827,8 +1826,10 @@ function termBind(){
   document.querySelectorAll('#list .tchip').forEach(b => b.addEventListener('click', () => {
     const key = b.dataset.band !== undefined ? 'band' : 'kind';
     const val = key === 'band' ? b.dataset.band : b.dataset.kind;
-    TERM_ST[key] = val;
-    document.querySelectorAll('#list .tchip[data-' + key + ']').forEach(x => x.setAttribute('aria-pressed', String(x.dataset[key] === val)));
+    /* 켜진 칩을 한 번 더 누르면 해제(전체 시간대·전체 종류)된다. */
+    const next = b.getAttribute('aria-pressed') === 'true' ? 'all' : val;
+    TERM_ST[key] = next;
+    document.querySelectorAll('#list .tchip[data-' + key + ']').forEach(x => x.setAttribute('aria-pressed', String(x.dataset[key] === next)));
     termListRender();
   }));
 }
@@ -2263,16 +2264,23 @@ el.subs.addEventListener('click', e => {
   const b = e.target.closest('button[data-sub],button[data-m],button[data-t],button[data-nt]');
   if (!b) return;
   if (b.dataset.nt !== undefined){
-    if (b.dataset.nt === state.nt) return;
-    state.nt = b.dataset.nt; renderSubs(); render(); return;
+    /* 켜진 칩을 한 번 더 누르면 해제(야간·휴일 필터 없음)된다. */
+    state.nt = b.dataset.nt === state.nt ? 'all' : b.dataset.nt;
+    renderSubs(); render(); return;
   }
   if (b.dataset.sub !== undefined){
-    if (b.dataset.sub === state.sub) return;
-    state.sub = b.dataset.sub; renderSubs(); render(); return;
+    /* 버스노선표의 시내버스 / 시외·고속·공항은 보기 모드라 항상 하나가 켜져 있다. */
+    if (state.tier === 'bus'){
+      if (b.dataset.sub === state.sub) return;
+      state.sub = b.dataset.sub; renderSubs(); render(); return;
+    }
+    /* 켜진 칩을 한 번 더 누르면 해제되어 그 탭의 모든 항목을 본다. */
+    state.sub = b.dataset.sub === state.sub ? 'all' : b.dataset.sub;
+    renderSubs(); render(); return;
   }
   if (b.dataset.m !== undefined){
-    if (b.dataset.m === state.evm) return;
-    state.evm = b.dataset.m; renderSubs(); render(); return;
+    state.evm = b.dataset.m === state.evm ? 'all' : b.dataset.m;
+    renderSubs(); render(); return;
   }
   if (b.dataset.t !== undefined){
     if (b.dataset.t === state.evt) return;
@@ -2445,7 +2453,7 @@ function cityFavStrip(){
   const list = cityRouteList();
   if (!list.length) return '';
   return `<details class="frwrap">
-    <summary><b aria-hidden="true">⭐</b>시내버스 노선 즐겨찾기<i>노선 번호 옆 ☆를 누르면 ‘⭐ 즐겨찾기’ 탭과 ‘즐겨찾는 노선’에 함께 모입니다</i></summary>
+    <summary><b aria-hidden="true">⭐</b>시내버스 노선 즐겨찾기<i>노선 번호 옆 ☆를 누르면 ‘⭐ 즐겨찾기’ 탭에 모여 다음에 바로 볼 수 있습니다</i></summary>
     <div class="frchips">${list.map(r => `<span class="frchip">${favBtn('cbus:' + r.no, true, false)}<b>${r.no}</b></span>`).join('')}</div>
   </details>`;
 }
@@ -2506,7 +2514,7 @@ function renderFav(){
   el.list.innerHTML = parts.join('');
 }
 
-/* ── 세부 필터에 ⭐·🟢 칩 추가 ── */
+/* ── 세부 필터에 🟢 지금 문 연 곳 칩 추가 (즐겨찾기는 9번째 탭으로 일원화) ── */
 function addFavChips(){
   const box = document.getElementById('subs');
   if (!box || !box.classList.contains('on')) return;
@@ -2514,14 +2522,6 @@ function addFavChips(){
   if (!row) return;
   const mk = (id, label, n, on) => '<button type="button" data-sub="' + id + '" aria-pressed="' + on + '" aria-selected="' + on + '">'
     + '<span class="lbl">' + label + '</span><span class="n">' + n + '</span></button>';
-  if (state.tier === 'bus'){
-    if (!row.querySelector('[data-sub="favbus"]'))
-      row.insertAdjacentHTML('beforeend', mk('favbus', '⭐ 즐겨찾는 노선', favBusCount(), state.sub === 'favbus'));
-    return;
-  }
-  if (FAV_TIERS.indexOf(state.tier) < 0) return;
-  if (!row.querySelector('[data-sub="fav"]'))
-    row.insertAdjacentHTML('afterbegin', mk('fav', '⭐ 즐겨찾기', subCount(state.tier, 'fav'), state.sub === 'fav'));
   if (state.tier === 'clinic'){
     const oc = openCount();
     if (oc > 0 && !row.querySelector('[data-sub="opennow"]'))
