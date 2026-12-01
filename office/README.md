@@ -2,7 +2,7 @@
 
 덕환님 전용 오피스 맵 + 실시간 지시창. 정적 페이지(GitHub Pages) + Firebase Realtime Database.
 
-- 라이브: https://3733849-ctrl.github.io/sungyeon/office/
+- 라이브: https://seosan-info.github.io/sungyeon/office/
 - Firebase 프로젝트: `pickle-office-hwan` (Spark / 무료)
 - databaseURL: `https://pickle-office-hwan-default-rtdb.asia-southeast1.firebasedatabase.app`
 
