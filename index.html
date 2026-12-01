@@ -231,6 +231,18 @@ img{max-width:100%}
   font-variant-numeric:tabular-nums;white-space:nowrap}
 .xtab tr:last-child td{border-bottom:0}
 .xtab td.xt0{font-weight:750;color:var(--ink)}
+.xtab.ct{table-layout:fixed}
+.xtab.ct th:nth-child(1),.xtab.ct td:nth-child(1){width:50px}
+.xtab.ct th:nth-child(2),.xtab.ct td:nth-child(2){width:48px}
+.xtab.ct td{white-space:normal;font-size:11.8px;padding:6px 7px;line-height:1.4;overflow-wrap:anywhere}
+.xtab.ct th{padding:6px 7px}
+.xtab tr.bd td{background:#f3f7f2;color:var(--green-d);font-size:10.8px;font-weight:800;padding:5px 8px}
+.xtab tr.bd i{font-style:normal;color:var(--muted2);font-weight:650;margin-left:5px}
+.xtab .sn{display:inline-flex;justify-content:center;min-width:38px;padding:1px 0;border-radius:5px;
+  background:var(--green-s);color:var(--green-d);font-size:10.5px;font-weight:750}
+.xtab .sn.peak{background:var(--gold-s);color:#7a5810}
+.xthead .tcnt{margin-left:auto;padding:1px 7px;border-radius:999px;background:#fff;border:1px solid var(--green-l);
+  color:var(--green-d);font-size:10.5px;font-weight:750}
 .xnote{margin:11px 0 0;font-size:11.6px;color:var(--muted2);line-height:1.6;word-break:keep-all}
 .ttnote{margin:11px 0 0;font-size:11.6px;color:var(--muted2);line-height:1.6;word-break:keep-all}
 
@@ -1092,16 +1104,19 @@ function busCount(sub){
   return BUS_CITY.toTown.length + BUS_CITY.toHome.length;
 }
 
-function bandList(rows){
-  return BANDS.map(([k, label, sub]) => {
+function cityTable(rows, dir, path, cnt, viaHead){
+  const body = BANDS.map(([k, label, sub]) => {
     const items = rows.filter(r => bandOf(r[0]) === k);
     if (!items.length) return '';
-    return `<div class="tband"><p class="blab">${label}<i>${sub}</i><span class="bn">${items.length}편</span></p>`
-      + `<ul class="slist">` + items.map(([t, no, via]) => {
-          const peak = no && no.indexOf('*') > -1;
-          return `<li><span class="st">${t}</span><span class="sn${peak ? ' peak' : ''}">${no || '-'}</span><span class="sv">${via || ''}</span></li>`;
-        }).join('') + `</ul></div>`;
+    return `<tr class="bd"><td colspan="3">${label}<i>${sub}</i></td></tr>`
+      + items.map(([t, no, via]) => `<tr><td class="xt0">${t}</td>`
+          + `<td><span class="sn${no && no.indexOf('*') > -1 ? ' peak' : ''}">${no || '-'}</span></td>`
+          + `<td>${via || ''}</td></tr>`).join('');
   }).join('');
+  return `<div class="xtbox">
+    <p class="xthead"><span class="xdir">${dir}</span>${path}<span class="tcnt">${cnt}편</span></p>
+    <table class="xtab ct"><thead><tr><th>출발</th><th>노선</th><th>${viaHead || '경유'}</th></tr></thead><tbody>${body}</tbody></table>
+  </div>`;
 }
 
 function renderBus(){
@@ -1114,18 +1129,11 @@ function renderCity(){
   el.count.innerHTML = `<b>${busCount('city')}</b>개의 출발 시각을 정리했습니다`;
   el.list.innerHTML = `
   <p class="bupd"><span class="bchip">최종 업데이트 2026. 12. 1.</span> 시내버스 2026. 3. 1. 시행 시간표 · 서산교통 공지 기준</p>
-  <div class="ttwrap">
-    <section class="ttbox">
-      <h3 class="tthead"><span class="tdir">가는 편</span> 서산터미널 출발 → 성연(힐스테이트·이안) 도착<span class="tcnt">${C.toTown.length}편</span></h3>
-      ${bandList(C.toTown)}
-      <p class="ttnote">* 275는 회송 차량, 272는 대산 방면 버스로 이안·오스카를 거쳐 섭니다.</p>
-    </section>
-    <section class="ttbox">
-      <h3 class="tthead"><span class="tdir">오는 편</span> 성연(힐스테이트·이안) 출발 → 서산터미널 도착<span class="tcnt">${C.toHome.length}편</span></h3>
-      ${bandList(C.toHome)}
-      <p class="ttnote">오전 9시 5분에는 두 대(387 · 380)가 함께 섭니다.</p>
-    </section>
+  <div class="xtables">
+    ${cityTable(C.toTown, '가는 편', '서산터미널 → 성연(힐스테이트·이안)', C.toTown.length, '경유')}
+    ${cityTable(C.toHome, '오는 편', '성연(힐스테이트·이안) → 서산터미널', C.toHome.length, '경유')}
   </div>
+  <p class="ttnote">* 275는 회송 차량, 272는 대산 방면 버스로 이안·오스카를 거쳐 섭니다. 오전 9시 5분에는 두 대(387 · 380)가 함께 섭니다.</p>
 
   <div class="bsec"><h2>노선 번호가 뜻하는 곳</h2><span class="bsub">주요 경유지</span></div>
   <ul class="rlist">${C.routes.map(([no, name, via, meta]) =>
