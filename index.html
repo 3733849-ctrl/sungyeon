@@ -1798,10 +1798,9 @@ function termBind(){
     document.querySelectorAll('#list .tchip[data-' + key + ']').forEach(x => x.setAttribute('aria-pressed', String(x.dataset[key] === val)));
     termListRender();
   }));
-  const list = document.getElementById('tlist');
-  if (list && !list.dataset.bound){
-    list.dataset.bound = '1';
-    list.addEventListener('click', e => {
+  if (el.list && !el.list.dataset.termBound){
+    el.list.dataset.termBound = '1';
+    el.list.addEventListener('click', e => {
       const m = e.target.closest('.tmore');
       if (!m) return;
       const card = m.closest('.tcard');
