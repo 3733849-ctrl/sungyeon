@@ -34,6 +34,15 @@ let messages = [];
 let seeded = false;
 let bob = false;   // 사용자가 위로 올려 읽는 중이면 자동 스크롤 멈춤
 
+/* 진단: 오류를 화면에 남긴다 */
+function showErr(where, e) {
+  console.error(where, e);
+  const c = document.getElementById("connText");
+  if (c) c.textContent = `오류(${where}): ${(e && e.message) || e}`;
+}
+window.addEventListener("error", (e) => showErr("window", e.error || e.message));
+window.addEventListener("unhandledrejection", (e) => showErr("promise", e.reason));
+
 /* ───────── 유틸 ───────── */
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => {
@@ -145,10 +154,12 @@ onValue(ref(db, ".info/connected"), (s) => {
 
 /* ───────── 데이터 구독 ───────── */
 onValue(ref(db, "agents"), (snap) => {
-  seedIfEmpty(snap);
-  agents = snap.val() || {};
-  renderAll();
-  resetDailyCounters();
+  try {
+    seedIfEmpty(snap);
+    agents = snap.val() || {};
+    renderAll();
+    resetDailyCounters();
+  } catch (e) { showErr("agents", e); }
 });
 
 onValue(query(ref(db, "messages"), limitToLast(200)), (snap) => {
@@ -160,10 +171,12 @@ onValue(query(ref(db, "messages"), limitToLast(200)), (snap) => {
 });
 
 onValue(ref(db, "tasks"), (snap) => {
-  const v = snap.val() || {};
-  tasks = Object.entries(v).map(([k, t]) => Object.assign({ id: (t && t.id) || k, _k: k }, t));
-  renderTasks();
-  renderAll();
+  try {
+    const v = snap.val() || {};
+    tasks = Object.entries(v).map(([k, t]) => Object.assign({ id: (t && t.id) || k, _k: k }, t));
+    renderTasks();
+    renderAll();
+  } catch (e) { showErr("tasks", e); }
 });
 
 setInterval(() => {
