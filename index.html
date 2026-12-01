@@ -266,29 +266,33 @@ footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--l
 footer .frep{color:var(--green);border-bottom-color:var(--green-l);font-weight:650}
 
 @media(max-width:860px){
-  .hero{background:var(--bg);color:var(--ink);overflow:visible}
-  .hero-visual{position:relative;inset:auto;height:250px}
-  .hero-visual img{object-position:center 42%}
+  .hero{background:#10271f;color:#fff;overflow:hidden}
+  .hero-visual{position:absolute;inset:0;z-index:0}
+  .hero-visual img{object-position:center 44%}
   .hero-scrim{position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(245,246,242,0) 56%,rgba(245,246,242,.55) 86%,var(--bg) 100%)}
-  .hero-inner{display:block;min-height:0;padding-top:0;padding-bottom:4px}
-  .hero-card{width:auto;max-width:none;margin-top:-18px;padding:20px 18px 18px;background:rgba(255,255,255,.97);
-    border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:var(--sh3);
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .kicker{margin-bottom:11px;padding:5px 11px 5px 8px;font-size:11.8px;color:var(--green-d);
-    background:var(--green-s);border-color:var(--green-l);backdrop-filter:none;text-shadow:none}
-  .kicker .dot{background:var(--green);box-shadow:0 0 0 3px rgba(31,107,82,.12)}
-  .hero h1{font-size:26px;letter-spacing:-.045em;text-shadow:none}
-  .hero h1 .mark::after{height:2px;bottom:-.14em;opacity:.85}
-  .hero .sub{margin-top:9px;max-width:none;font-size:13.6px;color:var(--ink2);text-shadow:none;line-height:1.58}
-  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:15px}
-  .hero-stats li{padding:8px 9px;border-left:0;border:1px solid var(--line2);border-radius:12px;background:#f8f9f5;gap:0}
-  .hero-stats b{font-size:17px;letter-spacing:-.02em}
-  .hero-stats b em{font-size:11px;opacity:.65}
-  .hero-stats span{font-size:11px;color:var(--muted)}
-  .hero-cta{margin-top:13px;gap:8px}
-  .report{padding:10px 15px;font-size:13.2px;box-shadow:0 5px 14px rgba(31,107,82,.18);background:var(--green);color:#fff;border-color:var(--green)}
-  .hero-note{font-size:11.5px;color:var(--muted)}
+    background:
+      linear-gradient(180deg,rgba(11,29,23,.30) 0%,rgba(11,29,23,.46) 32%,rgba(11,29,23,.72) 72%,rgba(11,29,23,.88) 100%),
+      linear-gradient(100deg,rgba(12,31,24,.46) 0%,rgba(12,31,24,.20) 56%,rgba(12,31,24,0) 86%)}
+  .hero-inner{display:flex;align-items:flex-end;min-height:min(54vw,330px);padding-top:24px;padding-bottom:20px}
+  .hero-card{width:auto;max-width:none;margin-top:0;padding:0;background:none;
+    border:0;border-radius:0;box-shadow:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .kicker{margin-bottom:10px;padding:5px 11px 5px 8px;font-size:11.8px;color:#fff;
+    background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);text-shadow:0 1px 8px rgba(0,0,0,.2)}
+  .kicker .dot{background:#a9e7c6;box-shadow:0 0 0 3px rgba(169,231,198,.22)}
+  .hero h1{font-size:27px;letter-spacing:-.045em;text-shadow:0 2px 18px rgba(0,0,0,.34)}
+  .hero h1 .mark::after{height:2px;bottom:-.14em;opacity:.9}
+  .hero .sub{margin-top:9px;max-width:31em;font-size:13.6px;color:rgba(255,255,255,.93);
+    text-shadow:0 1px 12px rgba(0,0,0,.38);line-height:1.58}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+  .hero-stats li{padding:7px 9px;border-left:0;border:1px solid rgba(255,255,255,.22);border-radius:11px;
+    background:rgba(8,26,20,.34);gap:0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .hero-stats b{font-size:17px;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.24)}
+  .hero-stats b em{font-size:11px;opacity:.82;color:#fff}
+  .hero-stats span{font-size:11px;color:rgba(255,255,255,.84)}
+  .hero-cta{margin-top:12px;gap:8px}
+  .report{padding:10px 15px;font-size:13.2px;box-shadow:0 8px 22px rgba(0,0,0,.26);background:#fff;color:#155141;border-color:rgba(255,255,255,.74)}
+  .hero-note{font-size:11.5px;color:rgba(255,255,255,.84)}
   .card{padding:15px;border-radius:16px}
   .card h3{font-size:15.5px}
   .acts{gap:6px}
