@@ -159,12 +159,13 @@ html.docked .toolbar{top:var(--dock-h,46px)}
 .searchbox.has-q .clear{display:flex}
 
 /* 1단 탭 */
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;padding:0}
-.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:8px 10px 8px 9px;
-  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);font:inherit;font-size:13.5px;font-weight:650;
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px;padding:0}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:8px 7px;
+  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);font:inherit;font-size:13.2px;font-weight:650;
   letter-spacing:-.02em;white-space:nowrap;cursor:pointer;box-shadow:0 1px 1px rgba(22,33,28,.03);
   transition:background .16s,border-color .16s,color .16s,transform .16s,box-shadow .16s}
 .tab .ic{width:16px;height:16px;flex:0 0 auto;opacity:.7}
+.tab .emo{flex:0 0 auto;font-size:14px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif}
 .tab .num{min-width:20px;text-align:center;font-size:11.5px;font-weight:650;color:var(--muted);background:#f1f3ee;border-radius:999px;padding:1px 6px}
 .tab .lg{display:inline}
 .tab .sm{display:none}
@@ -174,9 +175,10 @@ html.docked .toolbar{top:var(--dock-h,46px)}
 .tab[aria-selected="true"] .num{background:rgba(255,255,255,.22);color:#fff}
 .tab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 @media(min-width:861px){
-  .tabs{gap:5px}
-  .tab{padding:8px 8px 8px 7px;font-size:13px;gap:4px}
+  .tabs{gap:4px}
+  .tab{padding:7px 7px 7px 6px;font-size:12.9px;gap:3px}
   .tab .ic{width:15px;height:15px}
+  .tab .emo{font-size:13px}
   .tab .num{min-width:18px;padding:1px 5px;font-size:11px}
 }
 
@@ -872,26 +874,24 @@ const ICONS = {
 
 /* 1단 탭 */
 const TIERS = [
-  { id:'all',     label:'전체',          sm:'전체',   icon:'all', subs:[] },
-  { id:'clinic',  label:'병원·의원',     sm:'병원·의원',   icon:'medical', cat:'clinic',
+  { id:'all',     label:'전체',          sm:'전체',     emo:'📋', icon:'all', subs:[] },
+  { id:'clinic',  label:'병의원·약국',   sm:'병의원·약국', emo:'🏥', icon:'medical', cats:['clinic','pharm'],
     subs:[['all','전체'],['소아청소년과','소아청소년과'],['내과·가정의학과','내과·가정의학과'],['이비인후과','이비인후과'],
-          ['치과','치과'],['한의원','한의원'],['보건지소','보건지소']] },
-  { id:'pharm',   label:'약국',          sm:'약국',   icon:'pill', cat:'pharm',
-    subs:[['all','전체']] },
-  { id:'mart',    label:'마트·편의점',   sm:'마트·편의',   icon:'mart', cat:'mart',
+          ['치과','치과'],['한의원','한의원'],['보건지소','보건지소'],['약국','약국']] },
+  { id:'mart',    label:'마트·편의',     sm:'마트·편의', emo:'🛒', icon:'mart', cat:'mart',
     subs:[['all','전체'],['대형마트·슈퍼','대형마트·슈퍼'],['편의점','편의점'],['생활·편의','생활·편의']] },
-  { id:'fitness', label:'운동·체육',     sm:'운동·체육',   icon:'fitness', cat:'fit',
+  { id:'fitness', label:'운동·체육',     sm:'운동·체육', emo:'💪', icon:'fitness', cat:'fit',
     subs:[['all','전체'],['헬스·PT','헬스·PT'],['요가·필라테스','요가·필라테스'],['골프','골프'],
           ['태권도·무예','태권도·무예'],['체육관·구기','체육관·구기'],['당구','당구']] },
-  { id:'park',    label:'놀이터·키즈',   sm:'놀이터·키즈', icon:'park', cat:'park',
+  { id:'park',    label:'놀이터·키즈',   sm:'놀이터·키즈', emo:'🛝', icon:'park', cat:'park',
     subs:[['all','전체'],['근린공원·놀이터','근린공원·놀이터'],['키즈카페·실내놀이터','키즈카페·실내'],['계절 테마파크','계절 테마파크']] },
-  { id:'kids',    label:'아이 나들이',   sm:'나들이', icon:'kids', cat:'kids',
+  { id:'kids',    label:'나들이',        sm:'나들이',   emo:'🚗', icon:'kids', cat:'kids',
     subs:[['all','전체'],['1h','1시간 내'],['2h','1~2시간 내'],['indoor','복합몰·실내']] },
-  { id:'events',  label:'축제·공연',     sm:'축제',   icon:'ev', cat:'events', subs:[] },
-  { id:'deal',    label:'🎁 내주변 할인·이벤트', sm:'🎁할인·이벤트', icon:'gift', cat:'deal',
+  { id:'events',  label:'축제·공연',     sm:'축제·공연', emo:'🎉', icon:'ev', cat:'events', subs:[] },
+  { id:'deal',    label:'할인·이벤트',   sm:'할인·이벤트', emo:'🎁', icon:'gift', cat:'deal',
     subs:[['all','전체'],['live','🔥 이벤트 중'],['cvs','편의점'],['beauty','뷰티·생활'],
           ['cafe','카페·빵·간식'],['chicken','버거·치킨·피자'],['mart','마트']] },
-  { id:'bus',     label:'버스노선표',    sm:'버스',   icon:'bus',
+  { id:'bus',     label:'버스노선표',    sm:'버스',     emo:'🚌', icon:'bus',
     subs:[['city','시내버스 (테크노밸리↔터미널)'],['inter','시외·고속 (서울·전주·청주공항)']] }
 ];
 const TIER_MAP = {};
@@ -928,8 +928,7 @@ const GROUP_TITLE = {
 const BLOCKS = {
   all:['clinic','pharm','mart_big','mart_cvs','mart_life','fit_gym','fit_yoga','fit_golf','fit_martial',
        'fit_gym2','fit_billiard','park_play','park_kids','park_season','1h','2h'],
-  clinic:['clinic'],
-  pharm:['pharm'],
+  clinic:['clinic','pharm'],
   mart:['mart_big','mart_cvs','mart_life'],
   fitness:['fit_gym','fit_yoga','fit_golf','fit_martial','fit_gym2','fit_billiard'],
   park:['park_play','park_kids','park_season'],
@@ -1166,12 +1165,15 @@ function inTier(o, tier){
   if (tier === 'events') return false;
   const t = TIER_MAP[tier];
   if (!t) return false;
-  return String(o.g || '').split('_')[0] === t.cat;
+  const c = String(o.g || '').split('_')[0];
+  if (t.cats) return t.cats.indexOf(c) > -1;
+  return c === t.cat;
 }
 function inSub(o, tier, sub){
   if (sub === 'all') return true;
   if (tier === 'kids') { if (sub === 'indoor') return !!o.indoor; return o.band === sub; }
-  if (tier === 'clinic' || tier === 'mart' || tier === 'fitness' || tier === 'park') return o.sub === sub;
+  if (tier === 'clinic') return sub === '약국' ? String(o.g || '').indexOf('pharm') === 0 : o.sub === sub;
+  if (tier === 'mart' || tier === 'fitness' || tier === 'park') return o.sub === sub;
   return o.g === sub;
 }
 function tierCount(tier){
@@ -1193,7 +1195,7 @@ function renderTabs(){
   el.tabs.innerHTML = TIERS.map(t => {
     const on = state.tier === t.id;
     return `<button class="tab" type="button" role="tab" data-tier="${t.id}" aria-selected="${on}" tabindex="${on ? 0 : -1}">`
-      + `${svg(t.icon,'ic')}<span class="lg">${t.label}</span><span class="sm">${t.sm}</span>`
+      + `<span class="emo" aria-hidden="true">${t.emo}</span><span class="lg">${t.label}</span><span class="sm">${t.sm}</span>`
       + (tierCount(t.id) === null ? '' : `<span class="num">${tierCount(t.id)}</span>`) + `</button>`;
   }).join('');
 }
