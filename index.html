@@ -405,6 +405,48 @@ html.docked .toolbar{top:var(--dock-h,46px)}
 .xnote{margin:11px 0 0;font-size:11.6px;color:var(--muted2);line-height:1.6;word-break:keep-all}
 .ttnote{margin:11px 0 0;font-size:11.6px;color:var(--muted2);line-height:1.6;word-break:keep-all}
 
+/* ── ⏱️ 지금 가장 빠른 버스 TOP 3 (실시간) ───────────────── */
+.rtop{margin:0 0 13px;padding:13px 13px 11px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(180deg,#f6fbf8,#fff 58%);box-shadow:var(--sh1)}
+.rtop-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.rtop-h h2{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:15.5px;font-weight:800;
+  letter-spacing:-.03em;color:var(--ink);line-height:1.35}
+.rtop-top{padding:1px 7px;border-radius:6px;background:var(--green);color:#fff;font-size:10.5px;
+  font-weight:800;letter-spacing:.02em}
+.rtop-tools{margin-left:auto;display:inline-flex;align-items:center;gap:7px}
+.rtop-at{font-size:10.8px;color:var(--muted2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rtop-rf{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--green-l);background:#fff;color:var(--green-d);font:inherit;font-size:11px;
+  font-weight:750;line-height:1.5;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.rtop-rf:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.rtop-rf:disabled{opacity:.5;cursor:default}
+@media(hover:hover){.rtop-rf:hover:not(:disabled){background:var(--green);border-color:var(--green);color:#fff}}
+.rtop-grid{display:grid;gap:9px}
+@media(min-width:700px){.rtop-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rtdir{border:1px solid var(--line2);border-radius:12px;background:#fff;padding:9px 10px 8px}
+.rtdir header{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 7px}
+.rtdir .rtd-b{padding:1px 7px;border-radius:5px;background:var(--green);color:#fff;font-size:10.4px;
+  font-weight:750;white-space:nowrap}
+.rtdir.back .rtd-b{background:var(--blue)}
+.rtdir header b{font-size:12.2px;font-weight:750;color:var(--ink2);letter-spacing:-.02em}
+.rt-badge{margin-left:auto;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap}
+.rt-badge.live{background:#e6f6ec;color:#12603f}
+.rt-badge.tt{background:#f1f3ee;color:#6f7a73}
+.rt-badge.wait{background:#eef1ec;color:#8a948d}
+.rtlist{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.rtl{display:flex;align-items:baseline;gap:7px;padding:5px 7px;border-radius:8px;
+  background:#fafcf9;border:1px solid #f0f3ee}
+.rtno{flex:0 0 auto;min-width:38px;padding:1px 6px;border-radius:5px;background:var(--green-s);
+  color:var(--green-d);font-size:11px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.rtl.tt .rtno{background:#f1f3ee;color:#6f7a73}
+.rtmain{font-size:12.6px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rtmain b{font-size:15px;font-weight:800;letter-spacing:-.04em}
+.rtl.live .rtmain b{color:var(--green-d)}
+.rtsub{margin-left:auto;font-size:10.8px;color:var(--muted2);font-weight:650;white-space:nowrap}
+.rtempty{margin:7px 2px;font-size:11.6px;color:var(--muted2);line-height:1.5}
+.rtfoot{margin:7px 1px 0;font-size:10.6px;color:var(--muted2);line-height:1.45}
+.rtop-note{margin:9px 1px 0;font-size:10.8px;color:var(--muted2);line-height:1.55;word-break:keep-all}
+
 
 /* ── 시간표 행: 노선 번호 버튼 + 노선도 버튼 ───────── */
 .xtab .sn{font-family:inherit;line-height:1.5;border:0;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
@@ -1725,6 +1767,196 @@ function busCount(sub){
   return BUS_CITY.fromTerminal.length + BUS_CITY.fromSeongyeon.length;
 }
 
+/* ── ⏱️ 지금 가장 빠른 버스 TOP 3 ─────────────────────────────────
+   · 실시간: Cloudflare Worker 중계 → TAGO 「정류소별 도착예정정보」
+     (getSttnAcctoArvlPrearngeInfoList · cityCode 34050 · CORS * · 20초 캐시)
+   · 정류장: 힐스테이트 — 터미널 방면(가는 편) SSB289001827 /
+             성연 방면(오는 편) SSB289001826
+   · 실시간 응답이 비면(첫차 전·막차 후·BIS 미수신·연결 실패) 기존
+     BUS_CITY 공식 시간표에서 현재 시각(KST) 기준 가까운 편을 계산해
+     '시간표 기준' 배지로 보여 준다.
+   · 시내버스 탭이 열려 있는 동안 30초마다 자동 갱신 */
+const RTOP = {
+  api: 'https://seosan-bus.aitalk-private.workers.dev/?nodeId=',
+  dirs: [
+    { key:'go', label:'가는 편', path:'성연 → 서산터미널', dep:'힐스테이트 출발',
+      stop:'힐스테이트 · 터미널 방면 정류장', node:'SSB289001827', rows:BUS_CITY.fromSeongyeon },
+    { key:'back', label:'오는 편', path:'서산터미널 → 성연', dep:'터미널 출발',
+      stop:'힐스테이트 · 성연 방면 정류장', node:'SSB289001826', rows:BUS_CITY.fromTerminal }
+  ],
+  timer:null, busy:false
+};
+const rtEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const rtPad = n => (n < 10 ? '0' : '') + n;
+const rtHHMM = (h, m) => rtPad(h) + ':' + rtPad(m);
+function rtClock(){
+  const d = new Date(Date.now() + 9 * 3600 * 1000);   /* KST */
+  return { h:d.getUTCHours(), m:d.getUTCMinutes() };
+}
+const rtMin = t => { const p = String(t).split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); };
+function rtWaitText(w){
+  if (w < 1) return '곧 출발';
+  if (w < 60) return '약 ' + w + '분 후';
+  const h = Math.floor(w / 60), m = w % 60;
+  return '약 ' + h + '시간' + (m ? ' ' + m + '분' : '') + ' 후';
+}
+
+/* TAGO 응답 → 도착 순 상위 3건 (items 가 '' / 객체 1건 / 배열 모두 대응) */
+function rtNormalize(payload){
+  const body = payload && payload.response && payload.response.body;
+  let raw = body ? body.items : null;
+  if (raw && !Array.isArray(raw) && typeof raw === 'object' && raw.item !== undefined) raw = raw.item;
+  const list = Array.isArray(raw) ? raw : (raw && typeof raw === 'object' ? [raw] : []);
+  const out = [];
+  list.forEach(it => {
+    if (!it || typeof it !== 'object') return;
+    const no = String(it.routeno == null ? '' : it.routeno).trim();
+    const sec = Number(it.arrtime);
+    if (!no || !isFinite(sec)) return;
+    const stops = Number(it.arrprevstationcnt);
+    out.push({ no:no, sec:Math.max(0, sec), stops:isFinite(stops) ? stops : null, dest:String(it.routeDestNm || '') });
+  });
+  out.sort((a, b) => a.sec - b.sec);
+  return out.slice(0, 3);
+}
+
+function rtFetch(node){
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => { try{ ctrl.abort(); }catch(e){} }, 8000) : null;
+  const opt = { cache:'no-store' };
+  if (ctrl) opt.signal = ctrl.signal;
+  return fetch(RTOP.api + encodeURIComponent(node) + '&_=' + Date.now(), opt)
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => { if (timer) clearTimeout(timer); return rtNormalize(j); })
+    .catch(e => { if (timer) clearTimeout(timer); throw e; });
+}
+
+/* 공식 시간표에서 지금 이후 가장 가까운 편 최대 3개 (없으면 내일 첫차부터) */
+function rtTimetable(rows){
+  const now = rtClock();
+  const nowMin = now.h * 60 + now.m;
+  const sorted = (rows || []).map(r => ({ t:String(r[0] || ''), no:String(r[1] || ''), via:String(r[2] || '') }))
+    .filter(x => /^\d{1,2}:\d{2}$/.test(x.t))
+    .sort((a, b) => rtMin(a.t) - rtMin(b.t));
+  const today = [];
+  sorted.forEach(x => {
+    const t = rtMin(x.t);
+    if (t >= nowMin && today.length < 3) today.push({ t:x.t, no:x.no, via:x.via, wait:t - nowMin, tomorrow:false, first:false });
+  });
+  if (today.length >= 3) return today;
+  const tomorrow = [];
+  sorted.forEach(x => {
+    if (tomorrow.length < 3 - today.length) tomorrow.push({ t:x.t, no:x.no, via:x.via, wait:rtMin(x.t) + 1440 - nowMin, tomorrow:true, first:false });
+  });
+  if (tomorrow.length) tomorrow[0].first = true;
+  return today.concat(tomorrow);
+}
+
+function rtLiveRow(it){
+  const min = Math.round(it.sec / 60);
+  const main = min <= 0 ? '곧 도착' : '<b>' + min + '</b>분 후';
+  const sub = it.stops == null ? '' : (it.stops <= 0 ? '정류장 도착' : it.stops + '정거장 전');
+  return '<li class="rtl live"' + (it.dest ? ' title="' + rtEsc(it.dest) + '"' : '') + '>'
+    + '<span class="rtno">' + rtEsc(it.no) + '</span>'
+    + '<span class="rtmain">' + main + '</span>'
+    + (sub ? '<span class="rtsub">' + rtEsc(sub) + '</span>' : '')
+    + '</li>';
+}
+function rtTTrow(x){
+  const main = '<b>' + (x.tomorrow ? '내일 ' : '') + rtEsc(x.t) + '</b>' + (x.tomorrow ? '' : ' 출발');
+  const sub = x.tomorrow ? (x.first ? '첫차' : '출발') : rtWaitText(x.wait);
+  return '<li class="rtl tt"' + (x.via ? ' title="' + rtEsc(x.via) + ' 경유"' : '') + '>'
+    + '<span class="rtno">' + rtEsc(x.no) + '</span>'
+    + '<span class="rtmain">' + main + '</span>'
+    + '<span class="rtsub">' + rtEsc(sub) + '</span>'
+    + '</li>';
+}
+function rtCard(d, res){
+  res = res || {};
+  let badge = '<span class="rt-badge wait">확인 중</span>';
+  let body;
+  let foot = rtEsc(d.stop) + ' 기준';
+  if (res.loading){
+    body = '<p class="rtempty">도착 정보를 확인하는 중…</p>';
+  } else if (res.live && res.live.length){
+    badge = '<span class="rt-badge live">실시간</span>';
+    body = '<ol class="rtlist">' + res.live.map(rtLiveRow).join('') + '</ol>';
+    foot = rtEsc(d.stop) + ' · 실시간 도착 정보';
+  } else {
+    badge = '<span class="rt-badge tt">시간표 기준</span>';
+    const tt = res.tt || [];
+    body = tt.length
+      ? '<ol class="rtlist">' + tt.map(rtTTrow).join('') + '</ol>'
+      : '<p class="rtempty">지금은 도착 예정 버스가 없습니다 · 막차 이후입니다</p>';
+    foot = (res.err ? '실시간 연결 실패 · ' : '지금은 실시간 정보가 없어 · ')
+      + '공식 시간표(' + rtEsc(d.dep) + ' 기준)';
+  }
+  return '<article class="rtdir ' + d.key + '" data-node="' + d.node + '">'
+    + '<header><span class="rtd-b">' + rtEsc(d.label) + '</span><b>' + rtEsc(d.path) + '</b>' + badge + '</header>'
+    + body
+    + '<p class="rtfoot">' + foot + '</p>'
+    + '</article>';
+}
+
+function rtopShell(){
+  return '<section class="rtop" id="rtop" aria-labelledby="rtopT">'
+    + '<div class="rtop-h"><h2 id="rtopT"><span aria-hidden="true">⏱️</span>지금 가장 빠른 버스<span class="rtop-top">TOP 3</span></h2>'
+    + '<div class="rtop-tools"><span class="rtop-at" id="rtopAt">확인 중</span>'
+    + '<button class="rtop-rf" type="button" id="rtopRf">↻ 새로고침</button></div></div>'
+    + '<div class="rtop-grid" id="rtopGrid">' + RTOP.dirs.map(d => rtCard(d, { loading:true })).join('') + '</div>'
+    + '<p class="rtop-note">실시간 도착정보는 버스정보시스템(BIS) 기준입니다. 첫차 전·막차 후처럼 실시간 정보가 없으면 공식 시간표로 계산해 표시하고, 화면이 열려 있는 동안 30초마다 자동으로 다시 확인합니다.</p>'
+    + '</section>';
+}
+function rtPaint(results){
+  const grid = document.getElementById('rtopGrid');
+  if (!grid) return;
+  grid.innerHTML = RTOP.dirs.map((d, i) => rtCard(d, results[i])).join('');
+  const now = rtClock();
+  const at = document.getElementById('rtopAt');
+  if (at) at.textContent = rtHHMM(now.h, now.m) + ' 기준';
+}
+function rtopLoad(opts){
+  const grid = document.getElementById('rtopGrid');
+  if (!grid || RTOP.busy) return;
+  RTOP.busy = true;
+  const btn = document.getElementById('rtopRf');
+  const at = document.getElementById('rtopAt');
+  if (btn) btn.disabled = true;
+  if (!(opts && opts.silent)){
+    grid.innerHTML = RTOP.dirs.map(d => rtCard(d, { loading:true })).join('');
+    if (at) at.textContent = '확인 중';
+  }
+  Promise.all(RTOP.dirs.map(d => rtFetch(d.node).then(list => ({ live:list, err:false }))
+      .catch(() => ({ live:[], err:true }))))
+    .then(results => {
+      results.forEach((res, i) => {
+        if (!res.live.length) res.tt = rtTimetable(RTOP.dirs[i].rows);
+      });
+      rtPaint(results);
+    })
+    .catch(() => {
+      rtPaint(RTOP.dirs.map(d => ({ live:[], err:true, tt:rtTimetable(d.rows) })));
+    })
+    .then(() => { RTOP.busy = false; if (btn) btn.disabled = false; });
+}
+function rtopStart(){
+  rtopStop();
+  RTOP.timer = setInterval(() => {
+    if (document.hidden || state.tier !== 'bus') return;
+    rtopLoad({ silent:true });
+  }, 30000);
+}
+function rtopStop(){ if (RTOP.timer){ clearInterval(RTOP.timer); RTOP.timer = null; } }
+function rtopBind(){
+  const btn = document.getElementById('rtopRf');
+  if (btn) btn.addEventListener('click', () => rtopLoad());
+  rtopLoad();
+  rtopStart();
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && state.tier === 'bus' && document.getElementById('rtopGrid')) rtopLoad({ silent:true });
+});
+
 function cityTable(rows, dir, dirCls, path, cnt){
   const body = BANDS.map(([k, label, sub]) => {
     const items = rows.filter(r => bandOf(r[0]) === k);
@@ -1755,8 +1987,8 @@ function renderBus(){
 function renderCity(){
   const C = BUS_CITY;
   el.count.innerHTML = `<b>${busCount('city')}</b>개의 출발 시각을 노선별로 접어 두었습니다`;
-  el.list.innerHTML = cityFavStrip() + `
-  <p class="bupd"><span class="bchip">최종 업데이트 2026. 12. 1.</span> 시내버스 2026. 3. 1. 시행 · 서산교통 공지 · 노선을 누르면 시간표, <b>노선도</b>는 정류장 지도, <b>실시간 위치</b>는 카카오맵에서 지금 버스가 어디 있는지 열립니다</p>
+  el.list.innerHTML = rtopShell() + cityFavStrip() + `
+  <p class="bupd"><span class="bchip">최종 업데이트 2026. 12. 2.</span> 시내버스 2026. 3. 1. 시행 · 서산교통 공지 · 노선을 누르면 시간표, <b>노선도</b>는 정류장 지도, <b>실시간 위치</b>는 카카오맵에서 지금 버스가 어디 있는지 열립니다</p>
   <div class="xtables">
     ${cityTable(C.fromSeongyeon, '가는 편', 'go', '성연(힐스테이트·이안) → 서산터미널', C.fromSeongyeon.length)}
     ${cityTable(C.fromTerminal, '오는 편', 'back', '서산터미널 → 성연(힐스테이트·이안)', C.fromTerminal.length)}
@@ -1766,8 +1998,10 @@ function renderCity(){
   <div class="bref">
     <span><b>요금</b> 교통카드 1,500원 · 현금 1,600원</span>
     <span><b>문의</b> 서산교통 1577-5028</span>
+    <span><b>실시간</b> 국가대중교통정보센터(TAGO) 도착정보 · 정류장 SSB289001827(가는 편) · SSB289001826(오는 편)</span>
     <span><b>기준</b> 서산교통 공지 「성연 힐스테이트(이안) 시간표」 2026. 3. 1. 시행 · 2026. 12. 1. 확인</span>
   </div>`;
+  rtopBind();
 }
 
 /* ── 서산터미널 출발 노선: 검색 · 시간대/종류 필터 · 카드 ───────────── */
@@ -1891,6 +2125,7 @@ function termBind(){
   }));
 }
 function renderInter(){
+  rtopStop();
   el.count.innerHTML = `<b>${TERM_ROUTES.length}</b>개 노선 <span class="where">서산터미널·성연 출발 시외·고속·공항</span>`;
   el.list.innerHTML = termUI();
   termListRender();
@@ -2269,6 +2504,7 @@ function renderAll(){
 function selectTier(id){
   try{ statTab(id); }catch(e){}
   state.tier = id; state.sub = id === 'bus' ? 'city' : 'all'; state.evm = 'all'; state.evt = 'all'; state.nt = 'all';
+  if (id !== 'bus') rtopStop();
   el.q.placeholder = id === 'fav' ? '즐겨찾기에서 검색'
     : id === 'deal' ? '브랜드·이벤트·매장 검색'
     : id === 'events' ? '축제·공연·지역 검색'
