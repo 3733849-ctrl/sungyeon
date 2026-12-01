@@ -329,9 +329,6 @@ html.docked .toolbar{top:var(--dock-h,46px)}
 }
 
 /* ── 버스 시간표 ─────────────────────────────────────── */
-.bussrc{margin:9px 0 0;font-size:11.7px;color:var(--muted2);line-height:1.6;word-break:keep-all}
-.bussrc b{color:var(--muted);font-weight:650}
-
 .bsec{display:flex;align-items:center;gap:9px;margin:26px 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line)}
 .bsec:first-of-type{margin-top:20px}
 .bsec h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
@@ -363,9 +360,7 @@ html.docked .toolbar{top:var(--dock-h,46px)}
   color:var(--muted2);line-height:1.5;word-break:keep-all}
 .bchip{padding:2px 8px;border-radius:999px;background:var(--green-s);color:var(--green-d);
   font-size:11px;font-weight:750;white-space:nowrap}
-.bref{display:flex;flex-direction:column;gap:4px;margin-top:14px;padding:12px 14px;border-radius:13px;
-  background:#f7f8f4;border:1px solid var(--line2);font-size:11.6px;line-height:1.6;color:var(--muted2);word-break:keep-all}
-.bref b{color:var(--muted);font-weight:700;margin-right:6px}
+
 
 .xcard{margin-top:14px;padding:15px 15px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh1)}
 .xcard:first-child{margin-top:0}
@@ -413,10 +408,8 @@ html.docked .toolbar{top:var(--dock-h,46px)}
   color:#12603f;font-size:11.2px;font-weight:750;letter-spacing:-.02em;line-height:1.5}
 .rtop-livebar b{font-weight:800}
 .rtop-livebar .rt-cd{color:#41806a;font-weight:650}
-.rtop-livebar .rt-at{margin-left:auto;padding-left:2px;color:#2c6a53;font-size:10.6px;font-weight:700;
-  font-variant-numeric:tabular-nums;white-space:nowrap}
 .rtop-livebar.is-wait{border-color:#efdfc2;background:linear-gradient(90deg,#fff6e8,#fffdf8);color:#8a5a10}
-.rtop-livebar.is-wait .rt-cd,.rtop-livebar.is-wait .rt-at{color:#9c7226}
+.rtop-livebar.is-wait .rt-cd{color:#9c7226}
 /* 점멸 도트 — 초록=실시간 수신, 앰버=시간표 대기 */
 .rt-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#12a05c;animation:rtPulse 1.9s ease-out infinite}
 .rtop-livebar.is-wait .rt-dot{background:#d4911a;animation-name:rtPulseWait}
@@ -466,6 +459,10 @@ html.docked .toolbar{top:var(--dock-h,46px)}
 .rtempty{margin:7px 2px;font-size:11.6px;color:var(--muted2);line-height:1.5}
 .rtfoot{margin:7px 1px 0;margin-top:auto;padding-top:6px;font-size:10.6px;color:var(--muted2);line-height:1.45}
 .rtop-note{margin:9px 1px 0;font-size:10.8px;color:var(--muted2);line-height:1.55;word-break:keep-all}
+/* TOP 3 카드 하단 — 마지막 확인 시각 */
+.rtop-upd{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:9px 1px 0;
+  font-size:10.6px;color:var(--muted2);font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.rtop-upd b{font-weight:800;color:var(--muted)}
 
 
 /* ── 시간표 행: 노선 번호 버튼 + 노선도 버튼 ───────── */
@@ -574,6 +571,22 @@ body.rm_lock{overflow:hidden}
 .rm-empty{padding:14px 4px;font-size:12.2px;line-height:1.6;color:var(--muted);word-break:keep-all}
 .rm-list li.rm-empty{display:block;cursor:default;border-bottom:0}
 @media(hover:hover){.rm-list li.rm-empty:hover{background:none}}
+/* 모달 상단 — 실시간 버스 위치 상태줄 */
+.rm-live{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;padding:7px 15px;
+  border-bottom:1px solid #d7ecdf;background:linear-gradient(90deg,#ecf9f2,#f8fdfa);
+  color:#12603f;font-size:11.6px;font-weight:700;letter-spacing:-.02em;line-height:1.5}
+.rm-live[hidden]{display:none}
+.rm-live .rm-live-tx{min-width:0;word-break:keep-all}
+.rm-live .rm-live-tx b{font-weight:800}
+.rm-live .rm-live-cd{color:#41806a;font-weight:650}
+.rm-live .rm-live-at{margin-left:auto;color:#2c6a53;font-size:10.5px;font-weight:700;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.rm-live.none{background:#f6f7f3;border-bottom-color:var(--line2);color:var(--muted)}
+.rm-live.none .rt-dot{background:#aab5ad;animation:none}
+.rm-live.err{background:#fff7e9;border-bottom-color:#efdfc2;color:#8a5a10}
+.rm-live.err .rt-dot{background:#d4911a;animation-name:rtPulseWait}
+.rm-live.err .rm-live-cd{color:#9c7226}
+@media(max-width:640px){.rm-live{padding:6px 13px;font-size:11.2px}}
 .rm-side::-webkit-scrollbar{width:7px}
 .rm-side::-webkit-scrollbar-thumb{background:#dbe1da;border-radius:8px}
 .rm-side::-webkit-scrollbar-track{background:transparent}
@@ -602,6 +615,15 @@ body.rm_lock{overflow:hidden}
   box-shadow:0 1px 5px rgba(22,33,28,.32)}
 .bpin.st,.bpin.en{background:var(--green);border-color:#fff;color:#fff}
 .bpin.en{background:#b5560f}
+/* 실시간 버스 위치 마커 */
+.bbus-w{background:none;border:0}
+.bbus{display:inline-flex;align-items:center;gap:3px;height:25px;padding:0 8px 0 6px;border-radius:13px;
+  background:#0f3d2e;color:#fff;border:2px solid #fff;font-size:11px;font-weight:800;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 2px 9px rgba(10,40,30,.45)}
+.bbus em{font-style:normal;font-size:12px;line-height:1}
+.rmodal .bbus{outline:2px solid rgba(255,255,255,.45);outline-offset:-4px}
+.bbus-pop b{display:flex;align-items:center;gap:4px}
+.bbus-pop .bpc:last-child{margin-bottom:0}
 .bpop{font-size:12.3px;line-height:1.45;color:var(--ink)}
 .bpop b{display:block;font-size:12.6px;font-weight:800;letter-spacing:-.02em;margin-bottom:2px;word-break:keep-all}
 .bpop .bpc{display:block;font-size:11px;color:var(--muted2);margin-bottom:5px}
@@ -618,6 +640,7 @@ main{padding:20px 0 46px}
 
 .countbar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 2px;margin:0 0 4px}
 .count{margin:0;font-size:13px;color:var(--muted)}
+.count:empty{display:none}
 .count .where{color:var(--muted2)}
 .count b{color:var(--ink);font-weight:700;font-size:14.5px}
 .upd{font-size:11.5px;color:var(--muted2);white-space:nowrap}
@@ -740,6 +763,19 @@ footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--l
 footer .frep{color:var(--green);border-bottom-color:var(--green-l);font-weight:650}
 footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(--muted2);letter-spacing:-.01em}
 
+/* 제일 하단 '맨 위로' — 스크롤을 내렸을 때만 작게 나타난다 */
+.totop-fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:120;
+  display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;
+  border:1px solid var(--line);background:rgba(255,255,255,.84);color:var(--green-d);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 3px 12px rgba(20,40,30,.14);
+  cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .2s,transform .2s,visibility .2s,background .15s,color .15s}
+.totop-fab.on{opacity:.72;visibility:visible;transform:none}
+.totop-fab svg{width:16px;height:16px}
+.totop-fab:focus-visible{outline:2px solid var(--green);outline-offset:2px;opacity:1}
+@media(hover:hover){.totop-fab:hover{opacity:1;background:#fff;color:var(--green);border-color:var(--green-l)}}
+body.rm_lock .totop-fab{opacity:0;visibility:hidden}
+
 @media(max-width:860px){
   .hero{background:#10271f;color:#fff;overflow:hidden}
   .hero-visual{position:absolute;inset:0;z-index:0}
@@ -852,7 +888,7 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
 .tchips::-webkit-scrollbar{display:none}
 .tchip{flex:0 0 auto;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 .tchip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-.thint{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
 .tcnt{margin:10px 0 8px;font-size:13px;color:var(--muted)}
 .tlist{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 @media(min-width:760px){.tlist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -1006,6 +1042,10 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
   </div>
 </footer>
 
+<button class="totop-fab" id="totopFab" type="button" aria-label="맨 위로" title="맨 위로">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5.5 11.5 6.5-6.5 6.5 6.5"/></svg>
+</button>
+
 <!-- ── 버스노선 지도 모달 (Leaflet + OpenStreetMap) ─────────────────── -->
 <div class="rmodal" id="rmodal" hidden>
   <div class="rmodal-bg" data-rclose="1"></div>
@@ -1017,6 +1057,11 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
         <p id="rmSub"></p>
       </div>
       <button class="rm-x" id="rmClose" type="button" data-rclose="1" aria-label="노선 지도 닫기">✕</button>
+    </div>
+    <div class="rm-live" id="rmLive" hidden>
+      <i class="rt-dot" aria-hidden="true"></i>
+      <span class="rm-live-tx" id="rmLiveTxt"></span>
+      <span class="rm-live-at" id="rmLiveAt"></span>
     </div>
     <div class="rm-scroll" id="rmScroll">
       <div class="rm-courses" id="rmCourses" role="tablist" aria-label="코스(방향) 선택"></div>
@@ -1917,11 +1962,11 @@ function rtopShell(){
   return '<section class="rtop" id="rtop" aria-labelledby="rtopT">'
     + '<p class="rtop-livebar" id="rtopLiveBar"><i class="rt-dot" aria-hidden="true"></i><b>실시간</b>'
     + '<span class="rt-cd" id="rtopLiveTxt">도착정보 연동 중</span>'
-    + '<span class="rt-cd" aria-hidden="true">·</span><span class="rt-cd">30초 자동 갱신</span>'
-    + '<span class="rt-at" id="rtopAt">확인 중</span></p>'
+    + '<span class="rt-cd" aria-hidden="true">·</span><span class="rt-cd">30초 자동 갱신</span></p>'
     + '<div class="rtop-h"><h2 id="rtopT"><span aria-hidden="true">⏱️</span>지금 가장 빠른 버스<span class="rtop-top">TOP 3</span></h2>'
     + '<div class="rtop-tools"><button class="rtop-rf" type="button" id="rtopRf">↻ 새로고침</button></div></div>'
     + '<div class="rtop-grid" id="rtopGrid">' + RTOP.dirs.map(d => rtCard(d, { loading:true })).join('') + '</div>'
+    + '<p class="rtop-upd">최종 업데이트 <b id="rtopAt">확인 중</b></p>'
     + '</section>';
 }
 function rtPaint(results){
@@ -1938,7 +1983,7 @@ function rtPaint(results){
   }
   const now = rtClock();
   const at = document.getElementById('rtopAt');
-  if (at) at.textContent = rtHHMM(now.h, now.m) + ' 기준';
+  if (at) at.textContent = rtHHMM(now.h, now.m);
 }
 function rtopLoad(opts){
   const grid = document.getElementById('rtopGrid');
@@ -2012,19 +2057,13 @@ function renderCity(){
   const C = BUS_CITY;
   el.count.innerHTML = `<b>${busCount('city')}</b>개의 출발 시각을 노선별로 접어 두었습니다`;
   el.list.innerHTML = rtopShell() + `
-  <p class="bupd"><span class="bchip">최종 업데이트 2026. 12. 2.</span> 시내버스 2026. 3. 1. 시행 · 서산교통 공지 · 노선을 누르면 시간표, <b>버스 번호</b>를 누르면 정류장 지도와 노선도가 열립니다</p>
   <div class="xtables">
     ${cityTable(C.fromSeongyeon, '가는 편', 'go', '성연(힐스테이트·이안) → 서산터미널', C.fromSeongyeon.length)}
     ${cityTable(C.fromTerminal, '오는 편', 'back', '서산터미널 → 성연(힐스테이트·이안)', C.fromTerminal.length)}
   </div>
   <p class="ttnote">* 275는 회송 차량, 272는 대산 방면 버스로 이안·오스카를 거쳐 섭니다. 오전 9시 5분에는 두 대(387 · 380)가 함께 섭니다.</p>
 
-  <div class="bref">
-    <span><b>요금</b> 교통카드 1,500원 · 현금 1,600원</span>
-    <span><b>문의</b> 서산교통 1577-5028</span>
-    <span><b>실시간</b> 국가대중교통정보센터(TAGO) 도착정보 · 정류장 SSB289001827(가는 편) · SSB289001826(오는 편)</span>
-    <span><b>기준</b> 서산교통 공지 「성연 힐스테이트(이안) 시간표」 2026. 3. 1. 시행 · 2026. 12. 1. 확인</span>
-  </div>`;
+  <p class="bupd"><span class="bchip">2026. 12. 2. 확인</span> 노선을 누르면 시간표, <b>버스 번호</b>를 누르면 정류장 지도와 실시간 버스 위치가 열립니다</p>`;
   rtopBind();
 }
 
@@ -2102,8 +2141,6 @@ function termUI(){
     </div>
     <div class="tchips" role="group" aria-label="시간대">${TERM_BANDS.map(b => chip('band', b[0], b[1])).join('')}</div>
     <div class="tchips" role="group" aria-label="노선 종류">${TERM_KINDS.map(k => chip('kind', k[0], k[1])).join('')}</div>
-    <p class="thint">${TERM_INFO.name}(${TERM_INFO.addr}) 출발 · <b>성연출발</b> 노선은 맨 위에 표시합니다. ${TERM_INFO.date} 조회 기준 참고용 시간표이니 좌석·등급은 예매 페이지에서 날짜를 골라 확인하세요.</p>
-    <p class="tcnt" id="tcnt"></p>
     <div class="tlist" id="tlist"></div>
   </div>`;
 }
@@ -2112,11 +2149,6 @@ function termListRender(){
   if (!box) return;
   /* 성연출발 노선은 정렬·검색과 상관없이 목록 맨 위에 둔다. */
   const list = TERM_ROUTES.filter(termMatch).sort((a, b) => (a.from ? 0 : 1) - (b.from ? 0 : 1));
-  const cnt = document.getElementById('tcnt');
-  const filtered = TERM_ST.q.trim() !== '' || TERM_ST.band !== 'all' || TERM_ST.kind !== 'all';
-  if (cnt) cnt.textContent = filtered
-    ? list.length + '개 노선 표시 중 · 전체 ' + TERM_ROUTES.length + '개'
-    : '전체 ' + TERM_ROUTES.length + '개 노선';
   box.innerHTML = list.length
     ? list.map(termCard).join('')
     : '<div class="empty"><p>조건에 맞는 노선이 없습니다. 도착지를 다시 입력하거나 켜 둔 필터를 한 번 더 눌러 해제해 보세요.</p></div>';
@@ -2150,7 +2182,7 @@ function termBind(){
 }
 function renderInter(){
   rtopStop();
-  el.count.innerHTML = `<b>${TERM_ROUTES.length}</b>개 노선 <span class="where">서산터미널·성연 출발 시외·고속·공항</span>`;
+  el.count.innerHTML = '';
   el.list.innerHTML = termUI();
   termListRender();
   termBind();
@@ -2181,7 +2213,7 @@ function rnoBtn(no){
   return star + `<button type="button" class="sn rlink${peak ? ' peak' : ''}${unk}${fav ? ' fv' : ''}" data-route="${num}" title="${tip}" aria-label="${tip}">${ESC_HTML(raw)}</button>`;
 }
 
-const RM = { on:false, no:null, ci:0, map:null, layer:null, marks:{}, trigger:null, goingBack:false };
+const RM = { on:false, no:null, ci:0, map:null, layer:null, blayer:null, marks:{}, bus:[], busItems:[], trigger:null, goingBack:false };
 const rm = {
   root: document.getElementById('rmodal'),
   no: document.getElementById('rmNo'),
@@ -2195,6 +2227,9 @@ const rm = {
   actions: document.getElementById('rmActions'),
   list: document.getElementById('rmList'),
   note: document.getElementById('rmNote'),
+  live: document.getElementById('rmLive'),
+  liveTxt: document.getElementById('rmLiveTxt'),
+  liveAt: document.getElementById('rmLiveAt'),
   close: document.getElementById('rmClose')
 };
 const LEAFLET_CSS = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
@@ -2216,6 +2251,93 @@ function loadLeaflet(){
     document.head.appendChild(s);
   });
   return leafletP;
+}
+
+/* ── 실시간 버스 위치 (TAGO 버스위치정보 · Cloudflare Worker 중계) ─────
+   · 모달이 열려 있는 동안 15초마다 자동 갱신, 모달을 닫으면 타이머 정지 */
+const RLOC = {
+  api: 'https://seosan-bus.aitalk-private.workers.dev/?action=loc&routeNo=',
+  timer: null, seq: 0, no: null
+};
+const rlocEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+function rlocStop(){
+  if (RLOC.timer){ clearInterval(RLOC.timer); RLOC.timer = null; }
+  RLOC.seq++; RLOC.no = null;
+  RM.bus = []; RM.busItems = [];
+  if (RM.blayer){ try{ RM.blayer.clearLayers(); }catch(e){} }
+  if (rm.live) rm.live.hidden = true;
+}
+function rlocStatus(kind, html, at){
+  if (!rm.live) return;
+  rm.live.hidden = false;
+  rm.live.classList.toggle('none', kind === 'none');
+  rm.live.classList.toggle('err', kind === 'err');
+  if (rm.liveTxt) rm.liveTxt.innerHTML = html;
+  if (rm.liveAt) rm.liveAt.textContent = at || '';
+}
+function rlocDraw(){
+  if (!RM.map || !window.L) return;
+  const L = window.L;
+  if (!RM.blayer) RM.blayer = L.layerGroup().addTo(RM.map);
+  RM.blayer.clearLayers();
+  RM.bus = [];
+  (RM.busItems || []).forEach(it => {
+    const lat = Number(it.gpslati), lng = Number(it.gpslong);
+    if (!isFinite(lat) || !isFinite(lng) || !lat || !lng) return;
+    const rno = String(it.routenm == null ? RM.no : it.routenm).replace(/\*/g, '').trim() || String(RM.no || '');
+    const vno = String(it.vehicleno == null ? '' : it.vehicleno).trim();
+    const stop = String(it.nodenm == null ? '' : it.nodenm).trim();
+    const icon = L.divIcon({ className:'bbus-w', iconSize:[56,28], iconAnchor:[28,26], popupAnchor:[0,-24],
+      html:'<span class="bbus"><em>\uD83D\uDE8C</em>' + rlocEsc(rno) + '</span>' });
+    const m = L.marker([lat, lng], { icon, title:'실시간 버스 ' + rno + (vno ? ' · ' + vno : ''), zIndexOffset:900, riseOnHover:true })
+      .addTo(RM.blayer);
+    const dir = (it.startnodenm || it.endnodenm)
+      ? '<span class="bpc">' + rlocEsc(it.startnodenm || '') + ' → ' + rlocEsc(it.endnodenm || '') + '</span>' : '';
+    m.bindPopup('<div class="bpop bbus-pop"><b>\uD83D\uDE8C ' + rlocEsc(rno) + '번 · ' + rlocEsc(vno || '차량번호 미상') + '</b>'
+      + '<span class="bpc">현재: ' + rlocEsc(stop || '위치 확인 중') + '</span>' + dir + '</div>',
+      { closeButton:true, autoPanPadding:[26,26], maxWidth:250 });
+    RM.bus.push(m);
+  });
+}
+function rlocRender(items){
+  RM.busItems = items;
+  const n = items.length;
+  if (n){
+    const t = rtClock();
+    rlocStatus('live', '<b>실시간 운행 버스 ' + n + '대</b> 위치 표시 중 <span class="rm-live-cd">· 15초마다 자동 갱신</span>', rtHHMM(t.h, t.m));
+    rlocDraw();
+  } else {
+    if (RM.blayer) RM.blayer.clearLayers();
+    RM.bus = [];
+    rlocStatus('none', '현재 운행 중인 버스가 없습니다 <span class="rm-live-cd">· TAGO 실시간 위치</span>', '');
+  }
+}
+function rlocLoad(no){
+  if (!RM.on || RM.no !== no) return;
+  const seq = ++RLOC.seq;
+  fetch(RLOC.api + encodeURIComponent(no) + '&_=' + Date.now(), { cache:'no-store' })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => {
+      if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
+      rlocRender(Array.isArray(j && j.items) ? j.items : []);
+    })
+    .catch(() => {
+      if (seq !== RLOC.seq || !RM.on || RM.no !== no) return;
+      if (RM.blayer) RM.blayer.clearLayers(); RM.bus = [];
+      rlocStatus('err', '실시간 버스 위치를 불러오지 못했습니다 <span class="rm-live-cd">· 잠시 후 다시 시도합니다</span>', '');
+    });
+}
+function rlocStart(no){
+  rlocStop();
+  RLOC.no = no;
+  rlocStatus('live', '실시간 버스 위치를 확인하는 중…', '');
+  rlocLoad(no);
+  RLOC.timer = setInterval(() => {
+    if (!RM.on || RM.no !== RLOC.no){ rlocStop(); return; }
+    if (document.hidden) return;
+    rlocLoad(RLOC.no);
+  }, 15000);
 }
 
 const shapeTxt = s => (s === 'loop' ? '순환' : '편도');
@@ -2313,6 +2435,7 @@ function openRoute(raw, opts){
   const no = String(raw == null ? '' : raw).replace(/[^0-9]/g, '');
   if (!no) return;
   const d = BUSGEO.routes[no];
+  rlocStop();
   RM.on = true; RM.no = no; RM.ci = 0;
   RM.trigger = (opts && opts.trigger) || document.activeElement;
   rm.root.hidden = false;
@@ -2333,7 +2456,8 @@ function openRoute(raw, opts){
     rm.note.innerHTML = NOTE_KNOWN;
     rmTabs(d);
     rmCourse(0);
-    ensureMap().then(m => { if (m && RM.on && RM.no === no) drawCourse(); });
+    rlocStart(no);
+    ensureMap().then(m => { if (m && RM.on && RM.no === no){ drawCourse(); rlocDraw(); } });
   } else {
     const u = (BUSGEO.unverified || {})[no] || {};
     rm.no.classList.add('unk');
@@ -2356,6 +2480,7 @@ function openRoute(raw, opts){
 function closeRoute(opts){
   if (!RM.on) return;
   RM.on = false;
+  rlocStop();
   rm.root.hidden = true;
   document.body.classList.remove('rm_lock');
   if (!(opts && opts.keepHash)){
@@ -2629,6 +2754,15 @@ el.clear.addEventListener('click', () => {
 document.getElementById('totop').addEventListener('click', e => {
   e.preventDefault(); window.scrollTo({ top:0, behavior:'smooth' });
 });
+/* 제일 하단 '맨 위로' — 스크롤을 내렸을 때만 천천히 나타난다 */
+(() => {
+  const fab = document.getElementById('totopFab');
+  if (!fab) return;
+  const sync = () => fab.classList.toggle('on', (window.scrollY || window.pageYOffset || 0) > 420);
+  window.addEventListener('scroll', sync, { passive:true });
+  fab.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+  sync();
+})();
 
 
 /* ══ 즐겨찾기 · 지금 문 연 곳 · 홈 화면에 추가 ══════ */
