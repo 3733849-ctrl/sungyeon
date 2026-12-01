@@ -408,13 +408,28 @@ html.docked .toolbar{top:var(--dock-h,46px)}
 /* ── ⏱️ 지금 가장 빠른 버스 TOP 3 (실시간) ───────────────── */
 .rtop{margin:0 0 13px;padding:13px 13px 11px;border:1px solid var(--line);border-radius:16px;
   background:linear-gradient(180deg,#f6fbf8,#fff 58%);box-shadow:var(--sh1)}
+/* 카드 맨 위 고정 띠 — 지금 실시간으로 받아오는 중임을 한눈에 */
+.rtop-livebar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:0 0 10px;padding:5px 10px 5px 9px;
+  border:1px solid #cfe9db;border-radius:999px;background:linear-gradient(90deg,#e6f6ed,#f5fbf8);
+  color:#12603f;font-size:11.2px;font-weight:750;letter-spacing:-.02em;line-height:1.5}
+.rtop-livebar b{font-weight:800}
+.rtop-livebar .rt-cd{color:#41806a;font-weight:650}
+.rtop-livebar .rt-at{margin-left:auto;padding-left:2px;color:#2c6a53;font-size:10.6px;font-weight:700;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.rtop-livebar.is-wait{border-color:#efdfc2;background:linear-gradient(90deg,#fff6e8,#fffdf8);color:#8a5a10}
+.rtop-livebar.is-wait .rt-cd,.rtop-livebar.is-wait .rt-at{color:#9c7226}
+/* 점멸 도트 — 초록=실시간 수신, 앰버=시간표 대기 */
+.rt-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#12a05c;animation:rtPulse 1.9s ease-out infinite}
+.rtop-livebar.is-wait .rt-dot{background:#d4911a;animation-name:rtPulseWait}
+@keyframes rtPulse{0%{box-shadow:0 0 0 0 rgba(18,160,92,.55)}70%{box-shadow:0 0 0 6px rgba(18,160,92,0)}100%{box-shadow:0 0 0 0 rgba(18,160,92,0)}}
+@keyframes rtPulseWait{0%{box-shadow:0 0 0 0 rgba(212,145,26,.5)}70%{box-shadow:0 0 0 6px rgba(212,145,26,0)}100%{box-shadow:0 0 0 0 rgba(212,145,26,0)}}
+@media(prefers-reduced-motion:reduce){.rt-dot{animation:none}}
 .rtop-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
 .rtop-h h2{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:15.5px;font-weight:800;
   letter-spacing:-.03em;color:var(--ink);line-height:1.35}
 .rtop-top{padding:1px 7px;border-radius:6px;background:var(--green);color:#fff;font-size:10.5px;
   font-weight:800;letter-spacing:.02em}
 .rtop-tools{margin-left:auto;display:inline-flex;align-items:center;gap:7px}
-.rtop-at{font-size:10.8px;color:var(--muted2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .rtop-rf{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;
   border:1px solid var(--green-l);background:#fff;color:var(--green-d);font:inherit;font-size:11px;
   font-weight:750;line-height:1.5;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
@@ -424,14 +439,18 @@ html.docked .toolbar{top:var(--dock-h,46px)}
 .rtop-grid{display:grid;gap:9px}
 @media(min-width:700px){.rtop-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .rtdir{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:9px 10px 8px}
+.rtdir.is-live{border-color:#c9e8d8;background:linear-gradient(180deg,#f8fdfa,#fff 62%)}
 .rtdir header{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 7px}
 .rtdir .rtd-b{padding:1px 7px;border-radius:5px;background:var(--green);color:#fff;font-size:10.4px;
   font-weight:750;white-space:nowrap}
 .rtdir.rt-back .rtd-b{background:var(--blue)}
 .rtdir header b{font-size:12.2px;font-weight:750;color:var(--ink2);letter-spacing:-.02em}
-.rt-badge{margin-left:auto;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap}
-.rt-badge.live{background:#e6f6ec;color:#12603f}
-.rt-badge.tt{background:#f1f3ee;color:#6f7a73}
+.rt-badge{margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;
+  font-size:10px;font-weight:800;white-space:nowrap;letter-spacing:-.02em}
+.rt-badge.live{background:#dff5e8;color:#0f5c3d;box-shadow:inset 0 0 0 1px #bfe8d2}
+.rt-badge.live .rt-dot{width:6px;height:6px}
+.rt-badge.tt{background:#f3f5f0;color:#6f7a73;box-shadow:inset 0 0 0 1px #e4e8e1}
+.rt-badge.tt .rt-dot{width:6px;height:6px;background:#c3cbc4;animation:none}
 .rt-badge.wait{background:#eef1ec;color:#8a948d}
 .rtlist{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
 .rtl{display:flex;align-items:baseline;gap:7px;padding:5px 7px;border-radius:8px;
@@ -442,6 +461,7 @@ html.docked .toolbar{top:var(--dock-h,46px)}
 .rtl .rtno.fv,.rtl.tt .rtno.fv{background:linear-gradient(180deg,#f2b13f,#dc9315);color:#fff;box-shadow:0 1px 3px rgba(170,110,10,.26)}
 .rtmain{font-size:12.6px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
 .rtmain b{font-size:15px;font-weight:800;letter-spacing:-.04em}
+.rtl.live{border-color:#dcefe4;background:linear-gradient(90deg,#f4fbf7,#fafcf9)}
 .rtl.live .rtmain b{color:var(--green-d)}
 .rtsub{margin-left:auto;font-size:10.8px;color:var(--muted2);font-weight:650;white-space:nowrap}
 .rtempty{margin:7px 2px;font-size:11.6px;color:var(--muted2);line-height:1.5}
@@ -1791,10 +1811,10 @@ function busCount(sub){
 const RTOP = {
   api: 'https://seosan-bus.aitalk-private.workers.dev/?nodeId=',
   dirs: [
-    { key:'go', label:'가는 편', path:'성연 → 서산터미널', dep:'힐스테이트 출발',
+    { key:'go', label:'가는 편', path:'성연(힐스,이안) → 서산터미널', dep:'힐스테이트 출발',
       stop:'힐스테이트 · 터미널 방면 정류장', node:'SSB289001827', rows:BUS_CITY.fromSeongyeon },
-    { key:'back', label:'오는 편', path:'서산터미널 → 성연', dep:'터미널 출발',
-      stop:'힐스테이트 · 성연 방면 정류장', node:'SSB289001826', rows:BUS_CITY.fromTerminal }
+    { key:'back', label:'오는 편', path:'서산터미널 → 성연(힐스,이안)', dep:'터미널 출발',
+      stop:'힐스테이트 · 성연(힐스,이안) 방면 정류장', node:'SSB289001826', rows:BUS_CITY.fromTerminal }
   ],
   timer:null, busy:false
 };
@@ -1889,17 +1909,18 @@ function rtTTrow(x){
 }
 function rtCard(d, res){
   res = res || {};
+  const isLive = !!(res.live && res.live.length);
   let badge = '<span class="rt-badge wait">확인 중</span>';
   let body;
   let foot = rtEsc(d.stop) + ' 기준';
   if (res.loading){
     body = '<p class="rtempty">도착 정보를 확인하는 중…</p>';
-  } else if (res.live && res.live.length){
-    badge = '<span class="rt-badge live">실시간</span>';
+  } else if (isLive){
+    badge = '<span class="rt-badge live"><i class="rt-dot" aria-hidden="true"></i>실시간 도착</span>';
     body = '<ol class="rtlist">' + res.live.map(rtLiveRow).join('') + '</ol>';
     foot = rtEsc(d.stop) + ' · 실시간 도착 정보';
   } else {
-    badge = '<span class="rt-badge tt">시간표 기준</span>';
+    badge = '<span class="rt-badge tt"><i class="rt-dot" aria-hidden="true"></i>실시간 대기 · 시간표 기준</span>';
     const tt = res.tt || [];
     body = tt.length
       ? '<ol class="rtlist">' + tt.map(rtTTrow).join('') + '</ol>'
@@ -1907,7 +1928,7 @@ function rtCard(d, res){
     foot = (res.err ? '실시간 연결 실패 · ' : '지금은 실시간 정보가 없어 · ')
       + '공식 시간표(' + rtEsc(d.dep) + ' 기준)';
   }
-  return '<article class="rtdir rt-' + d.key + '" data-node="' + d.node + '">'
+  return '<article class="rtdir rt-' + d.key + (isLive ? ' is-live' : '') + '" data-node="' + d.node + '">'
     + '<header><span class="rtd-b">' + rtEsc(d.label) + '</span><b>' + rtEsc(d.path) + '</b>' + badge + '</header>'
     + body
     + '<p class="rtfoot">' + foot + '</p>'
@@ -1916,17 +1937,28 @@ function rtCard(d, res){
 
 function rtopShell(){
   return '<section class="rtop" id="rtop" aria-labelledby="rtopT">'
+    + '<p class="rtop-livebar" id="rtopLiveBar"><i class="rt-dot" aria-hidden="true"></i><b>실시간</b>'
+    + '<span class="rt-cd" id="rtopLiveTxt">도착정보 연동 중</span>'
+    + '<span class="rt-cd" aria-hidden="true">·</span><span class="rt-cd">30초 자동 갱신</span>'
+    + '<span class="rt-at" id="rtopAt">확인 중</span></p>'
     + '<div class="rtop-h"><h2 id="rtopT"><span aria-hidden="true">⏱️</span>지금 가장 빠른 버스<span class="rtop-top">TOP 3</span></h2>'
-    + '<div class="rtop-tools"><span class="rtop-at" id="rtopAt">확인 중</span>'
-    + '<button class="rtop-rf" type="button" id="rtopRf">↻ 새로고침</button></div></div>'
+    + '<div class="rtop-tools"><button class="rtop-rf" type="button" id="rtopRf">↻ 새로고침</button></div></div>'
     + '<div class="rtop-grid" id="rtopGrid">' + RTOP.dirs.map(d => rtCard(d, { loading:true })).join('') + '</div>'
-    + '<p class="rtop-note">실시간 도착정보는 버스정보시스템(BIS) 기준입니다. 첫차 전·막차 후처럼 실시간 정보가 없으면 공식 시간표로 계산해 표시하고, 화면이 열려 있는 동안 30초마다 자동으로 다시 확인합니다.</p>'
+    + '<p class="rtop-note"><b>● 실시간</b> 표시는 지금 버스정보시스템(TAGO) 도착정보를 30초마다 다시 받아오는 중이라는 뜻입니다. 도착 정보가 들어오면 <b>● 실시간 도착</b>, 첫차 전·막차 후나 BIS 미수신처럼 정보가 없으면 <b>실시간 대기 · 시간표 기준</b>으로 공식 시간표에서 가까운 편을 계산해 보여 줍니다.</p>'
     + '</section>';
 }
 function rtPaint(results){
   const grid = document.getElementById('rtopGrid');
   if (!grid) return;
   grid.innerHTML = RTOP.dirs.map((d, i) => rtCard(d, results[i])).join('');
+  const anyLive = results.some(r => !!(r && r.live && r.live.length));
+  const anyErr = results.some(r => !!(r && r.err));
+  const bar = document.getElementById('rtopLiveBar');
+  const txt = document.getElementById('rtopLiveTxt');
+  if (bar && txt){
+    bar.classList.toggle('is-wait', !anyLive);
+    txt.textContent = anyLive ? '도착정보 연동 중' : (anyErr ? '연결 지연 · 시간표로 표시' : '대기 중 · 시간표 기준');
+  }
   const now = rtClock();
   const at = document.getElementById('rtopAt');
   if (at) at.textContent = rtHHMM(now.h, now.m) + ' 기준';
