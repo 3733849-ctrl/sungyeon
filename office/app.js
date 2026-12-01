@@ -131,13 +131,22 @@ async function ensureSeed() {
   ensuring = true;
   try {
     const snap = await get(ref(db, "agents"));
-    if (!snap.exists()) await set(ref(db, "agents/namu"), SEED_AGENT());
-    const after = await get(ref(db, "agents"));
-    if (after.exists()) {
-      agents = after.val() || {};
+    if (snap.exists()) {
       seeded = true;
+      agents = snap.val() || {};
       renderAll();
       resetDailyCounters();
+    } else {
+      const seed = SEED_AGENT();
+      await set(ref(db, "agents/namu"), seed);
+      seeded = true;
+      agents = { namu: seed };     // 로컬에 쓴 값으로 즉시 반영
+      renderAll();
+      resetDailyCounters();
+      try {                        // 서버 값으로 한 번 더 맞춘다
+        const after = await get(ref(db, "agents"));
+        if (after.exists()) { agents = after.val() || {}; renderAll(); }
+      } catch (_) { /* 무시 */ }
     }
   } catch (e) {
     showErr("seed", e);
@@ -181,6 +190,11 @@ onValue(ref(db, "agents"), (snap) => {
     renderAll();
     resetDailyCounters();
   } catch (e) { showErr("agents", e); }
+});
+
+/* 연결이 살아나면 한 번 더 확인 (빈 화면 고정 방지) */
+onValue(ref(db, ".info/connected"), (s) => {
+  if (s.val() === true) setTimeout(() => { if (!agentList().length) { seeded = false; ensureSeed(); } }, 1200);
 });
 
 onValue(query(ref(db, "messages"), limitToLast(200)), (snap) => {
