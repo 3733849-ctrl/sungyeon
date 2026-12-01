@@ -2408,6 +2408,12 @@ function decorateCards(){
 }
 
 /* ── 시내버스 노선 (⭐ 즐겨찾기 · 노선 담기) ───────────────────── */
+const CITY_ROUTE_DESC = {};
+BUS_CITY.routes.forEach(r => {
+  const nos = String(r[0] || '').replace(/외$/, '').split('·').map(s => s.trim()).filter(Boolean);
+  (r[4] || []).forEach(n => { if (nos.indexOf(String(n)) < 0) nos.push(String(n)); });
+  nos.forEach(n => { if (/^\d+$/.test(n)) CITY_ROUTE_DESC[n] = r[1] + ' · ' + r[2]; });
+});
 let _cityRoutes = null;
 function cityRouteList(){
   if (_cityRoutes) return _cityRoutes;
@@ -2425,13 +2431,14 @@ function cityRouteList(){
   return _cityRoutes;
 }
 function cityRouteCard(r){
+  const desc = CITY_ROUTE_DESC[r.no] || (r.via ? r.via + ' 경유' : '');
   return `<article class="card" data-cat="busroute" data-g="city" style="--c:#2f6b8f;--tint:#e8f1f6">
     <div class="card-top">
       <span class="ico">${svg('bus')}</span>
       <div class="card-id"><h3>${r.no}번 시내버스</h3><span class="chip">시내버스 · 성연</span></div>
       ${favBtn('cbus:' + r.no)}
     </div>
-    ${r.via ? `<p class="desc">${r.via} 경유</p>` : ''}
+    ${desc ? `<p class="desc">${desc}</p>` : ''}
     <div class="acts">${mapBtn(r.no)}</div>
   </article>`;
 }
