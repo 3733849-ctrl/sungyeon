@@ -2208,6 +2208,8 @@ function favBtn(id, small, asSpan){
   return `<${tag} class="fav${small ? ' sp' : ''}"${attrs} data-fav="${safe}" aria-pressed="${on}"
     aria-label="${on ? '즐겨찾기 해제' : '즐겨찾기 추가'}: ${safe}">${on ? '★' : '☆'}</${tag}>`;
 }
+function favBusCount(){ let n = 0; favs.forEach(x => { if (String(x).indexOf('bus:') === 0) n++; }); return n; }
+function favPlaceCount(){ let n = 0; favs.forEach(x => { if (String(x).indexOf('bus:') !== 0) n++; }); return n; }
 function updateFavButtons(){
   document.querySelectorAll('[data-fav]').forEach(b => {
     const on = isFav(b.dataset.fav);
@@ -2354,12 +2356,12 @@ function addFavChips(){
     + '<span class="lbl">' + label + '</span><span class="n">' + n + '</span></button>';
   if (state.tier === 'bus'){
     if (!row.querySelector('[data-sub="favbus"]'))
-      row.insertAdjacentHTML('beforeend', mk('favbus', '⭐ 즐겨찾는 노선', favs.size, state.sub === 'favbus'));
+      row.insertAdjacentHTML('beforeend', mk('favbus', '⭐ 즐겨찾는 노선', favBusCount(), state.sub === 'favbus'));
     return;
   }
   if (FAV_TIERS.indexOf(state.tier) < 0) return;
   if (!row.querySelector('[data-sub="fav"]'))
-    row.insertAdjacentHTML('afterbegin', mk('fav', '⭐ 즐겨찾기', favs.size, state.sub === 'fav'));
+    row.insertAdjacentHTML('afterbegin', mk('fav', '⭐ 즐겨찾기', favPlaceCount(), state.sub === 'fav'));
   if (state.tier === 'clinic'){
     const oc = openCount();
     if (oc > 0 && !row.querySelector('[data-sub="opennow"]'))
