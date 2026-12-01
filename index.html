@@ -922,18 +922,6 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
 
 .acts .btn.dd{color:#2f5f9e;border-color:#ccdaee;background:#f7faff}
 
-/* ⭐ 즐겨찾기 탭 · 시내버스 노선 담기 */
-.frwrap{margin:0 0 14px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:var(--sh1);padding:0 12px 11px}
-.frwrap>summary{display:flex;align-items:center;gap:7px;padding:11px 0 9px;font-size:13px;font-weight:750;color:var(--green-d);letter-spacing:-.02em;cursor:pointer;list-style:none}
-.frwrap>summary::-webkit-details-marker{display:none}
-.frwrap>summary b{font-size:13px;line-height:1}
-.frwrap>summary i{font-style:normal;margin-left:auto;max-width:64%;font-size:11.4px;font-weight:600;color:var(--muted);line-height:1.4;text-align:right}
-.frchips{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}
-.frchip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:#fcfcfa;padding:2px 8px 2px 1px}
-.frchip .fav.sp{width:24px;height:24px;margin:0;border:0;background:none;font-size:12.5px}
-.frchip .fav.sp[aria-pressed="true"]{background:var(--gold-s);border-radius:7px}
-.frchip b{font-size:12.4px;font-weight:750;color:var(--ink2);font-variant-numeric:tabular-nums}
-@media(max-width:560px){.frwrap>summary i{display:none}}
 .card .acts .rbtn{flex:1 1 auto;padding:9px 12px;border-radius:10px;background:var(--green-s);border-color:var(--green-l);color:var(--green-d);font-size:12.4px;font-weight:750}
 </style>
 </head>
@@ -1912,26 +1900,21 @@ function rtCard(d, res){
   const isLive = !!(res.live && res.live.length);
   let badge = '<span class="rt-badge wait">확인 중</span>';
   let body;
-  let foot = rtEsc(d.stop) + ' 기준';
   if (res.loading){
     body = '<p class="rtempty">도착 정보를 확인하는 중…</p>';
   } else if (isLive){
     badge = '<span class="rt-badge live"><i class="rt-dot" aria-hidden="true"></i>실시간 도착</span>';
     body = '<ol class="rtlist">' + res.live.map(rtLiveRow).join('') + '</ol>';
-    foot = rtEsc(d.stop) + ' · 실시간 도착 정보';
   } else {
     badge = '<span class="rt-badge tt"><i class="rt-dot" aria-hidden="true"></i>실시간 대기 · 시간표 기준</span>';
     const tt = res.tt || [];
     body = tt.length
       ? '<ol class="rtlist">' + tt.map(rtTTrow).join('') + '</ol>'
       : '<p class="rtempty">지금은 도착 예정 버스가 없습니다 · 막차 이후입니다</p>';
-    foot = (res.err ? '실시간 연결 실패 · ' : '지금은 실시간 정보가 없어 · ')
-      + '공식 시간표(' + rtEsc(d.dep) + ' 기준)';
   }
   return '<article class="rtdir rt-' + d.key + (isLive ? ' is-live' : '') + '" data-node="' + d.node + '">'
     + '<header><span class="rtd-b">' + rtEsc(d.label) + '</span><b>' + rtEsc(d.path) + '</b>' + badge + '</header>'
     + body
-    + '<p class="rtfoot">' + foot + '</p>'
     + '</article>';
 }
 
@@ -1944,7 +1927,6 @@ function rtopShell(){
     + '<div class="rtop-h"><h2 id="rtopT"><span aria-hidden="true">⏱️</span>지금 가장 빠른 버스<span class="rtop-top">TOP 3</span></h2>'
     + '<div class="rtop-tools"><button class="rtop-rf" type="button" id="rtopRf">↻ 새로고침</button></div></div>'
     + '<div class="rtop-grid" id="rtopGrid">' + RTOP.dirs.map(d => rtCard(d, { loading:true })).join('') + '</div>'
-    + '<p class="rtop-note"><b>● 실시간</b> 표시는 지금 버스정보시스템(TAGO) 도착정보를 30초마다 다시 받아오는 중이라는 뜻입니다. 도착 정보가 들어오면 <b>● 실시간 도착</b>, 첫차 전·막차 후나 BIS 미수신처럼 정보가 없으면 <b>실시간 대기 · 시간표 기준</b>으로 공식 시간표에서 가까운 편을 계산해 보여 줍니다.</p>'
     + '</section>';
 }
 function rtPaint(results){
@@ -2035,7 +2017,7 @@ function renderBus(){
 function renderCity(){
   const C = BUS_CITY;
   el.count.innerHTML = `<b>${busCount('city')}</b>개의 출발 시각을 노선별로 접어 두었습니다`;
-  el.list.innerHTML = rtopShell() + cityFavStrip() + `
+  el.list.innerHTML = rtopShell() + `
   <p class="bupd"><span class="bchip">최종 업데이트 2026. 12. 2.</span> 시내버스 2026. 3. 1. 시행 · 서산교통 공지 · 노선을 누르면 시간표, <b>노선도</b>는 정류장 지도, <b>실시간 위치</b>는 카카오맵에서 지금 버스가 어디 있는지 열립니다</p>
   <div class="xtables">
     ${cityTable(C.fromSeongyeon, '가는 편', 'go', '성연(힐스테이트·이안) → 서산터미널', C.fromSeongyeon.length)}
@@ -2689,18 +2671,6 @@ function syncBusFavMarks(){
     b.classList.toggle('fv', isFav('cbus:' + b.dataset.route));
   });
 }
-/* 노선표 위 즐겨찾기 줄도 바로 맞춘다 */
-function syncFavStrip(){
-  const old = document.querySelector('#list details.frwrap');
-  if (!old) return;
-  const wasOpen = old.open;
-  const tmp = document.createElement('div');
-  tmp.innerHTML = cityFavStrip();
-  const fresh = tmp.firstElementChild;
-  if (!fresh) return;
-  old.replaceWith(fresh);
-  if (wasOpen) fresh.open = true;
-}
 
 /* ── 지금 문 연 곳: 한국시간 기준, 검증된 운영시간(hx)만 계산 ── */
 function kstNow(){
@@ -2824,14 +2794,6 @@ function cityRouteCard(r){
     <div class="acts">${mapBtn(r.no)}</div>
   </article>`;
 }
-function cityFavStrip(){
-  const list = cityRouteList();
-  if (!list.length) return '';
-  return `<details class="frwrap">
-    <summary><b aria-hidden="true">⭐</b>시내버스 노선 즐겨찾기<i>노선 번호 옆 ☆를 누르면 ‘⭐ 즐겨찾기’ 탭에 모여 다음에 바로 볼 수 있습니다</i></summary>
-    <div class="frchips">${list.map(r => `<span class="frchip">${favBtn('cbus:' + r.no, true, false)}<b>${r.no}</b></span>`).join('')}</div>
-  </details>`;
-}
 
 /* ── ⭐ 즐겨찾기: 모든 분류의 별표 항목을 한 화면에 ─────────────── */
 function favTotal(){ return favs.size; }
@@ -2942,7 +2904,6 @@ render = function(){ _render0(); decorateCards(); };
     toggleFav(b.dataset.fav);
     updateFavButtons();
     syncBusFavMarks();
-    syncFavStrip();
     renderTabs();
     renderSubs();
     if (state.tier === 'fav' || state.sub === 'fav' || state.sub === 'favbus') render();
