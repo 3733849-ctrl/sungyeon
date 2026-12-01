@@ -76,9 +76,13 @@ function ago(ts) {
 const qRank = (q) => QUOTA_RANK[q] || 2;
 const qLabel = (q) => QUOTA_LABEL[q] || "중";
 const statusOf = (a) => (a.status === "busy" ? "busy" : a.status === "offline" ? "offline" : "idle");
+const num = (v) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : 0; };
+const remScheduled = (a) => num(a.remaining_scheduled);          // 새벽 4시 전까지 남은 정기/예약 작업
+const personalToday = (a) => num(a.personal_today);              // 오늘 개인 채팅 처리 건수
+const totalToday = (a) => num(a.tasks_today) + personalToday(a); // 오늘 총 처리 건수
 function estRemain(a) {
   const base = QUOTA_BASE[a.quota_hint] ?? QUOTA_BASE.medium;
-  return Math.max(5, Math.min(100, Math.round(base - (a.tasks_today || 0) * 9)));
+  return Math.max(5, Math.min(100, Math.round(base - totalToday(a) * 9)));
 }
 function agentList() {
   return Object.entries(agents).filter(([, a]) => a && typeof a === "object");
@@ -88,27 +92,31 @@ function agentName(id) {
 }
 
 /* ───────── 자동 배정 (스마트 큐) ─────────
-   1순위 한도 여유(high>medium>low, 동률이면 tasks_today 적은 순)
-   2순위 idle 우선(전원 busy여도 배정)
-   3순위 last_assigned_at 오래된 순 (순차 배정)                      */
+   1순위 한도 여유(high > medium > low)
+   2순위 남은 정기 작업 적은 순 (새벽 4시 전까지 남은 예약 작업)
+   3순위 오늘 총 처리 건수 적은 순 (비서실 tasks_today + 개인 personal_today)
+   4순위 idle(대기중) 우선 (전원 busy여도 배정)
+   5순위 last_assigned_at 오래된 순 (순차 배정)                          */
+function cmpAgents([, x], [, y]) {
+  const q = qRank(y.quota_hint) - qRank(x.quota_hint);                 // 1) 한도 여유
+  if (q) return q;
+  const r = remScheduled(x) - remScheduled(y);                        // 2) 남은 정기 적은 순
+  if (r) return r;
+  const t = totalToday(x) - totalToday(y);                            // 3) 오늘 총 건수 적은 순
+  if (t) return t;
+  const idle = (statusOf(x) === "idle" ? 0 : 1) - (statusOf(y) === "idle" ? 0 : 1); // 4) 먼저 노는 피클
+  if (idle) return idle;
+  return (x.last_assigned_at || 0) - (y.last_assigned_at || 0);        // 5) 순차(오래된 순)
+}
+function reasonFor(a) {
+  return `한도 여유 ${qLabel(a.quota_hint)} · 남은 정기 ${remScheduled(a)}건 · 오늘 총 ${totalToday(a)}건 · ${STATUS_LABEL[statusOf(a)]}`;
+}
 function pickAgent() {
   const pool = agentList().filter(([, a]) => statusOf(a) !== "offline");
   if (!pool.length) return null;
-  pool.sort(([, x], [, y]) => {
-    const q = qRank(y.quota_hint) - qRank(x.quota_hint);          // 1) 한도 여유
-    if (q) return q;
-    const t = (x.tasks_today || 0) - (y.tasks_today || 0);        // 1-1) 오늘 건수 적은 순
-    if (t) return t;
-    const idle = (statusOf(x) === "idle" ? 0 : 1) - (statusOf(y) === "idle" ? 0 : 1); // 2) 먼저 노는 피클
-    if (idle) return idle;
-    return (x.last_assigned_at || 0) - (y.last_assigned_at || 0);  // 3) 순차(오래된 순)
-  });
+  pool.sort(cmpAgents);
   const [id, a] = pool[0];
-  return {
-    id,
-    agent: a,
-    reason: `한도 여유 ${qLabel(a.quota_hint)} · 오늘 ${a.tasks_today || 0}건 · ${STATUS_LABEL[statusOf(a)]}`
-  };
+  return { id, agent: a, reason: reasonFor(a) };
 }
 
 /* ───────── 시드: 나무 ───────── */
@@ -118,6 +126,8 @@ const SEED_AGENT = () => ({
   color: "#FF7A00",
   status: "idle",
   tasks_today: 0,
+  personal_today: 0,
+  remaining_scheduled: 0,
   tasks_date: serviceDayKey(),
   quota_hint: "high",
   last_assigned_at: 0,
@@ -166,6 +176,7 @@ function resetDailyCounters() {
   for (const [id, a] of agentList()) {
     if (a.tasks_date !== today) {
       patch[`agents/${id}/tasks_today`] = 0;
+      patch[`agents/${id}/personal_today`] = 0;
       patch[`agents/${id}/tasks_date`] = today;
       dirty = true;
     }
@@ -268,10 +279,7 @@ function focusCard(id) {
 function renderAgentCards() {
   const box = $("#agentCards");
   box.textContent = "";
-  const list = agentList().sort(([, a], [, b]) => {
-    const q = qRank(b.quota_hint) - qRank(a.quota_hint);
-    return q || (a.last_assigned_at || 0) - (b.last_assigned_at || 0);
-  });
+  const list = agentList().sort(cmpAgents);
   if (!list.length) {
     box.appendChild(el("div", "empty", loaded ? "등록된 피클이 없습니다." : "피클 불러오는 중…"));
     return;
@@ -294,8 +302,15 @@ function renderAgentCards() {
     top.appendChild(mid);
 
     const cnt = el("div", "ag-count");
-    cnt.appendChild(el("b", null, a.tasks_today || 0));
-    cnt.appendChild(document.createTextNode("오늘"));
+    cnt.appendChild(el("b", null, totalToday(a)));
+    cnt.appendChild(document.createTextNode("오늘 총"));
+    const load = el("div", "load");
+    const rem = remScheduled(a);
+    load.appendChild(el("span", "rem" + (rem > 0 ? " hot" : ""), `남은 정기 ${rem}건`));
+    load.appendChild(el("span", "sep", "·"));
+    load.appendChild(el("span", "per", `개인 ${personalToday(a)}건`));
+    cnt.appendChild(load);
+    cnt.title = `오늘 총 ${totalToday(a)}건 = 비서실 ${num(a.tasks_today)}건 + 개인 ${personalToday(a)}건 / 남은 정기 ${rem}건`;
     top.appendChild(cnt);
     card.appendChild(top);
 
@@ -492,8 +507,7 @@ async function send(textArg, forceAuto) {
     const pick = pickAgent();
     if (pick) { targetId = pick.id; reason = pick.reason; }
   } else {
-    const a = agents[targetId];
-    reason = `한도 여유 ${qLabel(a.quota_hint)} · 오늘 ${a.tasks_today || 0}건 · ${STATUS_LABEL[statusOf(a)]}`;
+    reason = reasonFor(agents[targetId]);
   }
 
   const msgText = text || "⚡ 자동 배정 요청";

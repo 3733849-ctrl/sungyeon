@@ -6,7 +6,7 @@
 <title>🏢 피클 합동 비서실</title>
 <meta name="theme-color" content="#0e1116" />
 <meta name="description" content="덕환님 전용 피클 합동 비서실 — 오피스 맵 + 실시간 지시창" />
-<link rel="stylesheet" href="./styles.css" />
+<link rel="stylesheet" href="./styles.css?v=2026-12-01d" />
 </head>
 <body>
 <div class="app">
@@ -53,7 +53,7 @@
         <span class="hint">한도·상태·방은 탭해서 변경</span>
       </div>
       <div id="agentCards" class="agent-cards"></div>
-      <p class="foot">새 피클은 DB <code>/agents</code>에 추가되면 자동으로 표시됩니다. <b>오늘 건수는 매일 새벽 4시에 리셋</b>.</p>
+      <p class="foot">새 피클은 DB <code>/agents</code>에 추가되면 자동으로 표시됩니다. <b>오늘 건수는 매일 새벽 4시에 리셋</b>. 남은 정기 = 새벽 4시 전까지 남은 예약 작업, 개인 = 오늘 개인 채팅에서 처리한 건수.</p>
     </section>
 
     <section class="card">
@@ -69,11 +69,13 @@
         <h2>자동 배정 규칙</h2>
       </div>
       <ol class="rule-list">
-        <li><b>1순위</b> 한도 여유가 많은 피클 (상 › 중 › 하, 같으면 오늘 건수 적은 순)</li>
-        <li><b>2순위</b> 지금 하는 일이 없는 피클 (전원 작업중이면 한도 많은 쪽에 배정)</li>
-        <li><b>3순위</b> 마지막 배정이 가장 오래된 피클 (순차 배정)</li>
+        <li><b>1순위</b> 한도 여유가 많은 피클 (상 › 중 › 하)</li>
+        <li><b>2순위</b> 남은 정기 작업이 적은 피클 (새벽 4시 전까지 남은 예약 작업)</li>
+        <li><b>3순위</b> 오늘 총 처리 건수가 적은 피클 (비서실 + 개인)</li>
+        <li><b>4순위</b> 지금 하는 일이 없는 피클 (전원 작업중이면 그대로 배정)</li>
+        <li><b>5순위</b> 마지막 배정이 가장 오래된 피클 (순차 배정)</li>
       </ol>
-      <p class="foot">앱의 실제 잔여 %는 밖에서 읽을 수 없어서, <b>오늘 처리 건수 + 직접 설정한 한도 여유</b>로 근사합니다.</p>
+      <p class="foot">앱의 실제 잔여 %는 밖에서 읽을 수 없어서 <b>한도 여유 · 남은 정기 · 오늘 총 건수</b>로 근사합니다. 각 피클은 작업 뒤 <code>heartbeat-agent</code>로 자기 여유도를 갱신합니다.</p>
     </section>
   </div>
 
@@ -97,6 +99,6 @@
   </aside>
 
 </div>
-<script type="module" src="./app.js?v=2026-12-01c"></script>
+<script type="module" src="./app.js?v=2026-12-01d"></script>
 </body>
 </html>
