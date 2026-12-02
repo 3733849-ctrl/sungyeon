@@ -974,30 +974,45 @@ body.rm_lock .totop-fab{opacity:0;visibility:hidden}
 
 .card .acts .rbtn{flex:1 1 auto;padding:9px 12px;border-radius:10px;background:var(--green-s);border-color:var(--green-l);color:var(--green-d);font-size:12.4px;font-weight:750}
 
-/* ── 리틀리 실시간 특가 띠 (2026-12-02 사용자 문구) ── */
-.hero-deal{max-width:470px}
-.hero-deal .db-in{justify-content:center;padding:11px 14px;gap:0}
-.hero-deal .db-txt{display:block;flex:1 1 auto;text-align:center;min-width:0}
-.hero-deal .db-txt b{display:block;white-space:normal;word-break:keep-all;font-size:14.2px;line-height:1.45;letter-spacing:-.03em;font-weight:800;text-shadow:0 1px 6px rgba(90,20,8,.3)}
-.hero-deal .db-fire{font-size:.95em;margin-right:1px}
-.db-br{display:none}
-.hero-deal .db-cta{display:inline-flex;margin-left:1px;vertical-align:-1px;font-size:12px;padding:3px 10px;
-  box-shadow:0 2px 8px rgba(90,20,8,.22)}
-.hero-deal .db-cta svg{width:12px;height:12px}
-@media(max-width:620px){
-  .db-br{display:inline}
-  .hero-deal .db-txt b{font-size:13.8px;line-height:1.5}
-  .hero-deal .db-cta{font-size:11.6px;padding:3px 9px}
-}
-.dealdock .dl-in{justify-content:center;text-align:center;padding:8px 12px}
+/* ── 리틀리 실시간 특가 띠 — 첫 화면부터 스크롤 후까지 같은 콤팩트 띠 1개 (2026-12-02 사용자 지시) ── */
+.dealdock{position:sticky;top:0;left:auto;right:auto;z-index:60;display:block;text-decoration:none;color:#fff;
+  background:linear-gradient(96deg,#b02a19 0%,#d8451f 44%,#ef7c15 100%);
+  box-shadow:0 3px 12px rgba(70,16,4,.26);transform:none;transition:none;will-change:auto}
+.dealdock .dl-in{max-width:var(--maxw);margin:0 auto;padding:6px 12px;display:flex;align-items:center;justify-content:center;
+  gap:8px;min-height:48px}
 .dealdock b{max-width:none;white-space:normal;word-break:keep-all;overflow:visible;text-overflow:clip;
-  font-size:12px;line-height:1.3;letter-spacing:-.03em;text-align:center}
-.dealdock .db-cta{margin-left:0;vertical-align:-1px;font-size:10.8px;padding:2px 8px;box-shadow:0 1px 5px rgba(90,20,8,.2)}
+  font-size:12px;line-height:1.32;letter-spacing:-.03em;font-weight:800;text-align:center;
+  text-shadow:0 1px 6px rgba(90,20,8,.3)}
+.dealdock .db-cta{display:inline-flex;align-items:center;gap:3px;margin-left:2px;vertical-align:-1px;
+  font-size:10.8px;font-weight:800;padding:2px 8px;border-radius:999px;background:#fff;color:#b02a19;
+  white-space:nowrap;box-shadow:0 1px 5px rgba(90,20,8,.2);animation:none}
 .dealdock .db-cta svg{width:10px;height:10px}
-@media(max-width:400px){.dealdock b{font-size:11.4px}.dealdock .db-cta{font-size:10.2px;padding:2px 7px}}
+.dealdock:focus-visible{outline:3px solid #ffe08a;outline-offset:-3px}
+.db-br{display:inline}
+@media(min-width:621px){
+  .db-br{display:none}
+  .dealdock .dl-in{padding:6px 14px;min-height:36px}
+  .dealdock b{font-size:13.2px;line-height:1.2}
+  .dealdock .db-cta{font-size:11.4px;padding:3px 9px}
+}
+@media(max-width:400px){
+  .dealdock b{font-size:11.4px}
+  .dealdock .db-cta{font-size:10.2px;padding:2px 7px}
+}
+/* 띠가 늘 최상단에 있으므로 툴바는 띠 높이만큼 아래에 붙는다 (JS 없이도 맞는 기본값) */
+:root{--dock-h:48px}
+@media(min-width:621px){:root{--dock-h:36px}}
+.toolbar{top:var(--dock-h,48px)}
+#top{scroll-margin-top:var(--dock-h,48px)}
 </style>
 </head>
 <body>
+
+<a class="dealdock" data-littly-topbar="1" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener noreferrer" aria-label="30분마다 가격 체크! 실시간 초특가 모음 보러가기 (새 탭)">
+  <span class="dl-in">
+    <b><span aria-hidden="true">🔥</span> 30분마다 가격 체크!<br class="db-br"> 실시간 초특가 모음 <span class="db-cta">보러가기 <span aria-hidden="true">→</span></span></b>
+  </span>
+</a>
 
 <header class="hero" id="top">
   <div class="hero-visual">
@@ -1010,11 +1025,6 @@ body.rm_lock .totop-fab{opacity:0;visibility:hidden}
         <h1><span class="mark">성연면 생활정보</span></h1>
         <button class="install hero-install" id="installBtn" type="button" aria-label="홈 화면에 추가"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx">홈 화면 추가</span><span class="hi-st" aria-hidden="true">설치</span></button>
       </div>
-            <a class="hero-deal" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener noreferrer" aria-label="30분마다 가격 체크! 실시간 초특가 모음 보러가기 (새 탭)">
-        <span class="db-in">
-          <span class="db-txt"><b><span class="db-fire" aria-hidden="true">🔥</span> 30분마다 가격 체크!<br class="db-br"> 실시간 초특가 모음 <span class="db-cta">보러가기 <span class="db-ar" aria-hidden="true">→</span></span></b></span>
-        </span>
-      </a>
       <div class="hero-cta">
         <a class="go" href="https://seosan-info.github.io/seosancity/" target="_blank" rel="noopener" aria-label="서산 시내권 생활정보로 이동 (새 탭)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2s6.6-5.9 6.6-10.6a6.6 6.6 0 1 0-13.2 0C5.4 15.3 12 21.2 12 21.2Z"/><circle cx="12" cy="10.2" r="2.4"/></svg>
@@ -1028,12 +1038,6 @@ body.rm_lock .totop-fab{opacity:0;visibility:hidden}
     </div>
   </div>
 </header>
-
-<a class="dealdock" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-  <span class="dl-in">
-    <b><span aria-hidden="true">🔥</span> 30분마다 가격 체크!<br class="db-br"> 실시간 초특가 모음 <span class="db-cta">보러가기 <span aria-hidden="true">→</span></span></b>
-  </span>
-</a>
 
 <div class="toolbar">
   <div class="wrap">
@@ -3453,24 +3457,16 @@ try{ statView(); }catch(e){}
   openRoute(m[1], { noHash:true });
 })();
 
-/* 스크롤하면 리틀리 띠를 화면 최상단에 고정 (히어로 배너가 화면 위로 완전히 사라질 때) */
+/* 리틀리 띠 높이를 재서 툴바가 띠 아래에 붙게 한다 (2026-12-02 콤팩트 통일 띠) */
 (function(){
-  var heroDeal = document.querySelector('.hero-deal'), dock = document.querySelector('.dealdock');
-  if(!heroDeal || !dock) return;
-  var root = document.documentElement;
+  var dock = document.querySelector('.dealdock'), root = document.documentElement;
+  if(!dock) return;
   function measure(){ root.style.setProperty('--dock-h', dock.offsetHeight + 'px'); }
-  function toggle(on){ dock.classList.toggle('on', on); root.classList.toggle('docked', on); if(on) measure(); }
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){
-      var e = entries[0];
-      toggle(!e.isIntersecting && e.boundingClientRect.bottom <= 0);
-    }, {threshold:0}).observe(heroDeal);
-  } else {
-    var onScroll = function(){ var r = heroDeal.getBoundingClientRect(); toggle(r.bottom <= 0); };
-    window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  }
-  window.addEventListener('resize', measure);
   measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('orientationchange', measure);
+  if('ResizeObserver' in window) new ResizeObserver(measure).observe(dock);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure).catch(function(){});
 })();
 </script>
 <div class="imodal" id="imodal" role="dialog" aria-modal="true" aria-labelledby="imtitle" hidden>
