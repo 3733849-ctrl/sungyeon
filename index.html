@@ -2184,8 +2184,8 @@ function rtPaint(results){
     const live = anyGps || anyBis;
     bar.classList.toggle('is-wait', !live);
     txt.textContent = live
-      ? (anyGps ? '실시간 GPS 운행 중' : '도착정보 연동 중')
-      : (anyErr ? '연결 지연 · 시간표 기준' : '실시간 대기 중 · 현재 접근 차량 없음 (시간표 기준)');
+      ? (anyGps ? 'GPS 운행 중' : '도착정보 연동 중')
+      : (anyErr ? '연결 지연 · 시간표 기준' : '대기 중 · 현재 접근 차량 없음 (시간표 기준)');
   }
   const now = rtClock();
   const at = document.getElementById('rtopAt');
