@@ -2,9 +2,10 @@
 <title>capture</title>
 <style>html,body{margin:0;background:#f5f6f2}iframe{width:390px;height:845px;border:0;display:block;overflow:hidden}</style>
 </head><body>
-<iframe id="f" src="./index.html"></iframe>
+<iframe id="f"></iframe>
 <script>
 var f = document.getElementById('f');
+document.getElementById('f').src = './index.html?t=' + Date.now();
 function place(d, w){
   var bar = d.getElementById('rtopLiveBar');
   if (!bar) return;
