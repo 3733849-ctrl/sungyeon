@@ -5,16 +5,22 @@
 <iframe id="f" src="./index.html"></iframe>
 <script>
 var f = document.getElementById('f');
+function place(d, w){
+  var bar = d.getElementById('rtopLiveBar');
+  if (!bar) return;
+  var tb = d.querySelector('.toolbar');
+  var target = (tb ? tb.getBoundingClientRect().bottom : 120) + 6;
+  var r = bar.getBoundingClientRect();
+  if (Math.abs(r.top - target) > 1) w.scrollBy(0, r.top - target);
+}
 function go(){
   var d, w;
   try { d = f.contentDocument; w = f.contentWindow; } catch(e){ return; }
   if (!d || !d.querySelector('[role="tab"]')) { setTimeout(go, 200); return; }
   var tabs = d.querySelectorAll('[role="tab"]');
   for (var i = 0; i < tabs.length; i++){ if (/버스/.test(tabs[i].textContent)) tabs[i].click(); }
-  setTimeout(function(){
-    var r = d.getElementById('rtop');
-    if (r) w.scrollTo(0, r.getBoundingClientRect().top + w.pageYOffset - 8);
-  }, 3000);
+  var n = 0;
+  var iv = setInterval(function(){ place(d, w); if (++n > 12) clearInterval(iv); }, 700);
 }
 f.addEventListener('load', function(){ setTimeout(go, 400); });
 </script>
