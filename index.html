@@ -2610,9 +2610,9 @@ function rmDynRoute(no){
               .map((s, k) => [k + 1, String(s.nodenm || ''), s.nodeno ? String(s.nodeno) : '', +s.gpslati, +s.gpslong])
               .filter(s => isFinite(s[3]) && isFinite(s[4]));
             return { id: rt.routeid, shape: 'oneway', from: rt.startnodenm || (st[0] ? st[0][1] : ''), to: rt.endnodenm || (st.length ? st[st.length - 1][1] : ''), note: 'TAGO 실시간 조회', stops: st };
-          })
+          }).catch(() => null)
       )).then(cs => {
-        const list = cs.filter(c => c.stops.length > 1);
+        const list = cs.filter(c => c && c.stops.length > 1);
         if (!list.length) throw new Error('no stops');
         BUSGEO.routes[num] = { type: (rts[0].routetp || '시내버스') + ' · TAGO', kakao: kakaoBusUrl(num), courses: list, dyn: true };
         return BUSGEO.routes[num];
