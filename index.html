@@ -1367,8 +1367,63 @@ const state = { tier:'clinic', sub:'all', nt:'all', evm:'all', evt:'all', q:'', 
 
 /* ── 비공개 방문 통계 (화면에는 아무것도 표시하지 않음) ──────────────
    Firebase RTDB(site_stats/sungyeon)에 누적 조회수·날짜별 조회수·탭 클릭 수만 남긴다.
-   실패해도 화면·콘솔에 아무 영향이 없도록 전부 try/catch + keepalive 로 보낸다. */
+   실패해도 화면·콘솔에 아무 영향이 없도록 전부 try/catch + keepalive 로 보낸다.
+   집계 제외: 자동 검증 브라우저(navigator.webdriver) · 로컬 파일(file:) ·
+   우리 테스트용 ?notrack=1 · 한 번 ?me=1 로 설정한 내 기기(localStorage) */
 const STAT_URL = 'https://pickle-office-hwan-default-rtdb.asia-southeast1.firebasedatabase.app/site_stats/sungyeon.json';
+const STAT_ME_KEY = 'stat_ignore_me';
+const STAT_NT_KEY = 'stat_notrack';
+function statQuery(){
+  try{ return new URLSearchParams(String(location.search || '').replace(/^\?/, '')); }catch(e){ return null; }
+}
+function statToast(msg){
+  try{
+    if (!document.body) return;
+    let n = document.getElementById('stat-toast');
+    if (!n){
+      n = document.createElement('div');
+      n.id = 'stat-toast';
+      n.setAttribute('role', 'status');
+      n.style.cssText = 'position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;max-width:calc(100vw - 36px);padding:10px 16px;border-radius:999px;background:rgba(17,24,39,.94);color:#fff;font-size:13px;font-weight:700;line-height:1.4;letter-spacing:-.02em;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.24);opacity:0;transition:opacity .25s ease;pointer-events:none;word-break:keep-all';
+      document.body.appendChild(n);
+    }
+    n.textContent = msg;
+    n.style.opacity = '1';
+    clearTimeout(statToast._t);
+    statToast._t = setTimeout(function(){ n.style.opacity = '0'; }, 2400);
+  }catch(e){}
+}
+function statMeSetup(){
+  try{
+    const q = statQuery();
+    if (!q || !q.has('me')) return;
+    const v = q.get('me');
+    if (v === '1'){
+      try{ localStorage.setItem(STAT_ME_KEY, '1'); }catch(e){}
+      statToast('내 기기 조회수 제외 설정됨');
+    } else if (v === '0'){
+      try{ localStorage.removeItem(STAT_ME_KEY); }catch(e){}
+      statToast('내 기기 조회수 제외 해제됨');
+    }
+    q.delete('me');
+    const qs = q.toString();
+    try{ history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (location.hash || '')); }catch(e){}
+  }catch(e){}
+}
+function statOff(){
+  try{
+    if (navigator.webdriver === true) return true;      /* 자동 검증 브라우저 */
+    if (location.protocol === 'file:') return true;      /* 로컬 HTML 확인 */
+    const q = statQuery();
+    if (q && q.get('notrack') === '1'){
+      try{ sessionStorage.setItem(STAT_NT_KEY, '1'); }catch(e){}
+      return true;
+    }
+    try{ if (sessionStorage.getItem(STAT_NT_KEY) === '1') return true; }catch(e){}
+    try{ if (localStorage.getItem(STAT_ME_KEY) === '1') return true; }catch(e){}
+  }catch(e){}
+  return false;
+}
 function statSend(payload){
   try{
     fetch(STAT_URL, {
@@ -1388,6 +1443,7 @@ function statDay(){
 }
 function statView(){
   try{
+    if (statOff()) return;
     const o = {};
     o['total/views'] = {'.sv':{increment:1}};
     o['daily/' + statDay() + '/views'] = {'.sv':{increment:1}};
@@ -1396,6 +1452,7 @@ function statView(){
 }
 function statTab(tab){
   try{
+    if (statOff()) return;
     const key = String(tab || '').replace(/[^a-z0-9_]/gi, '');
     if (!key) return;
     const o = {};
@@ -1403,6 +1460,7 @@ function statTab(tab){
     statSend(o);
   }catch(e){}
 }
+
 const el = {
   q: document.getElementById('q'),
   clear: document.getElementById('clear'),
@@ -3441,6 +3499,7 @@ render = function(){ _render0(); decorateCards(); };
 updateFavButtons();
 
 renderAll();
+try{ statMeSetup(); }catch(e){}
 try{ statView(); }catch(e){}
 
 /* 공유용 주소(#bus-380)로 들어오면 그 노선 지도를 바로 연다 */
