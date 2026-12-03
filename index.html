@@ -943,6 +943,17 @@ body.rm_lock .totop-fab{opacity:0;visibility:hidden}
 .im-tabs button[aria-selected="true"]{background:var(--green-s);border-color:var(--green-l);color:var(--green-d)}
 .im-close{width:100%;margin-top:4px;padding:10px;border:0;border-radius:11px;background:var(--green);color:#fff;
   font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.im-cta{display:block;width:100%;margin:0 0 10px;padding:12px 14px;border:0;border-radius:12px;
+  background:var(--green);color:#fff;font:inherit;font-size:13.6px;font-weight:800;letter-spacing:-.02em;
+  text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 5px 14px rgba(31,107,82,.26)}
+.im-cta[hidden]{display:none}
+.im-cta:active{transform:translateY(1px)}
+.im-cta.ghost{background:#fff;color:var(--green-d);border:1.5px solid var(--green-l);box-shadow:none;font-weight:750}
+.im-cta.ghost.done{background:var(--green-s);border-color:var(--green-l);color:var(--green-d)}
+.im-url{margin:-2px 0 10px;padding:7px 9px;border:1px dashed var(--line);border-radius:9px;background:#fafbf9;
+  font-size:11.4px;color:var(--muted2);line-height:1.4;word-break:break-all;
+  -webkit-user-select:all;user-select:all;cursor:text}
+.im-url[hidden]{display:none}
 @media(max-width:400px){.im-card{padding:16px 14px 12px}}
 
 /* ── 서산터미널 출발 노선: 검색 · 필터 · 카드 ───────────────── */
@@ -3748,10 +3759,66 @@ function imRender(os){
   body.innerHTML = IM_STEPS[os].map((t, i) => '<div class="im-step"><b>' + (i + 1) + '</b><span>' + t + '</span></div>').join('');
   document.querySelectorAll('#imtabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.os === os)));
 }
+/* 안드로이드 인앱 브라우저(카카오톡·당근·네이버·인스타그램·페이스북 등)에서는
+   beforeinstallprompt 가 오지 않아 설치 팝업을 띄울 수 없다. → intent:// 로 크롬에 넘긴다. */
+const INAPP_RE = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Karrot|daangn|Line\/|Twitter|Snapchat|Pinterest|WhatsApp|Threads|musical_ly|everytime/i;
+function isIOS(){
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function isInAppAndroid(){
+  const ua = navigator.userAgent || '';
+  return /Android/i.test(ua) && (INAPP_RE.test(ua) || /;\s*wv\)/i.test(ua));
+}
+function hereUrl(){ return location.protocol + '//' + location.host + location.pathname + location.search; }
+function chromeIntent(){
+  return 'intent://' + location.host + location.pathname + location.search +
+    '#Intent;scheme=https;package=com.android.chrome;' +
+    'S.browser_fallback_url=' + encodeURIComponent(hereUrl()) + ';end';
+}
+function imCopyUrl(){
+  const btn = document.getElementById('imcopy');
+  const box = document.getElementById('imurl');
+  const url = hereUrl();
+  const ok = () => {
+    if (!btn) return;
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    btn.textContent = '복사됨 ✓'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = btn.dataset.label; btn.classList.remove('done'); }, 1800);
+  };
+  const legacy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, url.length); } catch(e){}
+      const done = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return done;
+    } catch(e){ return false; }
+  };
+  const failed = () => {
+    /* 인앱 브라우저가 클립보드를 막는 경우 — 주소를 그대로 보여 주고 길게 눌러 복사하게 한다. */
+    if (btn) btn.textContent = '주소를 길게 눌러 복사';
+    if (box){ box.hidden = false; box.textContent = url; }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+    navigator.clipboard.writeText(url).then(ok, () => { if (legacy()) ok(); else failed(); });
+  } else if (legacy()) ok();
+  else failed();
+}
 function imOpen(){
   const m = document.getElementById('imodal'); if (!m) return;
-  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  imRender(ios ? 'ios' : 'android');
+  const inapp = isInAppAndroid();
+  const ch = document.getElementById('imchrome'), cp = document.getElementById('imcopy'), box = document.getElementById('imurl');
+  const url = hereUrl();
+  if (ch){
+    if (inapp){ ch.href = chromeIntent(); ch.hidden = false; }
+    else { ch.hidden = true; ch.removeAttribute('href'); }
+  }
+  if (cp) cp.hidden = inapp;
+  if (box){ box.textContent = url; box.hidden = !inapp; }
+  imRender(isIOS() && !inapp ? 'ios' : 'android');
   m.hidden = false;
   const c = document.getElementById('imclose'); if (c) c.focus();
 }
@@ -3937,6 +4004,8 @@ render = function(){ _render0(); decorateCards(); };
   });
   const b = document.getElementById('installBtn');
   if (b) b.addEventListener('click', async function(){
+    /* 안드로이드 인앱 브라우저에서는 prompt() 가 동작하지 않으므로 크롬 안내 모달로 보낸다. */
+    if (isInAppAndroid()){ imOpen(); return; }
     if (deferredPrompt){
       deferredPrompt.prompt();
       try { await deferredPrompt.userChoice; } catch(err){}
@@ -3951,6 +4020,8 @@ render = function(){ _render0(); decorateCards(); };
     const c = document.getElementById('imclose'); if (c) c.addEventListener('click', imClose);
     const t = document.getElementById('imtabs');
     if (t) t.addEventListener('click', e => { const x = e.target.closest('button[data-os]'); if (x) imRender(x.dataset.os); });
+    const cp = document.getElementById('imcopy');
+    if (cp) cp.addEventListener('click', imCopyUrl);
   }
 })();
 updateFavButtons();
@@ -3989,6 +4060,9 @@ try{ statView(); }catch(e){}
   <div class="im-card">
     <h3 id="imtitle">홈 화면에 추가</h3>
     <p>주소를 다시 치지 않고 홈 화면 아이콘으로 한 번에 열 수 있어요. 앱처럼 전체 화면으로 열립니다.</p>
+    <a class="im-cta" id="imchrome" href="#" hidden>크롬으로 바로 열기</a>
+    <button class="im-cta ghost" id="imcopy" type="button" hidden>주소 복사</button>
+    <div class="im-url" id="imurl" hidden></div>
     <div class="im-tabs" id="imtabs" role="tablist" aria-label="기기 선택">
       <button type="button" role="tab" data-os="android" aria-selected="true">안드로이드</button>
       <button type="button" role="tab" data-os="ios" aria-selected="false">아이폰</button>
@@ -3997,5 +4071,9 @@ try{ statView(); }catch(e){}
     <button class="im-close" type="button" id="imclose">닫기</button>
   </div>
 </div>
+<script>
+/* 홈 화면에 추가(PWA) 설치 조건 — 서비스워커 등록. 캐시는 쓰지 않는다(sw.js 참고). */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
 </body>
 </html>
