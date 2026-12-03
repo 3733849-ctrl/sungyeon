@@ -935,8 +935,9 @@ body.rm_lock .totop-fab{opacity:0;visibility:hidden}
 .im-card p{margin:0 0 12px;font-size:12.4px;color:var(--muted);line-height:1.55}
 .im-step{display:flex;gap:9px;margin:0 0 10px;font-size:12.8px;line-height:1.5;color:var(--ink2)}
 .im-step span{flex:1 1 auto;min-width:0}
-.im-step b{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--green-s);color:var(--green-d);
+.im-step>b{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--green-s);color:var(--green-d);
   font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.im-step span b{font-weight:750;color:var(--ink)}
 .im-tabs{display:flex;gap:6px;margin:0 0 12px}
 .im-tabs button{flex:1 1 0;padding:7px 6px;border:1px solid var(--line);border-radius:9px;background:#fff;
   font:inherit;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer}
@@ -3779,7 +3780,9 @@ function imCopyUrl(){
   const btn = document.getElementById('imcopy');
   const box = document.getElementById('imurl');
   const url = hereUrl();
+  let done = false;
   const ok = () => {
+    if (done) return; done = true;
     if (!btn) return;
     if (!btn.dataset.label) btn.dataset.label = btn.textContent;
     btn.textContent = '복사됨 ✓'; btn.classList.add('done');
@@ -3792,20 +3795,27 @@ function imCopyUrl(){
       ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.focus(); ta.select();
       try { ta.setSelectionRange(0, url.length); } catch(e){}
-      const done = document.execCommand('copy');
+      const copied = document.execCommand('copy');
       document.body.removeChild(ta);
-      return done;
+      return copied;
     } catch(e){ return false; }
   };
   const failed = () => {
+    if (done) return;
+    if (legacy()){ ok(); return; }
     /* 인앱 브라우저가 클립보드를 막는 경우 — 주소를 그대로 보여 주고 길게 눌러 복사하게 한다. */
+    done = true;
     if (btn) btn.textContent = '주소를 길게 눌러 복사';
     if (box){ box.hidden = false; box.textContent = url; }
   };
+  /* 클립보드 API 가 답하지 않는 인앱 브라우저가 있어 1초 뒤에는 직접 복사로 넘어간다. */
+  const guard = setTimeout(failed, 1000);
   if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
-    navigator.clipboard.writeText(url).then(ok, () => { if (legacy()) ok(); else failed(); });
-  } else if (legacy()) ok();
-  else failed();
+    navigator.clipboard.writeText(url).then(() => { clearTimeout(guard); ok(); },
+      () => { clearTimeout(guard); failed(); });
+  } else {
+    clearTimeout(guard); failed();
+  }
 }
 function imOpen(){
   const m = document.getElementById('imodal'); if (!m) return;
