@@ -2329,8 +2329,9 @@ function rtSavePick(o){
 function rtStopsAll(){
   const hit = rtStore.get('sungyeon_stops_v1', 12 * 3600e3);
   if (hit) return Promise.resolve(hit);
-  const one = pg => rtTag('BusSttnInfoInqireService/getSttnNoList', { numOfRows:1000, pageNo:pg });
-  return Promise.all([one(1), one(2).catch(() => [])]).then(parts => {
+  const one = (pg, tryN) => rtTag('BusSttnInfoInqireService/getSttnNoList', { numOfRows:1000, pageNo:pg })
+    .catch(e => (tryN > 1 ? new Promise(r => setTimeout(r, 700)).then(() => one(pg, tryN - 1)) : Promise.reject(e)));
+  return Promise.all([one(1, 2), one(2, 2).catch(() => [])]).then(parts => {
     const v = parts[0].concat(parts[1]).map(s => ({
       id:String(s.nodeid || ''), nm:String(s.nodenm || '').trim(), no:String(s.nodeno || ''),
       lat:Number(s.gpslati), lng:Number(s.gpslong)
@@ -2691,7 +2692,12 @@ function rtopBind(){
           if (!first){ const t = document.getElementById('rtopLiveTxt'); if (t) t.textContent = '거점 정류장을 찾지 못했습니다'; return; }
           rtChoose(first, h);
         };
-        if (RTOP.all && RTOP.all.length) go(RTOP.all); else rtStopsAll().then(go).catch(() => {});
+        if (RTOP.all && RTOP.all.length) go(RTOP.all);
+        else {
+          const t0 = document.getElementById('rtopLiveTxt');
+          if (t0) t0.textContent = '‘' + h.t + '’ 정류장을 찾는 중…';
+          rtStopsAll().then(go).catch(() => { if (t0) t0.textContent = '정류장 목록을 불러오지 못했습니다 · 잠시 뒤 다시 눌러 주세요'; });
+        }
         return;
       }
     });
