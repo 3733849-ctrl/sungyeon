@@ -3817,8 +3817,21 @@ function imCopyUrl(){
     clearTimeout(guard); failed();
   }
 }
+/* #imodal 은 이 스크립트 뒤에 있으므로, 처음 열 때 한 번만 이벤트를 연결한다. */
+let imBound = false;
+function imBind(){
+  const m = document.getElementById('imodal');
+  if (!m || imBound) return;
+  imBound = true;
+  m.addEventListener('click', e => { if (e.target === m) imClose(); });
+  const c = document.getElementById('imclose'); if (c) c.addEventListener('click', imClose);
+  const t = document.getElementById('imtabs');
+  if (t) t.addEventListener('click', e => { const x = e.target.closest('button[data-os]'); if (x) imRender(x.dataset.os); });
+  const cp = document.getElementById('imcopy'); if (cp) cp.addEventListener('click', imCopyUrl);
+}
 function imOpen(){
   const m = document.getElementById('imodal'); if (!m) return;
+  imBind();
   const inapp = isInAppAndroid();
   const ch = document.getElementById('imchrome'), cp = document.getElementById('imcopy'), box = document.getElementById('imurl');
   const url = hereUrl();
@@ -4024,15 +4037,6 @@ render = function(){ _render0(); decorateCards(); };
     }
     imOpen();
   });
-  const m = document.getElementById('imodal');
-  if (m){
-    m.addEventListener('click', e => { if (e.target === m) imClose(); });
-    const c = document.getElementById('imclose'); if (c) c.addEventListener('click', imClose);
-    const t = document.getElementById('imtabs');
-    if (t) t.addEventListener('click', e => { const x = e.target.closest('button[data-os]'); if (x) imRender(x.dataset.os); });
-    const cp = document.getElementById('imcopy');
-    if (cp) cp.addEventListener('click', imCopyUrl);
-  }
 })();
 updateFavButtons();
 
