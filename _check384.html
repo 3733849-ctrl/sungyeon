@@ -1,3 +1,8 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>384px 검증</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>384px 검증</title>
 <style>html,body{margin:0;background:#333}iframe{width:384px;height:900px;border:0;background:#fff;display:block;margin:0 auto}</style>
-</head><body><iframe id="f" src="./index.html?notrack=1&v=20261203"></iframe></body></html>
+</head><body><iframe id="f"></iframe>
+<script>
+var u = new URLSearchParams(location.search).get('u') || './index.html?notrack=1&v=20261203c';
+document.getElementById('f').src = u;
+</script>
+</body></html>
