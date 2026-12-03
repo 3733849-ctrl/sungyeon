@@ -1809,7 +1809,7 @@ function clinicHint(){
   const ico = svg('moon');
   if (state.nt === 'hol'){
     if (nh.length){
-      return `<div class="nhline">${ico}<span><b>일·공휴일 진료</b> 확인된 곳 ${nh.length}곳 — ${nh.map(o => `${o.n.replace(/의원$/, '')}(${typeof o.hol === 'string' ? o.hol : '일·공휴일 진료'})`).join(' · ')} · 카카오맵·응급의료정보 2026. 12. 3. 확인</span></div>`;
+      return `<div class="nhline">${ico}<span><b>일·공휴일 진료</b> 확인된 곳 ${nh.length}곳 — ${nh.map(o => `${o.n}(${typeof o.hol === 'string' ? o.hol : '일·공휴일 진료'})`).join(' · ')} · 카카오맵·응급의료정보 2026. 12. 3. 확인</span></div>`;
     }
     return `<div class="nhline">${ico}<span><b>일·공휴일 진료</b>는 성연면 ${cAll.length}곳 모두 확인되지 않았습니다(일요일 정기휴무). 급할 땐 서산시 공공심야약국 <b>정약국</b>(안견로 284 · ☎ 041-667-7584 · 매일 10:00~다음 날 01:00)이나 응급은 서산의료원 응급실을 이용하세요.</span></div>`;
   }
