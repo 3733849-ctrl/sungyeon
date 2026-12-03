@@ -1,0 +1,24 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>384px 검증</title>
+<style>html,body{margin:0;background:#333;color:#fff;font:13px/1.4 monospace}iframe{width:384px;height:800px;border:0;background:#fff;display:block;margin:0 auto}#out{padding:8px;white-space:pre-wrap}</style>
+</head><body><div id="out">loading…</div><iframe id="f"></iframe>
+<script>
+var u = new URLSearchParams(location.search).get('u') || './index.html?notrack=1&v=20261203d';
+var f = document.getElementById('f');
+f.src = u;
+f.onload = function(){
+  setTimeout(function(){
+    try{
+      var w = f.contentWindow, d = w.document;
+      var sw = d.documentElement.scrollWidth, cw = d.documentElement.clientWidth;
+      var wide = [], els = d.querySelectorAll('body *');
+      for (var i=0;i<els.length;i++){
+        var r = els[i].getBoundingClientRect();
+        if (r.width>0 && r.right > cw + 1) { wide.push((els[i].id||els[i].className||els[i].tagName)+':'+Math.round(r.right)); if (wide.length>6) break; }
+      }
+      var kids = (w.DATA && w.DATA.kids) ? w.DATA.kids.length : -1;
+      document.getElementById('out').textContent = 'URL ' + u + '\nscrollWidth ' + sw + ' / clientWidth ' + cw + ' → ' + (sw<=cw?'가로스크롤 0':'가로스크롤 있음') + '\nDATA.kids ' + kids + '\n넘치는 요소 ' + (wide.length? wide.join(', ') : '없음');
+    }catch(e){ document.getElementById('out').textContent = 'ERR ' + e; }
+  }, 2500);
+};
+</script>
+</body></html>
