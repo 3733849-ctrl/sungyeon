@@ -479,6 +479,49 @@ html.docked .toolbar{top:var(--dock-h,46px)}
   font-size:10.6px;color:var(--muted2);font-weight:650;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .rtop-upd b{font-weight:800;color:var(--muted)}
 .rtop-src{margin-right:auto;color:var(--muted2);font-weight:650}
+/* ── 정류장 이름 검색 · 주요 거점 칩 (위치 권한 없이도 TOP 3) ───── */
+.rtfind{position:relative;margin:0 0 9px}
+.rtsearch{position:relative;display:block}
+.rtsearch>svg{position:absolute;left:9px;top:50%;margin-top:-8px;color:var(--muted2);pointer-events:none}
+.rtsearch input{width:100%;height:34px;padding:0 32px 0 31px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;color:var(--ink);font:inherit;font-size:12.6px;letter-spacing:-.02em;-webkit-appearance:none;appearance:none}
+.rtsearch input::placeholder{color:var(--muted2)}
+.rtsearch input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.rtsearch input::-webkit-search-cancel-button{display:none}
+.rtqc{position:absolute;right:3px;top:50%;margin-top:-13px;width:26px;height:26px;display:none;
+  align-items:center;justify-content:center;border:0;border-radius:50%;background:#eef1ef;color:#5d6b63;
+  font-size:14px;line-height:1;cursor:pointer}
+.rtsearch.has-q .rtqc{display:flex}
+.rtop-sr{position:absolute;z-index:40;left:0;right:0;top:37px;margin:0;padding:4px;list-style:none;
+  background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 26px rgba(14,42,28,.18);
+  max-height:238px;overflow:auto;display:none}
+.rtop-sr.on{display:block}
+.rtop-sr li{margin:0}
+.rtop-sr button{display:flex;width:100%;align-items:baseline;gap:8px;justify-content:space-between;
+  padding:7px 8px;border:0;border-radius:8px;background:none;font:inherit;text-align:left;cursor:pointer}
+.rtop-sr button b{min-width:0;font-size:12.6px;font-weight:750;color:var(--ink);overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.rtop-sr button span{flex:0 0 auto;font-size:10.5px;color:var(--muted2);font-variant-numeric:tabular-nums}
+.rtop-sr .rtmsg{padding:8px;font-size:11.4px;line-height:1.55;color:var(--muted);word-break:keep-all}
+@media(hover:hover){.rtop-sr button:hover{background:#f2faf6}}
+.rthubs{display:flex;gap:6px;overflow-x:auto;margin:7px 0 0;padding:0 0 2px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rthubs::-webkit-scrollbar{display:none}
+.rthub{flex:0 0 auto;height:29px;padding:0 11px;border:1px solid var(--green-l);border-radius:999px;
+  background:#f2faf6;color:var(--green-d);font:inherit;font-size:11.6px;font-weight:750;letter-spacing:-.02em;
+  white-space:nowrap;cursor:pointer}
+.rthub[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.rthub:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.rtsel{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin:0 1px 8px;
+  font-size:11.8px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.rtsel b{color:var(--ink);font-weight:800}
+.rtsel button{padding:0;border:0;background:none;color:var(--green-d);font:inherit;font-weight:750;
+  text-decoration:underline;cursor:pointer}
+.rtguide{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin:0 1px 8px;padding:6px 9px;
+  border-radius:9px;background:#fff8ea;border:1px solid #f0e2c4;font-size:11.4px;line-height:1.55;
+  color:#7a5a12;word-break:keep-all}
+.rtguide button{flex:0 0 auto;padding:3px 9px;border:1px solid #e3c98f;border-radius:999px;background:#fff;
+  color:#7a5a12;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
 @media(max-width:420px){.rtop-src{display:none}}
 
 
@@ -1967,8 +2010,18 @@ const RTOP = {
       stop:'힐스테이트 · 성연(힐스,이안) 방면 정류장', node:'SSB289001826', rows:BUS_CITY.fromTerminal,
       scan:[{ node:'SSB289001826' }, { node:'SSB289001827', onlyEnd:true }] }
   ],
-  timer:null, busy:false, cycle:{}
+  timer:null, busy:false, cycle:{},
+  pickKey:'sungyeon_stop_sel',      /* 마지막으로 고른 정류장 */
+  mode:'normal',                    /* normal(힐스테이트) | stop(고른 정류장) */
+  pick:null, all:null, denied:false
 };
+/* 주요 거점 칩 — 화면에는 알기 쉬운 이름을, 조회에는 TAGO 정류장 이름을 쓴다 */
+const RT_HUBS = [
+  { t:'힐스테이트', ns:['힐스테이트'], main:true },
+  { t:'테크노밸리', ns:['오사삼거리'] },
+  { t:'행정복지센터', ns:['성연중학교'] },
+  { t:'서산공용버스터미널', ns:['서산공용버스터미널'] }
+];
 const rtEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const rtPad = n => (n < 10 ? '0' : '') + n;
 const rtHHMM = (h, m) => rtPad(h) + ':' + rtPad(m);
@@ -2254,13 +2307,295 @@ function rtCard(d, res){
     + '</article>';
 }
 
+/* ── 정류장 이름 검색 · 거점 칩 · 내 위치 → 그 정류장 기준 TOP 3 ────── */
+const rtNorm = s => String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase();
+function rtDist(a, b, c, d){
+  const R = 6371000, P = Math.PI / 180;
+  const x = Math.sin((c - a) * P / 2) * Math.sin((c - a) * P / 2)
+    + Math.cos(a * P) * Math.cos(c * P) * Math.sin((d - b) * P / 2) * Math.sin((d - b) * P / 2);
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+function rtSavedPick(){
+  try {
+    const r = JSON.parse(localStorage.getItem(RTOP.pickKey) || 'null');
+    if (r && r.nm && isFinite(r.lat) && isFinite(r.lng)) return r;
+  } catch(e){}
+  return null;
+}
+function rtSavePick(o){
+  try { if (o) localStorage.setItem(RTOP.pickKey, JSON.stringify(o)); else localStorage.removeItem(RTOP.pickKey); } catch(e){}
+}
+/* 서산시 정류장 전체 — 12시간 캐시 */
+function rtStopsAll(){
+  const hit = rtStore.get('sungyeon_stops_v1', 12 * 3600e3);
+  if (hit) return Promise.resolve(hit);
+  const one = pg => rtTag('BusSttnInfoInqireService/getSttnNoList', { numOfRows:1000, pageNo:pg });
+  return Promise.all([one(1), one(2).catch(() => [])]).then(parts => {
+    const v = parts[0].concat(parts[1]).map(s => ({
+      id:String(s.nodeid || ''), nm:String(s.nodenm || '').trim(), no:String(s.nodeno || ''),
+      lat:Number(s.gpslati), lng:Number(s.gpslong)
+    })).filter(s => s.id && s.nm && isFinite(s.lat) && isFinite(s.lng));
+    if (v.length) rtStore.set('sungyeon_stops_v1', v);
+    return v;
+  });
+}
+function rtFindList(all, q){
+  const k = rtNorm(q);
+  if (!k) return [];
+  const starts = [], inner = [], seen = {};
+  all.forEach(s => {
+    const i = rtNorm(s.nm).indexOf(k);
+    if (i < 0 || seen[s.nm]) return;
+    seen[s.nm] = 1;
+    (i === 0 ? starts : inner).push(s);
+  });
+  return starts.concat(inner).slice(0, 8);
+}
+function rtNodesOf(all, st, hub){
+  if (hub){
+    const out = [], seen = {};
+    hub.ns.forEach(nm => all.forEach(s => {
+      if (s.nm !== nm || seen[s.id]) return;
+      seen[s.id] = 1;
+      out.push({ id:s.id, nm:s.nm, no:s.no });
+    }));
+    return out;
+  }
+  const near = all.filter(s => s.nm === st.nm && rtDist(st.lat, st.lng, s.lat, s.lng) < 700)
+    .sort((a, b) => rtDist(st.lat, st.lng, a.lat, a.lng) - rtDist(st.lat, st.lng, b.lat, b.lng));
+  return (near.length ? near : [st]).map(s => ({ id:s.id, nm:s.nm, no:s.no }));
+}
+function rtHubState(){
+  const box = document.querySelector('.rthubs');
+  if (box){
+    const cur = (RTOP.mode === 'stop' && RTOP.pick) ? RTOP.pick.hub : '';
+    Array.prototype.forEach.call(box.querySelectorAll('[data-rt-hub]'), b => {
+      const h = RT_HUBS[Number(b.getAttribute('data-rt-hub'))];
+      b.setAttribute('aria-pressed', (h && h.t === cur) ? 'true' : 'false');
+    });
+  }
+  const p = document.getElementById('rtopSel');
+  if (!p) return;
+  if (RTOP.mode === 'stop' && RTOP.pick){
+    p.hidden = false;
+    p.innerHTML = '고른 정류장 <b>' + rtEsc(RTOP.pick.label) + '</b> 기준 TOP 3 · '
+      + '<button type="button" data-rt-back>기본(힐스테이트)으로 돌아가기</button>';
+  } else {
+    p.hidden = true; p.innerHTML = '';
+  }
+}
+function rtGuide(on){
+  const p = document.getElementById('rtGuide');
+  if (!p) return;
+  if (on){
+    p.hidden = false;
+    p.innerHTML = '<span>🔒 위치 차단 시: 주소창 자물쇠/설정 → 위치 허용</span>'
+      + '<button type="button" data-rt-loc>위치 다시 확인</button>';
+  } else { p.hidden = true; p.innerHTML = ''; }
+}
+/* 정류장 한 곳의 상행·하행 도착 TOP 3 (BIS 도착정보 → 실시간 GPS 역산) */
+function rtNodeTop(node){
+  return Promise.all([
+    rtTag('ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList', { nodeId:node.id, numOfRows:40 }).catch(() => []),
+    rtNodeRoutes(node.id).catch(() => [])
+  ]).then(both => {
+    const bis = [];
+    both[0].forEach(it => {
+      const no = String(it.routeno == null ? '' : it.routeno).trim();
+      const sec = Number(it.arrtime);
+      if (!no || !isFinite(sec)) return;
+      const stops = Number(it.arrprevstationcnt);
+      bis.push({ no:no, sec:Math.max(0, sec), stops:isFinite(stops) ? stops : null, dest:String(it.routeDestNm || '') });
+    });
+    bis.sort((a, b) => a.sec - b.sec);
+    const routes = both[1];
+    return rtEach(routes.slice(0, 14), 4, r =>
+      rtRouteStops(r.id).then(st => {
+        if (!st || !st.length) return [];
+        let ord = 0;
+        st.forEach((x, i) => { if (x.id === node.id) ord = x.ord || (i + 1); });
+        if (!ord) return [];
+        return rtGpsList(r.id).then(locs => {
+          const out = [];
+          (locs || []).forEach(b => {
+            const o = Number(b.nodeord);
+            if (!o) return;
+            let away = ord - o;
+            if (away < 0){
+              const loop = String(r.s || '') === String(r.e || '');
+              if (loop && st.length > o) away = (st.length - o) + ord; else return;
+            }
+            if (away > 45) return;
+            out.push({ no:r.no, rid:r.id, away:away, min:Math.max(1, Math.round(away * 1.5)),
+              cur:String(b.nodenm || '').trim(), dest:r.e });
+          });
+          return out;
+        });
+      }).catch(() => [])
+    ).then(lists => {
+      const all = [];
+      lists.forEach(l => (l || []).forEach(x => all.push(x)));
+      all.sort((a, b) => a.away - b.away);
+      const bisNo = {};
+      bis.forEach(b => { bisNo[String(b.no)] = 1; });
+      const seen = {}, gps = [];
+      all.forEach(x => {
+        const k = x.rid + ':' + x.away;
+        if (seen[k] || bisNo[String(x.no)]) return;
+        seen[k] = 1; gps.push(x);
+      });
+      return { bis:bis.slice(0, 3), gps:gps.slice(0, 3) };
+    });
+  }).catch(() => ({ bis:[], gps:[] }));
+}
+function rtPickCard(node, r){
+  r = r || {};
+  const bis = r.bis || [], gps = r.gps || [];
+  const live = bis.concat(gps);
+  const badge = r.loading ? '<span class="rt-badge wait">확인 중</span>'
+    : (live.length ? '<span class="rt-badge live"><i class="rt-dot" aria-hidden="true"></i>실시간</span>'
+      : '<span class="rt-badge tt"><i class="rt-dot" aria-hidden="true"></i>도착정보 없음</span>');
+  let body;
+  if (r.loading) body = '<p class="rtempty">도착 정보를 확인하는 중…</p>';
+  else {
+    const items = [];
+    bis.forEach(x => items.push(rtLiveRow(x)));
+    gps.forEach(x => items.push(rtGpsRow(x)));
+    body = items.length ? '<ol class="rtlist">' + items.join('') + '</ol>'
+      : '<p class="rtempty">지금 이 방면으로 다가오는 버스가 없습니다</p>';
+  }
+  return '<article class="rtdir rt-st' + (live.length ? ' is-live' : '') + '" data-node="' + rtEsc(node.id) + '">'
+    + '<header><span class="rtd-b">정류장</span><b>' + rtEsc(node.nm)
+    + (node.no ? ' · No. ' + rtEsc(node.no) : '') + '</b>' + badge + '</header>' + body + '</article>';
+}
+function rtPickPaint(nodes, res){
+  const grid = document.getElementById('rtopGrid');
+  if (!grid) return;
+  grid.innerHTML = nodes.map((n, i) => rtPickCard(n, res[i])).join('');
+  const at = document.getElementById('rtopAt');
+  if (at){ const now = rtClock(); at.textContent = rtHHMM(now.h, now.m); }
+  const bar = document.getElementById('rtopLiveBar'), txt = document.getElementById('rtopLiveTxt');
+  const live = res.some(r => (r.bis || []).length || (r.gps || []).length);
+  if (bar && txt){
+    bar.classList.toggle('is-wait', !live);
+    txt.textContent = live ? '도착정보 연동 중' : '실시간 도착정보 없음';
+  }
+}
+function rtPickLoad(opts){
+  if (RTOP.mode !== 'stop' || !RTOP.pick) return;
+  const grid = document.getElementById('rtopGrid');
+  if (!grid || RTOP.busy) return;
+  RTOP.busy = true;
+  const btn = document.getElementById('rtopRf');
+  if (btn) btn.disabled = true;
+  const nodes = RTOP.pick.nodes.slice(0, 2);
+  if (!(opts && opts.silent)) grid.innerHTML = nodes.map(n => rtPickCard(n, { loading:true })).join('');
+  Promise.all(nodes.map(n => rtNodeTop(n)))
+    .then(res => rtPickPaint(nodes, res))
+    .catch(() => rtPickPaint(nodes, nodes.map(() => ({ bis:[], gps:[], err:true }))))
+    .then(() => { RTOP.busy = false; if (btn) btn.disabled = false; });
+}
+/* 고른 정류장으로 전환 */
+function rtChoose(st, hub){
+  rtStopsAll().then(all => {
+    RTOP.all = all;
+    const nodes = rtNodesOf(all, st, hub);
+    if (!nodes.length) throw new Error('no node');
+    RTOP.mode = 'stop';
+    RTOP.pick = { label:(hub ? hub.t : st.nm), nm:st.nm, hub:(hub ? hub.t : ''), nodes:nodes };
+    rtSavePick({ nm:st.nm, id:st.id, label:RTOP.pick.label, hub:RTOP.pick.hub, lat:st.lat, lng:st.lng });
+    RTOP.denied = false;
+    rtGuide(false);
+    rtHubState();
+    rtPickLoad();
+    rtopStart();
+  }).catch(() => {
+    const txt = document.getElementById('rtopLiveTxt');
+    if (txt) txt.textContent = '정류장 정보를 불러오지 못했습니다';
+  });
+}
+/* 힐스테이트 기본 화면으로 */
+function rtChooseDefault(){
+  RTOP.mode = 'normal';
+  RTOP.pick = null;
+  rtSavePick(null);
+  rtHubState();
+  rtGuide(false);
+  const grid = document.getElementById('rtopGrid');
+  if (grid) grid.innerHTML = RTOP.dirs.map(d => rtCard(d, { loading:true })).join('');
+  rtopLoad();
+}
+function rtLocate(){
+  if (!navigator.geolocation){ rtGuide(true); return; }
+  const txt = document.getElementById('rtopLiveTxt');
+  if (txt) txt.textContent = '현재 위치에서 가까운 정류장을 찾는 중…';
+  navigator.geolocation.getCurrentPosition(p => {
+    rtGuide(false);
+    rtStopsAll().then(all => {
+      RTOP.all = all;
+      let best = null, bd = Infinity;
+      all.forEach(s => {
+        const d = rtDist(p.coords.latitude, p.coords.longitude, s.lat, s.lng);
+        if (d < bd){ bd = d; best = s; }
+      });
+      if (!best) throw new Error('none');
+      rtChoose(best, null);
+    }).catch(() => { if (txt) txt.textContent = '정류장 목록을 불러오지 못했습니다'; });
+  }, err => {
+    const c = err && err.code;
+    rtGuide(c === 1);
+    if (txt) txt.textContent = c === 1 ? '위치 권한이 꺼져 있습니다 · 거점 칩이나 정류장 검색을 써 보세요'
+      : '위치를 확인하지 못했습니다 · 거점 칩이나 정류장 검색을 써 보세요';
+  }, { enableHighAccuracy:true, timeout:10000, maximumAge:60000 });
+}
+function rtSearchPaint(){
+  const sr = document.getElementById('rtopSr');
+  const q = document.getElementById('rtopQ');
+  if (!sr || !q) return;
+  if (!rtNorm(q.value)){ sr.classList.remove('on'); sr.innerHTML = ''; return; }
+  const paint = all => {
+    const list = rtFindList(all, q.value);
+    if (!list.length){
+      sr.innerHTML = '<li class="rtmsg">‘' + rtEsc(q.value) + '’ 이름의 정류장이 없습니다. 다른 낱말로 찾아보세요.</li>';
+      sr.classList.add('on');
+      return;
+    }
+    sr.innerHTML = list.map(s => '<li><button type="button" data-rt-stop="' + rtEsc(s.id) + '">'
+      + '<b>' + rtEsc(s.nm) + '</b><span>' + (s.no ? 'No. ' + rtEsc(s.no) : '') + '</span></button></li>').join('');
+    sr.classList.add('on');
+  };
+  if (RTOP.all && RTOP.all.length) return paint(RTOP.all);
+  sr.innerHTML = '<li class="rtmsg">정류장 목록을 불러오는 중…</li>';
+  sr.classList.add('on');
+  rtStopsAll().then(all => { RTOP.all = all; if (q.value) paint(all); })
+    .catch(() => { sr.innerHTML = '<li class="rtmsg">정류장 목록을 불러오지 못했습니다. 잠시 뒤 다시 입력해 주세요.</li>'; });
+}
+function rtSearchClose(){
+  const sr = document.getElementById('rtopSr');
+  if (sr) sr.classList.remove('on');
+  const q = document.getElementById('rtopQ');
+  if (q) q.setAttribute('aria-expanded', 'false');
+}
 function rtopShell(){
   return '<section class="rtop" id="rtop" aria-labelledby="rtopT">'
     + '<p class="rtop-livebar" id="rtopLiveBar"><i class="rt-dot" aria-hidden="true"></i><b>실시간</b>'
     + '<span class="rt-cd" id="rtopLiveTxt">도착정보 연동 중</span>'
     + '<span class="rt-cd" aria-hidden="true">·</span><span class="rt-cd">30초 자동 갱신</span></p>'
     + '<div class="rtop-h"><h2 id="rtopT"><span aria-hidden="true">⏱️</span>지금 가장 빠른 버스<span class="rtop-top">TOP 3</span></h2>'
-    + '<div class="rtop-tools"><button class="rtop-rf" type="button" id="rtopRf">↻ 새로고침</button></div></div>'
+    + '<div class="rtop-tools"><button class="rtop-rf" type="button" id="rtopLoc">📍 내 위치 주변</button>'
+    + '<button class="rtop-rf" type="button" id="rtopRf">↻ 새로고침</button></div></div>'
+    + '<div class="rtfind">'
+    + '<div class="rtsearch" id="rtSearch">'
+    + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.7 15.7 4.6 4.6"/></svg>'
+    + '<input id="rtopQ" type="search" inputmode="search" autocomplete="off" placeholder="정류장 이름으로 찾기 (예: 힐스테이트, 터미널)" aria-label="정류장 이름 검색" aria-expanded="false" aria-controls="rtopSr">'
+    + '<button class="rtqc" type="button" id="rtopQc" aria-label="검색어 지우기">×</button>'
+    + '<ul class="rtop-sr" id="rtopSr" role="listbox" aria-label="정류장 검색 결과"></ul>'
+    + '</div>'
+    + '<div class="rthubs" role="group" aria-label="주요 거점 정류장">'
+    + RT_HUBS.map((h, i) => '<button type="button" class="rthub" data-rt-hub="' + i + '" aria-pressed="false">' + rtEsc(h.t) + '</button>').join('')
+    + '</div></div>'
+    + '<p class="rtsel" id="rtopSel" hidden></p>'
+    + '<p class="rtguide" id="rtGuide" hidden></p>'
     + '<div class="rtop-grid" id="rtopGrid">' + RTOP.dirs.map(d => rtCard(d, { loading:true })).join('') + '</div>'
     + '<p class="rtop-upd"><span class="rtop-src">실시간 GPS 위치로 계산 · 1정거장 ≈ 1.5분</span>최종 업데이트 <b id="rtopAt">확인 중</b></p>'
     + '</section>';
@@ -2286,6 +2621,7 @@ function rtPaint(results){
   if (at) at.textContent = rtHHMM(now.h, now.m);
 }
 function rtopLoad(opts){
+  if (RTOP.mode === 'stop') return rtPickLoad(opts);
   const grid = document.getElementById('rtopGrid');
   if (!grid || RTOP.busy) return;
   RTOP.busy = true;
@@ -2327,8 +2663,100 @@ function rtopStart(){
 function rtopStop(){ if (RTOP.timer){ clearInterval(RTOP.timer); RTOP.timer = null; } }
 function rtopBind(){
   const btn = document.getElementById('rtopRf');
-  if (btn) btn.addEventListener('click', () => rtopLoad());
-  rtopLoad();
+  if (btn && !btn.dataset.rtBound){ btn.dataset.rtBound = '1'; btn.addEventListener('click', () => rtopLoad()); }
+  const loc = document.getElementById('rtopLoc');
+  if (loc && !loc.dataset.rtBound){ loc.dataset.rtBound = '1'; loc.addEventListener('click', rtLocate); }
+  const grid = document.getElementById('rtopGrid');
+  if (grid && !grid.dataset.rtBound){
+    grid.dataset.rtBound = '1';
+    grid.addEventListener('click', e => {
+      if (e.target.closest('[data-rt-back]')){ rtChooseDefault(); return; }
+    });
+  }
+  const body = document.getElementById('rtop');
+  if (body && !body.dataset.rtBound){
+    body.dataset.rtBound = '1';
+    body.addEventListener('click', e => {
+      if (e.target.closest('[data-rt-back]')){ rtChooseDefault(); return; }
+      if (e.target.closest('[data-rt-loc]')){ rtGuide(false); rtLocate(); return; }
+      const hb = e.target.closest('[data-rt-hub]');
+      if (hb){
+        const h = RT_HUBS[Number(hb.getAttribute('data-rt-hub'))];
+        if (!h) return;
+        if (h.main){ rtChooseDefault(); return; }
+        const go = all => {
+          RTOP.all = all;
+          let first = null;
+          for (const nm of h.ns){ first = all.filter(s => s.nm === nm)[0]; if (first) break; }
+          if (!first){ const t = document.getElementById('rtopLiveTxt'); if (t) t.textContent = '거점 정류장을 찾지 못했습니다'; return; }
+          rtChoose(first, h);
+        };
+        if (RTOP.all && RTOP.all.length) go(RTOP.all); else rtStopsAll().then(go).catch(() => {});
+        return;
+      }
+    });
+  }
+  const q = document.getElementById('rtopQ');
+  const qw = document.getElementById('rtSearch');
+  if (q && !q.dataset.rtBound){
+    q.dataset.rtBound = '1';
+    q.addEventListener('input', () => {
+      if (qw) qw.classList.toggle('has-q', !!q.value);
+      q.setAttribute('aria-expanded', q.value ? 'true' : 'false');
+      rtSearchPaint();
+    });
+    q.addEventListener('focus', rtSearchPaint);
+    q.addEventListener('keydown', e => {
+      if (e.key === 'Escape'){ rtSearchClose(); q.blur(); }
+      else if (e.key === 'Enter'){
+        const b = document.querySelector('#rtopSr button[data-rt-stop]');
+        if (b){ e.preventDefault(); b.click(); }
+      }
+    });
+  }
+  const qc = document.getElementById('rtopQc');
+  if (qc && !qc.dataset.rtBound){
+    qc.dataset.rtBound = '1';
+    qc.addEventListener('click', () => {
+      if (q){ q.value = ''; q.focus(); }
+      if (qw) qw.classList.remove('has-q');
+      rtSearchClose();
+    });
+  }
+  const sr = document.getElementById('rtopSr');
+  if (sr && !sr.dataset.rtBound){
+    sr.dataset.rtBound = '1';
+    sr.addEventListener('click', e => {
+      const b = e.target.closest('[data-rt-stop]');
+      if (!b) return;
+      const id = b.getAttribute('data-rt-stop');
+      const st = (RTOP.all || []).filter(s => s.id === id)[0];
+      if (!st) return;
+      rtSearchClose();
+      if (q){ q.value = ''; }
+      if (qw) qw.classList.remove('has-q');
+      rtChoose(st, null);
+    });
+  }
+  if (!document.documentElement.dataset.rtOutside){
+    document.documentElement.dataset.rtOutside = '1';
+    document.addEventListener('click', e => {
+      if (e.target.closest && e.target.closest('.rtfind')) return;
+      rtSearchClose();
+    });
+  }
+  /* 다시 들어왔을 때: 고른 정류장 → 없으면 힐스테이트 기본 */
+  if (RTOP.mode !== 'stop' && !RTOP.pick){
+    const p = rtSavedPick();
+    if (p){
+      const hb = p.hub ? RT_HUBS.filter(h => h.t === p.hub)[0] : null;
+      rtChoose({ nm:p.nm, id:p.id, label:p.label, lat:p.lat, lng:p.lng }, hb || null);
+      return;
+    }
+  }
+  if (RTOP.mode === 'stop' && RTOP.pick) rtPickLoad({ silent:true });
+  else rtopLoad();
+  rtHubState();
   rtopStart();
 }
 document.addEventListener('visibilitychange', () => {
