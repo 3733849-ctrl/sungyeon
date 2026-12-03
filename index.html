@@ -1530,7 +1530,12 @@ function evMatch(e, m){
   if (m !== 'all' && !e.months.includes(m)) return false;
   return true;
 }
-function evMonthCount(m){ return EVENTS.filter(e => evMatch(e, m)).length; }
+const EV_SUBS = ['축제·행사', '공연', '전시'];
+function evSubMatch(e, t){ return t === 'all' || e.tlabel === t; }
+/* 소분류 칩 숫자 — 지금 고른 달(state.evm) 기준 */
+function evSubCount(t){ return EVENTS.filter(e => evSubMatch(e, t) && evMatch(e, state.evm)).length; }
+/* 월 칩 숫자 — 지금 고른 소분류(state.evt) 기준 */
+function evMonthCount(m){ return EVENTS.filter(e => evMatch(e, m) && evSubMatch(e, state.evt)).length; }
 /* 마감순 정렬 키 — period(기간) 문자열에서 마지막 날짜를 읽는다. 마감일이 없으면 맨 뒤로. */
 function evEndKey(e){
   const p = String(e.period || '').replace(/\([^)]*\)/g, ' ');
@@ -1585,8 +1590,9 @@ function renderSubs(){
   }
   if (state.tier === 'events'){
     el.subs.classList.add('on');
+    const subs = EV_SUBS.map(t => [t, t, evSubCount(t), state.evt === t]);
     const months = MONTHS.map(m => [m, MONTH_LABEL[m], evMonthCount(m), state.evm === m]);
-    el.subs.innerHTML = chipRow(null, months, 'm', 'evmon');
+    el.subs.innerHTML = chipRow(null, subs, 't', 'evmon') + chipRow(null, months, 'm', 'evmon');
     return;
   }
   if (state.tier === 'clinic'){
@@ -1700,7 +1706,7 @@ function eventCard(e){
   const m = e.kind === 'festival' ? META.festival : META.perf;
   const kindBadge = e.kind === 'festival'
     ? `<span class="badge fest">${svg('star')}축제·행사</span>`
-    : `<span class="badge perf">${svg('ev')}${e.exh ? '전시' : '공연'}</span>`;
+    : `<span class="badge perf">${svg('ev')}${e.tlabel === '전시' ? '전시' : '공연'}</span>`;
   const rows = [];
   rows.push(`<div><dt>${(e.kind === 'festival' || e.exh) ? '기간' : '일시'}</dt><dd>${e.period}</dd></div>`);
   if (e.time) rows.push(`<div><dt>시간</dt><dd>${e.time}</dd></div>`);
@@ -1798,6 +1804,7 @@ function renderEvents(){
 
   order.forEach(mo => {
     const items = EVENTS.filter(e => {
+      if (!evSubMatch(e, state.evt)) return false;
       if (state.evm === 'all' ? e.months[0] !== mo : !e.months.includes(mo)) return false;
       return !q || evHay(e).includes(q);
     }).sort((a, b) => evEndKey(a) - evEndKey(b) || String(a.name).localeCompare(String(b.name), 'ko'));
@@ -1807,7 +1814,7 @@ function renderEvents(){
       + `<div class="grid">${items.map(eventCard).join('')}</div>`);
   });
 
-  const where = state.evm === 'all' ? '' : MONTH_FULL[state.evm];
+  const where = [state.evm === 'all' ? '' : MONTH_FULL[state.evm], state.evt === 'all' ? '' : state.evt].filter(Boolean).join(' · ');
   el.count.innerHTML = `${where ? `<span class="where">${where}</span> ` : ''}<b>${shownN}</b>건${q ? '이 검색되었습니다' : '을 정리했습니다'}`;
 
   if (!parts.length){
@@ -3182,8 +3189,9 @@ el.subs.addEventListener('click', e => {
     renderSubs(); render(); return;
   }
   if (b.dataset.t !== undefined){
-    if (b.dataset.t === state.evt) return;
-    state.evt = b.dataset.t; renderSubs(); render(); return;
+    /* 켜진 칩을 한 번 더 누르면 해제되어 소분류 전체를 본다. */
+    state.evt = b.dataset.t === state.evt ? 'all' : b.dataset.t;
+    renderSubs(); render(); return;
   }
 });
 el.q.addEventListener('input', () => {
