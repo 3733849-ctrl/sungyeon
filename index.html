@@ -1105,6 +1105,38 @@ body.rm_lock .totop-fab{opacity:0;visibility:hidden}
 @media(min-width:621px){:root{--dock-h:36px}}
 .toolbar{top:var(--dock-h,48px)}
 #top{scroll-margin-top:var(--dock-h,48px)}
+
+/* ── 상단 슬림화: 특가 띠 · 히어로 배경 세로폭 · 지역 이동 버튼 (2026-12-04 사용자 지시) ── */
+:root{--dock-h:34px}
+@media(max-width:860px){
+  .dealdock .dl-in{padding:3px 10px;gap:6px;min-height:0}
+  .dealdock b{font-size:11.4px;line-height:1.26}
+  .dealdock .db-cta{font-size:10.2px;padding:1px 7px}
+  .hero-inner{min-height:min(34vw,226px);padding-top:14px;padding-bottom:14px}
+  .hero-cta{margin-top:11px}
+  .hero-cta .go,.hero-cta .report{padding:8px 8px;font-size:12.4px;gap:5px;line-height:1.2}
+  .hero-cta .go svg,.hero-cta .report svg{width:13px;height:13px}
+}
+@media(min-width:621px) and (max-width:860px){
+  .dealdock .dl-in{padding:4px 12px;min-height:32px}
+  .dealdock b{font-size:12.6px;line-height:1.2}
+}
+@media(max-width:400px){
+  .dealdock b{font-size:11px;line-height:1.26}
+  .dealdock .db-cta{font-size:9.9px;padding:1px 6px}
+  .hero-cta .go,.hero-cta .report{padding:7px 5px;font-size:11.8px;gap:4px;line-height:1.2}
+  .hero-cta .go svg,.hero-cta .report svg{width:12px;height:12px}
+}
+@media(min-width:861px){
+  :root{--dock-h:32px}
+  .dealdock .dl-in{padding:5px 14px;min-height:32px}
+  .dealdock b{font-size:13px;line-height:1.2}
+  .dealdock .db-cta{font-size:11.2px;padding:2px 8px}
+  .hero-inner{min-height:clamp(250px,22vw,320px);padding-top:26px;padding-bottom:26px}
+  .hero-cta{margin-top:16px}
+  .hero-cta .go,.hero-cta .report{padding:9px 14px;font-size:13.4px;gap:6px;line-height:1.2}
+  .hero-cta .go svg,.hero-cta .report svg{width:15px;height:15px}
+}
 </style>
 </head>
 <body>
