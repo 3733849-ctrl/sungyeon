@@ -2146,6 +2146,7 @@ function busCount(sub){
 const RTOP = {
   api: 'https://seosan-bus.aitalk-private.workers.dev/?nodeId=',
   tag: 'https://seosan-bus.aitalk-private.workers.dev/?path=',
+  city: '34050',                    /* 서산시 TAGO cityCode — 도착정보·정류장 호출에 항상 붙인다 */
   dirs: [
     { key:'go', label:'가는 편', path:'성연(힐스,이안) → 서산터미널', dep:'힐스테이트 출발',
       stop:'힐스테이트 · 터미널 방면 정류장', node:'SSB289001827', rows:BUS_CITY.fromSeongyeon,
@@ -2173,6 +2174,8 @@ function rtClock(){
   const d = new Date(Date.now() + 9 * 3600 * 1000);   /* KST */
   return { h:d.getUTCHours(), m:d.getUTCMinutes() };
 }
+/* 운행 시간대 밖(06시 전·23시 후)이면 도착정보 0건을 '운행 종료 시간대'로 안내한다 */
+function rtNight(){ const t = rtClock(); return t.h < 6 || t.h >= 23; }
 const rtMin = t => { const p = String(t).split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); };
 function rtWaitText(w){
   if (w < 1) return '곧 출발';
@@ -2249,7 +2252,7 @@ function rtNodeRoutes(node){
   const key = 'sungyeon_rt_routes_' + node;
   const hit = rtStore.get(key, 12 * 3600e3);
   if (hit) return Promise.resolve(hit);
-  return rtTag('BusSttnInfoInqireService/getSttnThrghRouteList', { nodeid:node, numOfRows:100 })
+  return rtTag('BusSttnInfoInqireService/getSttnThrghRouteList', { cityCode:RTOP.city, nodeid:node, numOfRows:100 })
     .then(list => {
       const seen = {}, out = [];
       list.forEach(r => {
@@ -2473,7 +2476,7 @@ function rtSavePick(o){
 function rtStopsAll(){
   const hit = rtStore.get('sungyeon_stops_v1', 12 * 3600e3);
   if (hit) return Promise.resolve(hit);
-  const one = (pg, tryN) => rtTag('BusSttnInfoInqireService/getSttnNoList', { numOfRows:1000, pageNo:pg })
+  const one = (pg, tryN) => rtTag('BusSttnInfoInqireService/getSttnNoList', { cityCode:RTOP.city, numOfRows:1000, pageNo:pg })
     .catch(e => (tryN > 1 ? new Promise(r => setTimeout(r, 700)).then(() => one(pg, tryN - 1)) : Promise.reject(e)));
   return Promise.all([one(1, 2), one(2, 2).catch(() => [])]).then(parts => {
     const v = parts[0].concat(parts[1]).map(s => ({
@@ -2544,7 +2547,7 @@ function rtGuide(on){
 /* 정류장 한 곳의 상행·하행 도착 TOP 3 (BIS 도착정보 → 실시간 GPS 역산) */
 function rtNodeTop(node){
   return Promise.all([
-    rtTag('ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList', { nodeId:node.id, numOfRows:40 }).catch(() => []),
+    rtTag('ArvlInfoInqireService/getSttnAcctoArvlPrearngeInfoList', { cityCode:RTOP.city, nodeId:node.id, numOfRows:40 }).catch(() => []),
     rtNodeRoutes(node.id).catch(() => [])
   ]).then(both => {
     const bis = [];
@@ -2610,7 +2613,8 @@ function rtPickCard(node, r){
     bis.forEach(x => items.push(rtLiveRow(x)));
     gps.forEach(x => items.push(rtGpsRow(x)));
     body = items.length ? '<ol class="rtlist">' + items.join('') + '</ol>'
-      : '<p class="rtempty">지금 이 방면으로 다가오는 버스가 없습니다</p>';
+      : '<p class="rtempty">' + (rtNight() ? '현재 도착 예정 버스 없음 · 운행 종료 시간대일 수 있습니다'
+        : '지금 이 방면으로 다가오는 버스가 없습니다') + '</p>';
   }
   return '<article class="rtdir rt-st' + (live.length ? ' is-live' : '') + '" data-node="' + rtEsc(node.id) + '">'
     + '<header><span class="rtd-b">정류장</span><button type="button" class="rtd-nm" data-stop-map data-nm="' + rtEsc(node.nm)
