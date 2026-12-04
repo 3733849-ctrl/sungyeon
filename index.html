@@ -3559,6 +3559,23 @@ function renderAll(){
   renderTabs(); renderSubs(); render();
 }
 
+/* 탭을 바꾸면 새 목록이 탭바 바로 아래, 처음부터 보이게 한다.
+   sticky 툴바는 화면에 붙어 있는 동안 offsetTop이 '지금 붙은 위치'로 바뀌기 때문에
+   예전의 `window.scrollY > tb.offsetTop` 조건은 스크롤 중에는 성립하지 않았다. */
+function scrollListTop(){
+  const tb = document.querySelector('.toolbar');
+  if (!tb) return;
+  const stick = parseFloat(getComputedStyle(tb).top) || 0;
+  /* 아직 목록 맨 위(탭바가 붙기 전)에 있으면 아무것도 하지 않는다 — 초기 로드·맨 위에서의 불필요한 점프 방지 */
+  if (tb.getBoundingClientRect().top > stick + 1) return;
+  const de = document.documentElement, keep = de.style.scrollBehavior;
+  de.style.scrollBehavior = 'auto';            /* html{scroll-behavior:smooth}를 잠시 끄고 즉시 이동 */
+  window.scrollTo(0, 0);
+  const y = Math.round(tb.getBoundingClientRect().top);   /* 붙기 전, 툴바의 실제 문서 위치 */
+  if (y > stick) window.scrollTo(0, y);
+  de.style.scrollBehavior = keep;
+}
+
 function selectTier(id){
   try{ statTab(id); }catch(e){}
   state.tier = id; state.sub = id === 'bus' ? 'city' : 'all'; state.evm = 'all'; state.evt = 'all'; state.nt = 'all';
@@ -3574,8 +3591,7 @@ function selectTier(id){
   if (id === 'bus' || id === 'fav'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
   el.searchbox.style.display = id === 'bus' ? 'none' : '';
   renderAll();
-  const tb = document.querySelector('.toolbar');
-  if (window.scrollY > tb.offsetTop) window.scrollTo({ top: tb.offsetTop, behavior:'smooth' });
+  scrollListTop();
 }
 
 el.tabs.addEventListener('click', e => {
