@@ -3714,9 +3714,12 @@ function scrollListTop(){
   if (tb.getBoundingClientRect().top > stick + 1) return;
   const de = document.documentElement, keep = de.style.scrollBehavior;
   de.style.scrollBehavior = 'auto';            /* html{scroll-behavior:smooth}를 잠시 끄고 즉시 이동 */
-  window.scrollTo(0, 0);
+  void de.offsetHeight;                        /* 같은 태스크에서도 smooth가 즉시 꺼지도록 강제 리플로우 */
+  window.scrollTo({ top: 0, behavior: 'auto' });
   const y = Math.round(tb.getBoundingClientRect().top);   /* 붙기 전, 툴바의 실제 문서 위치 */
-  if (y > stick) window.scrollTo(0, y);
+  /* 목표를 y로 두면 sticky 툴바 높이(stick)만큼 첫 줄이 가려지므로 그만큼 빼 준다 */
+  if (y > stick) window.scrollTo({ top: y - stick, behavior: 'auto' });
+  void de.offsetHeight;
   de.style.scrollBehavior = keep;
 }
 
