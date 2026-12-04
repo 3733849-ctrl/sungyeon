@@ -512,11 +512,50 @@ html.docked .toolbar{top:var(--dock-h,46px)}
   white-space:nowrap;cursor:pointer}
 .rthub[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .rthub:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.rtsel{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin:0 1px 8px;
-  font-size:11.8px;line-height:1.5;color:var(--muted);word-break:keep-all}
+/* 고른 정류장 줄 — flex 대신 일반 글로 흐르게 해 줄바꿈·밑줄·아래 여백이 잘리지 않게 */
+.rtop{overflow:visible}
+.rtsel{display:block;margin:0 1px 9px;padding:0 0 2px;
+  font-size:11.9px;line-height:1.7;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.rtsel[hidden]{display:none}
 .rtsel b{color:var(--ink);font-weight:800}
+.rtsel .ns-nm{display:inline;margin:0;padding:0;border:0;background:none;color:var(--ink);
+  font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.rtsel .ns-nm::after{content:"\1F4CD";margin-left:3px;font-size:10px;font-weight:400;text-decoration:none;vertical-align:1px}
 .rtsel button{padding:0;border:0;background:none;color:var(--green-d);font:inherit;font-weight:750;
-  text-decoration:underline;cursor:pointer}
+  text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.rtguide[hidden]{display:none}
+/* 정류장 이름 버튼 — 누르면 그 정류장 위치 지도 */
+.rtdir header .rtd-nm{display:inline-block;max-width:100%;margin:0;padding:0;border:0;background:none;
+  font:inherit;font-size:12.2px;font-weight:750;letter-spacing:-.02em;line-height:1.35;color:var(--ink2);
+  text-align:left;word-break:keep-all;cursor:pointer}
+.rtdir header .rtd-nm::after{content:"\1F4CD";margin-left:3px;font-size:9.5px;vertical-align:1px;opacity:.8}
+@media(hover:hover){.rtdir header .rtd-nm:hover{color:var(--green-d)}}
+
+/* ── 정류장 위치 모달 (정류장 이름 클릭) ───────────────────────── */
+.smodal{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-end;justify-content:center}
+.smodal[hidden]{display:none}
+@media(min-width:720px){.smodal{align-items:center}}
+.sm-back{position:absolute;inset:0;background:rgba(12,20,16,.55)}
+.sm-sheet{position:relative;z-index:1;width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;
+  background:#fff;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.32)}
+@media(min-width:720px){.sm-sheet{border-radius:18px;max-height:88vh}}
+.sm-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);min-width:0}
+.sm-head h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.sm-sub{font-size:11.5px;color:var(--muted2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sm-x{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;font-size:19px;line-height:1;cursor:pointer;color:var(--ink2)}
+.sm-map{height:46vh;min-height:250px;width:100%;background:#eef1ea}
+.sm-body{display:flex;flex-direction:column;gap:9px;padding:12px 14px 16px;overflow-y:auto;min-height:0}
+.sm-name{margin:0;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.45;word-break:keep-all}
+.sm-name span{font-weight:650;font-size:11.5px;color:var(--muted2);margin-left:5px}
+.sm-meta{margin:0;font-size:11.8px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.sm-links{display:flex;flex-wrap:wrap;gap:7px}
+.sm-links a{display:inline-flex;align-items:center;gap:4px;padding:8px 13px;border-radius:999px;
+  border:1px solid var(--green-l);background:#fff;color:var(--green-d);font-size:12px;font-weight:750;
+  text-decoration:none;line-height:1.3}
+.sm-links a.kakao{background:#fee500;border-color:#efd900;color:#3b2f00}
+.sm-links a.naver{background:#03c75a;border-color:#03c75a;color:#fff}
+.sm-mapmsg{margin:0;padding:16px;font-size:12px;line-height:1.6;color:var(--muted)}
 .rtguide{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin:0 1px 8px;padding:6px 9px;
   border-radius:9px;background:#fff8ea;border:1px solid #f0e2c4;font-size:11.4px;line-height:1.55;
   color:#7a5a12;word-break:keep-all}
@@ -1150,6 +1189,23 @@ body.rm_lock .totop-fab{opacity:0;visibility:hidden}
 </button>
 
 <!-- ── 버스노선 지도 모달 (Leaflet + OpenStreetMap) ─────────────────── -->
+<div class="smodal" id="smodal" role="dialog" aria-modal="true" aria-labelledby="smtitle" hidden>
+  <div class="sm-back" data-sclose="1"></div>
+  <div class="sm-sheet">
+    <div class="sm-head">
+      <h2 id="smtitle">정류장 위치</h2>
+      <span class="sm-sub" id="smsub"></span>
+      <button class="sm-x" type="button" data-sclose="1" aria-label="닫기">×</button>
+    </div>
+    <div class="sm-map" id="smmap" aria-label="정류장 위치 지도"></div>
+    <div class="sm-body">
+      <p class="sm-name" id="smname"></p>
+      <p class="sm-meta" id="smmeta"></p>
+      <div class="sm-links" id="smlinks"></div>
+    </div>
+  </div>
+</div>
+
 <div class="rmodal" id="rmodal" hidden>
   <div class="rmodal-bg" data-rclose="1"></div>
   <div class="rmpanel" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
@@ -2378,13 +2434,13 @@ function rtNodesOf(all, st, hub){
     hub.ns.forEach(nm => all.forEach(s => {
       if (s.nm !== nm || seen[s.id]) return;
       seen[s.id] = 1;
-      out.push({ id:s.id, nm:s.nm, no:s.no });
+      out.push({ id:s.id, nm:s.nm, no:s.no, lat:s.lat, lng:s.lng });
     }));
     return out;
   }
   const near = all.filter(s => s.nm === st.nm && rtDist(st.lat, st.lng, s.lat, s.lng) < 700)
     .sort((a, b) => rtDist(st.lat, st.lng, a.lat, a.lng) - rtDist(st.lat, st.lng, b.lat, b.lng));
-  return (near.length ? near : [st]).map(s => ({ id:s.id, nm:s.nm, no:s.no }));
+  return (near.length ? near : [st]).map(s => ({ id:s.id, nm:s.nm, no:s.no, lat:s.lat, lng:s.lng }));
 }
 function rtHubState(){
   const box = document.querySelector('.rthubs');
@@ -2399,7 +2455,10 @@ function rtHubState(){
   if (!p) return;
   if (RTOP.mode === 'stop' && RTOP.pick){
     p.hidden = false;
-    p.innerHTML = '고른 정류장 <b>' + rtEsc(RTOP.pick.label) + '</b> 기준 TOP 3 · '
+    p.innerHTML = '고른 정류장 <button type="button" class="ns-nm" data-stop-map data-nm="' + rtEsc(RTOP.pick.nm || RTOP.pick.label)
+      + '" data-no="' + rtEsc(RTOP.pick.no || '') + '" data-lat="' + (RTOP.pick.lat == null ? '' : RTOP.pick.lat)
+      + '" data-lng="' + (RTOP.pick.lng == null ? '' : RTOP.pick.lng) + '" title="정류장 위치 보기">'
+      + rtEsc(RTOP.pick.label) + '</button> 기준 TOP 3 · '
       + '<button type="button" data-rt-back>기본(힐스테이트)으로 돌아가기</button>';
   } else {
     p.hidden = true; p.innerHTML = '';
@@ -2486,8 +2545,10 @@ function rtPickCard(node, r){
       : '<p class="rtempty">지금 이 방면으로 다가오는 버스가 없습니다</p>';
   }
   return '<article class="rtdir rt-st' + (live.length ? ' is-live' : '') + '" data-node="' + rtEsc(node.id) + '">'
-    + '<header><span class="rtd-b">정류장</span><b>' + rtEsc(node.nm)
-    + (node.no ? ' · No. ' + rtEsc(node.no) : '') + '</b>' + badge + '</header>' + body + '</article>';
+    + '<header><span class="rtd-b">정류장</span><button type="button" class="rtd-nm" data-stop-map data-nm="' + rtEsc(node.nm)
+    + '" data-no="' + rtEsc(node.no || '') + '" data-lat="' + (node.lat == null ? '' : node.lat)
+    + '" data-lng="' + (node.lng == null ? '' : node.lng) + '" title="정류장 위치 보기">'
+    + rtEsc(node.nm) + (node.no ? ' · No. ' + rtEsc(node.no) : '') + '</button>' + badge + '</header>' + body + '</article>';
 }
 function rtPickPaint(nodes, res){
   const grid = document.getElementById('rtopGrid');
@@ -2523,7 +2584,7 @@ function rtChoose(st, hub){
     const nodes = rtNodesOf(all, st, hub);
     if (!nodes.length) throw new Error('no node');
     RTOP.mode = 'stop';
-    RTOP.pick = { label:(hub ? hub.t : st.nm), nm:st.nm, hub:(hub ? hub.t : ''), nodes:nodes };
+    RTOP.pick = { label:(hub ? hub.t : st.nm), nm:st.nm, hub:(hub ? hub.t : ''), nodes:nodes, lat:st.lat, lng:st.lng, no:st.no || '' };
     rtSavePick({ nm:st.nm, id:st.id, label:RTOP.pick.label, hub:RTOP.pick.hub, lat:st.lat, lng:st.lng });
     RTOP.denied = false;
     rtGuide(false);
@@ -2974,6 +3035,89 @@ function rnoBtn(no){
     + '" aria-label="' + num + '번 시내버스 즐겨찾기 ' + (fav ? '해제' : '추가') + '">' + (fav ? '★' : '☆') + '</button>';
   return star + `<button type="button" class="sn rlink${peak ? ' peak' : ''}${unk}${fav ? ' fv' : ''}" data-route="${num}" title="${tip}" aria-label="${tip}">${ESC_HTML(raw)}</button>`;
 }
+
+/* ── 정류장 위치 보기 (정류장 이름 클릭 → 지도 핀) ─────────────── */
+const SM = { map:null, mark:null, on:false };
+let _smHistClosing = false;
+const smEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function smLeaflet(){
+  return new Promise((resolve, reject) => {
+    if (window.L) return resolve(window.L);
+    if (typeof loadLeaflet === 'function'){ try { return Promise.resolve(loadLeaflet()).then(resolve).catch(reject); } catch(e){} }
+    reject(new Error('no leaflet'));
+  });
+}
+function smOpen(name, no, lat, lng){
+  const m = document.getElementById('smodal');
+  if (!m) return;
+  const nm = String(name || '정류장');
+  const ok = isFinite(Number(lat)) && isFinite(Number(lng)) && Number(lat) !== 0 && Number(lng) !== 0;
+  const la = ok ? Number(lat) : null, ln = ok ? Number(lng) : null;
+  document.getElementById('smtitle').textContent = '정류장 위치';
+  document.getElementById('smsub').textContent = no ? 'No. ' + no : '';
+  document.getElementById('smname').innerHTML = smEsc(nm) + (no ? '<span>No. ' + smEsc(no) + '</span>' : '');
+  document.getElementById('smmeta').textContent = ok
+    ? '위도 ' + la.toFixed(5) + ' · 경도 ' + ln.toFixed(5) + ' · 지도를 움직여 주변을 볼 수 있습니다.'
+    : '좌표를 확인하지 못해 지도를 열 수 없습니다. 아래 지도 앱에서 정류장 이름으로 찾아보세요.';
+  document.getElementById('smlinks').innerHTML = ok
+    ? '<a class="kakao" href="https://map.kakao.com/link/map/' + encodeURIComponent(nm) + ',' + la + ',' + ln + '" target="_blank" rel="noopener">카카오맵 위치</a>'
+      + '<a href="https://map.kakao.com/link/to/' + encodeURIComponent(nm) + ',' + la + ',' + ln + '" target="_blank" rel="noopener">카카오맵 길찾기</a>'
+      + '<a class="naver" href="https://map.naver.com/p/search/' + encodeURIComponent(nm + ' 정류장') + '" target="_blank" rel="noopener">네이버지도</a>'
+    : '<a class="kakao" href="https://map.kakao.com/?q=' + encodeURIComponent(nm) + '" target="_blank" rel="noopener">카카오맵에서 찾기</a>'
+      + '<a class="naver" href="https://map.naver.com/p/search/' + encodeURIComponent(nm) + '" target="_blank" rel="noopener">네이버지도에서 찾기</a>';
+  const box = document.getElementById('smmap');
+  if (box) box.innerHTML = '';
+  m.hidden = false;
+  document.body.classList.add('lock');
+  SM.on = true;
+  if (!ok){ if (box) box.innerHTML = '<p class="sm-mapmsg">좌표를 확인하지 못했습니다.</p>'; }
+  else smLeaflet().then(L => {
+    const b2 = document.getElementById('smmap');
+    if (!L || !b2) return;
+    if (!SM.map){
+      SM.map = L.map(b2, { scrollWheelZoom:false, zoomSnap:0.5, minZoom:6, maxZoom:19 });
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19,
+        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자' }).addTo(SM.map);
+    }
+    if (SM.mark){ try { SM.mark.remove(); } catch(e){} SM.mark = null; }
+    SM.map.setView([la, ln], 17);
+    SM.mark = L.circleMarker([la, ln], { radius:9, color:'#fff', weight:3, fillColor:'#1f6b52', fillOpacity:1 })
+      .addTo(SM.map).bindPopup('<b>' + smEsc(nm) + '</b>' + (no ? ' \u00b7 No. ' + smEsc(no) : '')).openPopup();
+    setTimeout(() => { if (SM.map){ SM.map.invalidateSize(); SM.map.setView([la, ln], 17); } }, 160);
+  }).catch(() => {
+    const b2 = document.getElementById('smmap');
+    if (b2) b2.innerHTML = '<p class="sm-mapmsg">지도(OpenStreetMap)를 불러오지 못했습니다. 아래 지도 앱 링크로 위치를 확인해 주세요.</p>';
+  });
+  if (!(history.state && history.state.stopModal)) history.pushState({ stopModal:true }, '');
+}
+function smClose(fromHistory){
+  const m = document.getElementById('smodal');
+  if (!m || m.hidden) return;
+  m.hidden = true;
+  SM.on = false;
+  document.body.classList.remove('lock');
+  if (SM.map){ try { SM.map.remove(); } catch(e){} SM.map = null; SM.mark = null; }
+  if (fromHistory || _smHistClosing) return;
+  if (history.state && history.state.stopModal){ _smHistClosing = true; history.back(); }
+}
+window.addEventListener('popstate', () => {
+  _smHistClosing = false;
+  const m = document.getElementById('smodal');
+  if (m && !m.hidden) smClose(true);
+});
+document.addEventListener('keydown', e => {
+  const m = document.getElementById('smodal');
+  if (e.key === 'Escape' && m && !m.hidden) smClose();
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-stop-map]');
+  if (t){
+    e.preventDefault();
+    smOpen(t.getAttribute('data-nm'), t.getAttribute('data-no'), t.getAttribute('data-lat'), t.getAttribute('data-lng'));
+    return;
+  }
+  if (e.target.closest('[data-sclose]')) smClose();
+});
 
 const RM = { on:false, no:null, ci:0, map:null, layer:null, blayer:null, marks:{}, bus:[], busItems:[], trigger:null, goingBack:false,
   dlayer:null, dynKey:null, viewKey:null, hasCourse:false, dynTried:{}, busDir:null };
