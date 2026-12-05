@@ -806,6 +806,7 @@ main{padding:20px 0 46px}
 .badge svg{width:12px;height:12px}
 .badge.time{background:var(--green-s);color:var(--green-d)}
 .badge.h2b{background:#edf1f9;color:#3a4f86}
+.badge.h3b{background:#f3ecf9;color:#6a3f86}
 .badge.fest{background:var(--gold-s);color:#7d5a0e}
 .badge.perf{background:var(--blue-s);color:#2b4f83}
 .badge.live{background:#eef4ef;color:#356b4e}
@@ -1353,7 +1354,7 @@ const TIERS = [
   { id:'park',    label:'놀이터·키즈',   sm:'놀이터·키즈', emo:'🛝', icon:'park', cat:'park',
     subs:[['근린공원·놀이터','근린공원·놀이터'],['키즈카페·실내놀이터','키즈카페·실내'],['계절 테마파크','계절 테마파크']] },
   { id:'kids',    label:'나들이',        sm:'나들이',   emo:'🚗', icon:'kids', cat:'kids',
-    subs:[['1h','1시간 내'],['2h','1~2시간 내'],['indoor','복합몰·실내']] },
+    subs:[['1h','1시간 내'],['2h','1~2시간 내'],['3h','2~3시간'],['indoor','복합몰·실내']] },
   { id:'events',  label:'축제·공연',     sm:'축제·공연', emo:'🎉', icon:'ev', cat:'events', subs:[] },
   { id:'deal',    label:'내주변할인',    sm:'내주변할인',  emo:'🎁', icon:'gift', cat:'deal',
     subs:[['live','🔥 이벤트 중'],['cvs','편의점'],['beauty','뷰티·생활'],
@@ -1382,6 +1383,9 @@ const META = {
   park_kids:{ c:'#7a5a2f', tint:'#f4efe5', icon:'kids' },
   park_season:{ c:'#4b6b7a', tint:'#ecf2f4', icon:'park' },
   kids:{ c:'#3f7f4f', tint:'#eaf3ec', icon:'kids' },
+  '1h':{ c:'#3f7f4f', tint:'#eaf3ec', icon:'kids' },
+  '2h':{ c:'#4b6b7a', tint:'#ecf2f4', icon:'kids' },
+  '3h':{ c:'#6a4b86', tint:'#f2ecf8', icon:'kids' },
   festival:{ c:'#a97512', tint:'#fbf2dd', icon:'star' },
   perf:{ c:'#2f5f9e', tint:'#eaf0f9', icon:'ev' }
 };
@@ -1391,16 +1395,16 @@ const GROUP_TITLE = {
   fit_gym:'헬스 · PT', fit_yoga:'요가 · 필라테스', fit_golf:'골프 · 스크린골프',
   fit_martial:'태권도 · 무예', fit_gym2:'체육관 · 구기 · 수영', fit_billiard:'당구',
   park_play:'근린공원 · 놀이터', park_kids:'키즈카페 · 실내놀이터', park_season:'계절 테마파크',
-  '1h':'성연면에서 차로 1시간 이내', '2h':'성연면에서 차로 1시간 ~ 2시간'
+  '1h':'성연면에서 차로 1시간 이내', '2h':'성연면에서 차로 1시간 ~ 2시간', '3h':'성연면에서 차로 2시간 ~ 3시간'
 };
 const BLOCKS = {
   all:['clinic','pharm','mart_big','mart_cvs','mart_life','fit_gym','fit_yoga','fit_golf','fit_martial',
-       'fit_gym2','fit_billiard','park_play','park_kids','park_season','1h','2h'],
+       'fit_gym2','fit_billiard','park_play','park_kids','park_season','1h','2h','3h'],
   clinic:['clinic','pharm'],
   mart:['mart_big','mart_cvs','mart_life'],
   fitness:['fit_gym','fit_yoga','fit_golf','fit_martial','fit_gym2','fit_billiard'],
   park:['park_play','park_kids','park_season'],
-  kids:['1h','2h'],
+  kids:['1h','2h','3h'],
   events:[],
   bus:[]
 };
@@ -1654,7 +1658,7 @@ function squash(s){ return norm(s).replace(/\s+/g,''); }
 
 function haystack(o){
   if (isKid(o)){
-    const band = o.band === '1h' ? '1시간 내 60분 이내' : '1~2시간 2시간 내 90분';
+    const band = o.band === '1h' ? '1시간 내 60분 이내' : (o.band === '3h' ? '2~3시간 3시간 내 180분' : '1~2시간 2시간 내 90분');
     return norm([o.n, o.region, o.age, o.desc, o.fee, o.hours, o.tags, band, '아이나들이 나들이'].join(' '));
   }
   if (isPark(o)){
@@ -1854,6 +1858,8 @@ function parkCard(p){
 function kidCard(k){
   const band = k.band === '1h'
     ? `<span class="badge time">${svg('car')}차 ${k.min}분</span>`
+    : k.band === '3h'
+    ? `<span class="badge h3b">${svg('car')}차 ${k.min}분</span>`
     : `<span class="badge h2b">${svg('car')}차 ${k.min}분</span>`;
   const inbadge = k.indoor ? `<span class="badge live">실내·복합몰</span>` : '';
   return `<article class="card" data-cat="kids" data-g="${k.band}" style="--c:${META.kids.c};--tint:${META.kids.tint}">
@@ -1919,7 +1925,7 @@ function blockItems(key, tier, q){
   /* 병의원·약국 탭의 야간·휴일 필터 */
   const matchNT = o => tier !== 'clinic' || state.nt === 'all'
     || (state.nt === 'night' ? !!o.night : !!o.hol);
-  if (key === '1h' || key === '2h'){
+  if (key === '1h' || key === '2h' || key === '3h'){
     return KIDS.filter(k => k.band === key && inSub(k, tier, state.sub) && matchQ(k));
   }
   return PLACES.filter(p => p.g === key && inSub(p, tier, state.sub) && matchNT(p) && matchQ(p));
@@ -1953,7 +1959,7 @@ function renderPlaces(){
     const items = blockItems(key, state.tier, q);
     if (!items.length) return;
     shownN += items.length;
-    const fn = (key === '1h' || key === '2h') ? kidCard : placeCard;
+    const fn = (key === '1h' || key === '2h' || key === '3h') ? kidCard : placeCard;
     parts.push(grpHead(key, items) + `<div class="grid">${items.map(fn).join('')}</div>`);
   });
 
