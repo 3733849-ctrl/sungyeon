@@ -1162,21 +1162,28 @@ body.rm_lock .totop-fab{opacity:0;visibility:hidden}
   .hero-cta .go svg,.hero-cta .report svg{width:15px;height:15px}
 }
 
-/* ── 상단 리틀리 띠: 크기·가독성 확대 + 은은한 반짝임 (2026-12-05 공통 업데이트) ──
+/* ── 상단 리틀리 띠: 크기·가독성 확대 + 또렷한 반짝임 (2026-12-06 반짝임 강화) ──
    · 링크(https://litt.ly/coupanghalin)·새 탭 열기 동작은 그대로 두고 모양만 키운다.
-   · 띠 위를 천천히 지나가는 흰 빛 한 줄(shimmer)과 '보러가기' 알약의 옅은 번짐을 더한다.
-   · 움직임을 줄여 달라 한 사용자(prefers-reduced-motion)에게는 애니메이션을 켜지 않는다. */
+   · 띠 전체를 2.8초마다 한 번, 밝은 흰 빛줄기가 왼쪽에서 오른쪽으로 선명하게 스쳐 지나간다.
+   · '보러가기' 알약은 2.8초마다 따뜻한 광택이 스치고, 2.2초마다 흰 테두리 광채가 또렷하게 번진다.
+   · 움직임을 줄여 달라 한 사용자(prefers-reduced-motion)에게도 이 홍보 띠의 반짝임은 유지한다
+     (화면을 밀거나 확대하지 않는 가벼운 빛 효과). */
 .dealdock{overflow:hidden}
 .dealdock::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;will-change:transform;
-  background:linear-gradient(104deg,rgba(255,255,255,0) 34%,rgba(255,255,255,.30) 46%,rgba(255,255,255,.13) 55%,rgba(255,255,255,0) 68%);
-  transform:translateX(-130%);animation:dockShine 7s cubic-bezier(.4,0,.2,1) infinite}
-@keyframes dockShine{0%,58%{transform:translateX(-130%)}82%,100%{transform:translateX(130%)}}
+  background:linear-gradient(104deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.68) 48%,rgba(255,255,255,.32) 56%,rgba(255,255,255,0) 70%);
+  transform:translateX(-130%);animation:dockShine 2.8s ease-in-out infinite}
+@keyframes dockShine{0%,15%{transform:translateX(-130%)}70%,100%{transform:translateX(130%)}}
 .dealdock .dl-in{position:relative;z-index:2;padding:9px 14px;gap:8px;min-height:56px}
 .dealdock b{font-size:13.4px;line-height:1.36}
-.dealdock .db-cta{font-size:11.8px;padding:3px 11px;gap:4px;animation:ctaGlow 4.6s ease-in-out infinite}
+.dealdock .db-cta{position:relative;overflow:hidden;font-size:11.8px;padding:3px 11px;gap:4px;
+  animation:ctaGlow 2.2s ease-in-out infinite}
+.dealdock .db-cta::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:50%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,190,120,0) 0%,rgba(255,170,80,.9) 50%,rgba(255,190,120,0) 100%);
+  transform:skewX(-18deg);animation:ctaSheen 2.8s ease-in-out infinite}
+@keyframes ctaSheen{0%,15%{left:-60%}70%,100%{left:120%}}
 .dealdock .db-cta svg{width:11px;height:11px}
 @keyframes ctaGlow{0%,100%{box-shadow:0 1px 5px rgba(90,20,8,.2)}
-  50%{box-shadow:0 0 0 3px rgba(255,255,255,.16),0 1px 9px rgba(90,20,8,.24)}}
+  50%{box-shadow:0 0 0 4px rgba(255,255,255,.45),0 2px 12px rgba(255,255,255,.55)}}
 :root{--dock-h:56px}
 @media(max-width:860px){
   :root{--dock-h:52px}
@@ -1202,8 +1209,11 @@ body.rm_lock .totop-fab{opacity:0;visibility:hidden}
   .dealdock .db-cta{font-size:12.2px;padding:3px 10px}
 }
 @media(prefers-reduced-motion:reduce){
-  .dealdock::after{animation:none;opacity:0}
-  .dealdock .db-cta{animation:none}
+  /* 홍보 띠의 반짝임은 내용을 밀거나 확대하지 않는 가벼운 빛 효과라 그대로 유지한다
+     (전역 *{animation:none!important} 보다 우선하도록 !important) */
+  .dealdock::after{animation:dockShine 2.8s ease-in-out infinite!important}
+  .dealdock .db-cta{animation:ctaGlow 2.2s ease-in-out infinite!important}
+  .dealdock .db-cta::after{animation:ctaSheen 2.8s ease-in-out infinite!important}
 }
 </style>
 </head>
